@@ -1,0 +1,105 @@
+public import Bit
+
+extension Bit {
+
+    public enum Pattern<Carrier: FixedWidthInteger & UnsignedInteger> {}
+}
+
+extension Bit.Pattern.Mask {
+
+    @inlinable
+    public static var zero: Self { Self(0) }
+
+    @inlinable
+    public static var allOnes: Self { Self(~0) }
+}
+
+extension Bit.Pattern.Mask {
+
+    @inlinable
+    public static func lowBits(_ n: Int) -> Self {
+        precondition(n >= 0, "n must be non-negative")
+        if n == 0 { return Self(0) }
+        if n >= Carrier.bitWidth { return Self(~0) }
+        return Self((Carrier(1) &<< n) &- 1)
+    }
+
+    @inlinable
+    public static func highBits(_ n: Int) -> Self {
+        precondition(n >= 0, "n must be non-negative")
+        if n == 0 { return Self(0) }
+        if n >= Carrier.bitWidth { return Self(~0) }
+        return Self(~((Carrier(1) &<< (Carrier.bitWidth - n)) &- 1))
+    }
+
+    @inlinable
+    public static func bit(_ position: Int) -> Self {
+        precondition(position >= 0 && position < Carrier.bitWidth, "Bit position out of bounds")
+        return Self(Carrier(1) &<< position)
+    }
+}
+
+extension Bit.Pattern.Mask {
+
+    @inlinable
+    public static func & (lhs: Self, rhs: Self) -> Self {
+        Self(lhs.underlying & rhs.underlying)
+    }
+
+    @inlinable
+    public static func | (lhs: Self, rhs: Self) -> Self {
+        Self(lhs.underlying | rhs.underlying)
+    }
+
+    @inlinable
+    public static func ^ (lhs: Self, rhs: Self) -> Self {
+        Self(lhs.underlying ^ rhs.underlying)
+    }
+
+    @inlinable
+    public static prefix func ~ (mask: Self) -> Self {
+        Self(~mask.underlying)
+    }
+}
+
+extension Bit.Pattern.Mask {
+
+    @inlinable
+    public func contains(_ other: Self) -> Bool {
+        (underlying & other.underlying) == other.underlying
+    }
+
+    @inlinable
+    public func intersects(_ other: Self) -> Bool {
+        (underlying & other.underlying) != 0
+    }
+
+    @inlinable
+    public var popcount: Int {
+        underlying.nonzeroBitCount
+    }
+
+    @inlinable
+    public var isEmpty: Bool {
+        underlying == 0
+    }
+}
+
+extension Bit.Pattern {
+
+    @inlinable
+    public static func rotatedLeft(_ word: Carrier, by count: Int) -> Carrier {
+        let remainder = count % Carrier.bitWidth
+        let shift = remainder < 0 ? remainder + Carrier.bitWidth : remainder
+        guard shift != 0 else { return word }
+        return (word << shift) | (word >> (Carrier.bitWidth - shift))
+    }
+
+    @inlinable
+    public static func rotatedRight(_ word: Carrier, by count: Int) -> Carrier {
+        let remainder = count % Carrier.bitWidth
+        let shift = remainder < 0 ? remainder + Carrier.bitWidth : remainder
+        guard shift != 0 else { return word }
+        return (word >> shift) | (word << (Carrier.bitWidth - shift))
+    }
+}
