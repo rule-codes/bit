@@ -216,6 +216,7 @@ let package = Package(
                 .product(name: "Tagged", package: "tagged"),
                 .product(name: "Difference", package: "difference"),
                 .product(name: "Ratio", package: "ratio"),
+                .target(name: "Bit Pack"),
             ]
         ),
 
