@@ -1,5 +1,4 @@
 public import Bit
-public import Ratio
 public import Cardinal
 import Difference
 import Index
