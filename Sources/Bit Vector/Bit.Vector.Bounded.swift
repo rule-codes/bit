@@ -160,9 +160,11 @@
 
     extension Bit.Vector.Bounded: Swift::Sequence {
 
+        public typealias Iterator = __BitVectorIterator<Self>
+
         @inlinable
-        public func makeIterator() -> Bit.Vector.Iterator<Self> {
-            Bit.Vector.Iterator(self)
+        public func makeIterator() -> Iterator {
+            __BitVectorIterator(self)
         }
 
         @usableFromInline
@@ -249,8 +251,8 @@
     extension Bit.Vector.Bounded {
 
         @inlinable
-        public var ones: Bit.Vector.Indices<Self> {
-            Bit.Vector.Indices(self, bit: .one, words: _storage.count)
+        public var ones: Bit.Vector.Ones.Bounded {
+            __BitVectorIndices(self, bit: .one, words: _storage.count)
         }
     }
 
@@ -307,8 +309,8 @@
     extension Bit.Vector.Bounded {
 
         @inlinable
-        public var zeros: Bit.Vector.Indices<Self> {
-            Bit.Vector.Indices(self, bit: .zero, words: _storage.count)
+        public var zeros: Bit.Vector.Zeros.Bounded {
+            __BitVectorIndices(self, bit: .zero, words: _storage.count)
         }
     }
 #endif

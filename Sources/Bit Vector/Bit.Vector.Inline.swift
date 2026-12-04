@@ -135,9 +135,11 @@
 
     extension Bit.Vector.Inline: Swift::Sequence {
 
+        public typealias Iterator = __BitVectorIterator<Self>
+
         @inlinable
-        public func makeIterator() -> Bit.Vector.Iterator<Self> {
-            Bit.Vector.Iterator(self)
+        public func makeIterator() -> Iterator {
+            __BitVectorIterator(self)
         }
         @usableFromInline
         mutating func _append(_ value: Bool) throws(Self.Error) {
@@ -221,8 +223,8 @@
 
     extension Bit.Vector.Inline {
         @inlinable
-        public var ones: Bit.Vector.Indices<Self> {
-            Bit.Vector.Indices(self, bit: .one, words: wordCount)
+        public var ones: Bit.Vector.Ones.Inline<wordCount> {
+            __BitVectorIndices(self, bit: .one, words: wordCount)
         }
     }
 
@@ -257,8 +259,8 @@
 
     extension Bit.Vector.Inline {
         @inlinable
-        public var zeros: Bit.Vector.Indices<Self> {
-            Bit.Vector.Indices(self, bit: .zero, words: wordCount)
+        public var zeros: Bit.Vector.Zeros.Inline<wordCount> {
+            __BitVectorIndices(self, bit: .zero, words: wordCount)
         }
     }
 #endif

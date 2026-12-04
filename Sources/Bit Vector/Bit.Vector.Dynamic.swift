@@ -155,9 +155,11 @@
 
     extension Bit.Vector.Dynamic: Swift::Sequence {
 
+        public typealias Iterator = __BitVectorIterator<Self>
+
         @inlinable
-        public func makeIterator() -> Bit.Vector.Iterator<Self> {
-            Bit.Vector.Iterator(self)
+        public func makeIterator() -> Iterator {
+            __BitVectorIterator(self)
         }
 
         @usableFromInline

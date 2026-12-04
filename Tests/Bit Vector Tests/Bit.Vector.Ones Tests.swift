@@ -3,7 +3,7 @@
     import Index
     import Testing
 
-    @Suite struct `Bit.Vector.Indices Tests` {
+    @Suite struct `Bit.Vector.Ones Tests` {
 
         @Test
         func `Static ones and zeros cover every word`() {

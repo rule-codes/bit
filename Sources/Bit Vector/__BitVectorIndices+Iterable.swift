@@ -3,7 +3,7 @@
     public import Iterator
     import Sequence
 
-    extension Bit.Vector.Indices: Iterable {
+    extension __BitVectorIndices: Iterable {
 
         public typealias Element = Index<Bit>
 

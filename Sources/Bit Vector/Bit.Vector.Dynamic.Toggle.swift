@@ -6,7 +6,7 @@
     import Property
     import Tagged
 
-    extension Bit.Vector {
+    extension Bit.Vector.Dynamic {
 
         public enum Toggle: Sendable {}
     }
@@ -14,18 +14,18 @@
     extension Bit.Vector.Dynamic {
 
         @inlinable
-        public var toggle: Property<Bit.Vector.Toggle, Self>.Inout {
+        public var toggle: Property<Toggle, Self>.Inout {
             mutating _read {
-                yield Property<Bit.Vector.Toggle, Self>.Inout(&self)
+                yield Property<Toggle, Self>.Inout(&self)
             }
             mutating _modify {
-                var accessor = Property<Bit.Vector.Toggle, Self>.Inout(&self)
+                var accessor = Property<Toggle, Self>.Inout(&self)
                 yield &accessor
             }
         }
     }
 
-    extension Property.Inout where Tag == Bit.Vector.Toggle, Base == Bit.Vector.Dynamic {
+    extension Property.Inout where Tag == Bit.Vector.Dynamic.Toggle, Base == Bit.Vector.Dynamic {
 
         @inlinable
         public mutating func returning(_ index: Index<Bit>) throws(Bit.Vector.Dynamic.Error) -> Bool {
@@ -54,9 +54,4 @@
         }
     }
 
-    extension Bit.Vector.Dynamic {
-
-        @available(*, deprecated, renamed: "Bit.Vector.Toggle")
-        public typealias Toggle = Bit.Vector.Toggle
-    }
 #endif

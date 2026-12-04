@@ -58,8 +58,8 @@
 
     extension Bit.Vector.Static {
         @inlinable
-        public var ones: Bit.Vector.Indices<Self> {
-            Bit.Vector.Indices(self, bit: .one, words: wordCount)
+        public var ones: Bit.Vector.Ones.Static<wordCount> {
+            __BitVectorIndices(self, bit: .one, words: wordCount)
         }
     }
 
@@ -74,8 +74,8 @@
 
     extension Bit.Vector.Static {
         @inlinable
-        public var zeros: Bit.Vector.Indices<Self> {
-            Bit.Vector.Indices(self, bit: .zero, words: wordCount)
+        public var zeros: Bit.Vector.Zeros.Static<wordCount> {
+            __BitVectorIndices(self, bit: .zero, words: wordCount)
         }
     }
 #endif

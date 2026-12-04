@@ -6,46 +6,44 @@
     public import Ordinal
     public import Tagged
 
-    extension Bit.Vector {
+    /// The indices of the bits of a vector that equal `bit`, in increasing order.
+    ///
+    /// `vector.ones` and `vector.zeros` of `Bit.Vector.Bounded`, `Bit.Vector.Static`
+    /// and `Bit.Vector.Inline` give this view, as `Bit.Vector.Ones.Bounded`,
+    /// `Bit.Vector.Zeros.Static<n>` and the rest. It holds a copy of the vector and is its
+    /// own iterator.
+    public struct __BitVectorIndices<Base: Bit.Vector.`Protocol`> {
+        @usableFromInline
+        let _base: Base
 
-        /// The indices of the bits of a vector that equal `bit`, in increasing order.
-        ///
-        /// `vector.ones` and `vector.zeros` of `Bit.Vector.Bounded`, `Bit.Vector.Static`
-        /// and `Bit.Vector.Inline` give this view. It holds a copy of the vector and is its
-        /// own iterator.
-        public struct Indices<Base: Bit.Vector.`Protocol`> {
-            @usableFromInline
-            let _base: Base
+        @usableFromInline
+        let _bit: Bit
 
-            @usableFromInline
-            let _bit: Bit
+        @usableFromInline
+        let _wordEnd: Int
 
-            @usableFromInline
-            let _wordEnd: Int
+        @usableFromInline
+        var _wordOffset: Int
 
-            @usableFromInline
-            var _wordOffset: Int
+        @usableFromInline
+        var _currentWord: UInt
 
-            @usableFromInline
-            var _currentWord: UInt
-
-            @inlinable
-            init(_ base: Base, bit: Bit, words wordEnd: Int) {
-                self._base = base
-                self._bit = bit
-                self._wordEnd = wordEnd
-                self._wordOffset = 0
-                self._currentWord = 0
-                if wordEnd > 0 {
-                    self._currentWord = _word(0)
-                }
+        @inlinable
+        init(_ base: Base, bit: Bit, words wordEnd: Int) {
+            self._base = base
+            self._bit = bit
+            self._wordEnd = wordEnd
+            self._wordOffset = 0
+            self._currentWord = 0
+            if wordEnd > 0 {
+                self._currentWord = _word(0)
             }
         }
     }
 
-    extension Bit.Vector.Indices: Sendable where Base: Sendable {}
+    extension __BitVectorIndices: Sendable where Base: Sendable {}
 
-    extension Bit.Vector.Indices {
+    extension __BitVectorIndices {
 
         /// The bits of the word at `offset` that equal `bit`, as ones.
         @usableFromInline
@@ -59,7 +57,7 @@
         public var bit: Bit { _bit }
     }
 
-    extension Bit.Vector.Indices {
+    extension __BitVectorIndices {
 
         /// The first index of a bit that equals `bit`, if it is less than `max`.
         @inlinable
@@ -80,7 +78,7 @@
         }
     }
 
-    extension Bit.Vector.Indices: Swift::IteratorProtocol, Iterator::Iterator.`Protocol` {
+    extension __BitVectorIndices: Swift::IteratorProtocol, Iterator::Iterator.`Protocol` {
 
         @inlinable
         public mutating func next() -> Index<Bit>? {
@@ -109,27 +107,9 @@
         }
     }
 
-    extension Bit.Vector.Indices: Swift::Sequence {
+    extension __BitVectorIndices: Swift::Sequence {
 
         @inlinable
         public func makeIterator() -> Self { self }
-    }
-
-    extension Bit.Vector.Ones {
-
-        @available(*, deprecated, message: "rewrite: Bit.Vector.Indices<Bit.Vector.Static<$0>>")
-        public typealias Static<let wordCount: Int> = Bit.Vector.Indices<Bit.Vector.Static<wordCount>>
-
-        @available(*, deprecated, message: "rewrite: Bit.Vector.Indices<Bit.Vector.Inline<$0>>")
-        public typealias Inline<let wordCount: Int> = Bit.Vector.Indices<Bit.Vector.Inline<wordCount>>
-    }
-
-    extension Bit.Vector.Zeros {
-
-        @available(*, deprecated, message: "rewrite: Bit.Vector.Indices<Bit.Vector.Static<$0>>")
-        public typealias Static<let wordCount: Int> = Bit.Vector.Indices<Bit.Vector.Static<wordCount>>
-
-        @available(*, deprecated, message: "rewrite: Bit.Vector.Indices<Bit.Vector.Inline<$0>>")
-        public typealias Inline<let wordCount: Int> = Bit.Vector.Indices<Bit.Vector.Inline<wordCount>>
     }
 #endif
