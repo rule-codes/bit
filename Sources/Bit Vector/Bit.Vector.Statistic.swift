@@ -65,4 +65,22 @@
             base.value._count.subtract.saturating(base.value.popcount)
         }
     }
+
+    extension Bit.Vector.Bounded {
+
+        @available(*, deprecated, renamed: "Bit.Vector.Statistic")
+        public typealias Statistic = Bit.Vector.Statistic
+    }
+
+    extension Bit.Vector.Dynamic {
+
+        @available(*, deprecated, renamed: "Bit.Vector.Statistic")
+        public typealias Statistic = Bit.Vector.Statistic
+    }
+
+    extension Bit.Vector.Inline {
+
+        @available(*, deprecated, renamed: "Bit.Vector.Statistic")
+        public typealias Statistic = Bit.Vector.Statistic
+    }
 #endif

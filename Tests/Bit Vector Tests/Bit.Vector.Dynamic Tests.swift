@@ -76,6 +76,19 @@
         }
 
         @Test
+        func `removeAll keeping capacity`() {
+            var bits = Bit.Vector.Dynamic(repeating: .one, count: 128)
+
+            bits.removeAll(capacity: .kept)
+            #expect(bits.isEmpty)
+            #expect(bits == Bit.Vector.Dynamic())
+
+            bits.resize(to: 70, fill: .zero)
+            #expect(bits.count == 70)
+            #expect(bits.popcount == 0)
+        }
+
+        @Test
         func `count and isEmpty`() {
             var bits = Bit.Vector.Dynamic()
             #expect(bits.isEmpty)

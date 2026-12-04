@@ -53,4 +53,10 @@
             return previous
         }
     }
+
+    extension Bit.Vector.Dynamic {
+
+        @available(*, deprecated, renamed: "Bit.Vector.Toggle")
+        public typealias Toggle = Bit.Vector.Toggle
+    }
 #endif

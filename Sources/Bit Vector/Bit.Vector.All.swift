@@ -76,4 +76,22 @@
             base.value.popcount == .zero
         }
     }
+
+    extension Bit.Vector.Bounded {
+
+        @available(*, deprecated, renamed: "Bit.Vector.All")
+        public typealias All = Bit.Vector.All
+    }
+
+    extension Bit.Vector.Dynamic {
+
+        @available(*, deprecated, renamed: "Bit.Vector.All")
+        public typealias All = Bit.Vector.All
+    }
+
+    extension Bit.Vector.Inline {
+
+        @available(*, deprecated, renamed: "Bit.Vector.All")
+        public typealias All = Bit.Vector.All
+    }
 #endif

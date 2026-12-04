@@ -28,6 +28,12 @@
                 self._count = count
             }
 
+            @available(*, deprecated, message: "rewrite: .init(repeating: Bit($0), count: $1)")
+            @inlinable
+            public init(repeating value: Bool, count: Index<Bit>.Count) {
+                self.init(repeating: Bit(value), count: count)
+            }
+
             @inlinable
             public init(repeating bit: Bit, count: Index<Bit>.Count) {
                 let value = bit == .one
@@ -174,6 +180,12 @@
             _append(bit == .one)
         }
 
+        @available(*, deprecated, message: "rewrite: append(Bit($0))")
+        @inlinable
+        public mutating func append(_ value: Bool) {
+            append(Bit(value))
+        }
+
         @discardableResult
         @inlinable
         public mutating func popLast() -> Bool? {
@@ -193,14 +205,28 @@
             _storage[loc.word] &= ~loc.mask
         }
 
+        /// Removes every bit. With `.released` (the default) the words are freed; with `.kept` they stay
+        /// allocated for the bits appended next.
         @inlinable
-        public mutating func removeAll() {
-            _storage.removeAll()
+        public mutating func removeAll(capacity: Bit.Vector.Retention = .released) {
+            _storage.removeAll(keepingCapacity: capacity == .kept)
             _count = .zero
+        }
+
+        @available(*, deprecated, message: "rewrite: removeAll(capacity: $0 ? .kept : .released)")
+        @inlinable
+        public mutating func removeAll(keepingCapacity: Bool) {
+            removeAll(capacity: keepingCapacity ? .kept : .released)
         }
     }
 
     extension Bit.Vector.Dynamic {
+
+        @available(*, deprecated, message: "rewrite: resize(to: $0, fill: Bit($1))")
+        @inlinable
+        public mutating func resize(to newCount: Index<Bit>.Count, fill: Bool) {
+            resize(to: newCount, fill: Bit(fill))
+        }
 
         @inlinable
         public mutating func resize(to newCount: Index<Bit>.Count, fill bit: Bit = .zero) {

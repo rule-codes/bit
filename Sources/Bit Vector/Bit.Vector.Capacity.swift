@@ -49,4 +49,16 @@
             return Bit.Vector.Inline<n>._capacity.subtract.saturating(count)
         }
     }
+
+    extension Bit.Vector.Bounded {
+
+        @available(*, deprecated, renamed: "Bit.Vector.Capacity")
+        public typealias Capacity = Bit.Vector.Capacity
+    }
+
+    extension Bit.Vector.Inline {
+
+        @available(*, deprecated, renamed: "Bit.Vector.Capacity")
+        public typealias Capacity = Bit.Vector.Capacity
+    }
 #endif

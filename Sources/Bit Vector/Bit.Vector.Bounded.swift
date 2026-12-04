@@ -47,6 +47,16 @@
                 }
             }
 
+            @available(*, deprecated, message: "rewrite: .init(capacity: $0, repeating: Bit($1), count: $2)")
+            @inlinable
+            public init(
+                capacity: Index<Bit>.Count,
+                repeating value: Bool,
+                count: Index<Bit>.Count
+            ) throws(Self.Error) {
+                try self.init(capacity: capacity, repeating: Bit(value), count: count)
+            }
+
             @inlinable
             public init(
                 capacity: Index<Bit>.Count,
@@ -170,6 +180,12 @@
         @inlinable
         public mutating func append(_ bit: Bit) throws(Self.Error) {
             try _append(bit == .one)
+        }
+
+        @available(*, deprecated, message: "rewrite: append(Bit($0))")
+        @inlinable
+        public mutating func append(_ value: Bool) throws(Self.Error) {
+            try append(Bit(value))
         }
 
         @discardableResult

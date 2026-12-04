@@ -87,9 +87,21 @@
             return unsafe body(UnsafeBufferPointer(start: _words, count: _wordCount))
         }
 
+        @available(*, deprecated, renamed: "withUnsafeBufferPointer(_:)")
+        @inlinable
+        public func withUnsafeWords<R>(_ body: (UnsafeBufferPointer<UInt>) -> R) -> R {
+            unsafe withUnsafeBufferPointer(body)
+        }
+
         @inlinable
         public func withUnsafeMutableBufferPointer<R>(_ body: (UnsafeMutableBufferPointer<UInt>) -> R) -> R {
             return unsafe body(UnsafeMutableBufferPointer(start: _words, count: _wordCount))
+        }
+
+        @available(*, deprecated, renamed: "withUnsafeMutableBufferPointer(_:)")
+        @inlinable
+        public func withUnsafeMutableWords<R>(_ body: (UnsafeMutableBufferPointer<UInt>) -> R) -> R {
+            unsafe withUnsafeMutableBufferPointer(body)
         }
     }
 

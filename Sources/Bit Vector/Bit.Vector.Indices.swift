@@ -114,4 +114,22 @@
         @inlinable
         public func makeIterator() -> Self { self }
     }
+
+    extension Bit.Vector.Ones {
+
+        @available(*, deprecated, message: "rewrite: Bit.Vector.Indices<Bit.Vector.Static<$0>>")
+        public typealias Static<let wordCount: Int> = Bit.Vector.Indices<Bit.Vector.Static<wordCount>>
+
+        @available(*, deprecated, message: "rewrite: Bit.Vector.Indices<Bit.Vector.Inline<$0>>")
+        public typealias Inline<let wordCount: Int> = Bit.Vector.Indices<Bit.Vector.Inline<wordCount>>
+    }
+
+    extension Bit.Vector.Zeros {
+
+        @available(*, deprecated, message: "rewrite: Bit.Vector.Indices<Bit.Vector.Static<$0>>")
+        public typealias Static<let wordCount: Int> = Bit.Vector.Indices<Bit.Vector.Static<wordCount>>
+
+        @available(*, deprecated, message: "rewrite: Bit.Vector.Indices<Bit.Vector.Inline<$0>>")
+        public typealias Inline<let wordCount: Int> = Bit.Vector.Indices<Bit.Vector.Inline<wordCount>>
+    }
 #endif
