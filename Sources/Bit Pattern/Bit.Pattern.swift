@@ -1,4 +1,8 @@
 public import Bit
+public import Cardinal
+public import Index
+public import Ordinal
+public import Tagged
 
 extension Bit {
 
@@ -11,30 +15,31 @@ extension Bit.Pattern.Mask {
     public static var zero: Self { Self(0) }
 
     @inlinable
-    public static var allOnes: Self { Self(~0) }
+    public static var ones: Self { Self(~0) }
 }
 
 extension Bit.Pattern.Mask {
 
     @inlinable
-    public static func lowBits(_ n: Int) -> Self {
-        precondition(n >= 0, "n must be non-negative")
+    public static func low(_ count: Index<Bit>.Count) -> Self {
+        let n = Int(bitPattern: count)
         if n == 0 { return Self(0) }
         if n >= Carrier.bitWidth { return Self(~0) }
         return Self((Carrier(1) &<< n) &- 1)
     }
 
     @inlinable
-    public static func highBits(_ n: Int) -> Self {
-        precondition(n >= 0, "n must be non-negative")
+    public static func high(_ count: Index<Bit>.Count) -> Self {
+        let n = Int(bitPattern: count)
         if n == 0 { return Self(0) }
         if n >= Carrier.bitWidth { return Self(~0) }
         return Self(~((Carrier(1) &<< (Carrier.bitWidth - n)) &- 1))
     }
 
     @inlinable
-    public static func bit(_ position: Int) -> Self {
-        precondition(position >= 0 && position < Carrier.bitWidth, "Bit position out of bounds")
+    public static func bit(_ index: Index<Bit>) -> Self {
+        let position = Int(bitPattern: index)
+        precondition(position < Carrier.bitWidth, "Bit position out of bounds")
         return Self(Carrier(1) &<< position)
     }
 }
@@ -88,16 +93,16 @@ extension Bit.Pattern.Mask {
 extension Bit.Pattern {
 
     @inlinable
-    public static func rotatedLeft(_ word: Carrier, by count: Int) -> Carrier {
-        let remainder = count % Carrier.bitWidth
+    public static func rotated<Count: BinaryInteger>(_ word: Carrier, left count: Count) -> Carrier {
+        let remainder = Count(exactly: Carrier.bitWidth).map { Int(count % $0) } ?? Int(count)
         let shift = remainder < 0 ? remainder + Carrier.bitWidth : remainder
         guard shift != 0 else { return word }
         return (word << shift) | (word >> (Carrier.bitWidth - shift))
     }
 
     @inlinable
-    public static func rotatedRight(_ word: Carrier, by count: Int) -> Carrier {
-        let remainder = count % Carrier.bitWidth
+    public static func rotated<Count: BinaryInteger>(_ word: Carrier, right count: Count) -> Carrier {
+        let remainder = Count(exactly: Carrier.bitWidth).map { Int(count % $0) } ?? Int(count)
         let shift = remainder < 0 ? remainder + Carrier.bitWidth : remainder
         guard shift != 0 else { return word }
         return (word >> shift) | (word << (Carrier.bitWidth - shift))

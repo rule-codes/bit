@@ -1,5 +1,9 @@
 import Bit
 import Bit_Pattern
+import Cardinal
+import Index
+import Ordinal
+import Tagged
 import Testing
 
 enum `Bit.Pattern.Zeros Tests` {}
@@ -35,7 +39,6 @@ extension `Bit.Pattern.Zeros Tests` {
             #expect(zeros.select(2) == 4)
             #expect(zeros.select(3) == 6)
             #expect(zeros.select(4) == nil)
-            #expect(zeros.select(-1) == nil)
         }
 
         @Test
@@ -49,8 +52,10 @@ extension `Bit.Pattern.Zeros Tests` {
         func `rank0 plus rank1 equals the bound`() {
             let ones = Bit.Pattern<UInt8>.Ones(sample)
             let zeros = Bit.Pattern<UInt8>.Zeros(sample)
-            (0...8).forEach { bound in
-                #expect(zeros.rank(below: bound) + ones.rank(below: bound) == bound)
+            (UInt(0)...8).forEach { bound in
+                let index = Index<Bit>(_unchecked: Ordinal(bound))
+                let total = zeros.rank(below: index) + ones.rank(below: index)
+                #expect(total == Index<Bit>.Count(_unchecked: Cardinal(bound)))
             }
         }
     }

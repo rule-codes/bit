@@ -3,21 +3,21 @@ public import Bit
 extension Swift::FixedWidthInteger {
 
     @inlinable
-    public func rotatedLeft(by count: Int) -> Self {
+    public func rotated<Count: BinaryInteger>(left count: Count) -> Self {
         Self(
-            truncatingIfNeeded: Bit.Pattern<Magnitude>.rotatedLeft(
+            truncatingIfNeeded: Bit.Pattern<Magnitude>.rotated(
                 Magnitude(truncatingIfNeeded: self),
-                by: count
+                left: count
             )
         )
     }
 
     @inlinable
-    public func rotatedRight(by count: Int) -> Self {
+    public func rotated<Count: BinaryInteger>(right count: Count) -> Self {
         Self(
-            truncatingIfNeeded: Bit.Pattern<Magnitude>.rotatedRight(
+            truncatingIfNeeded: Bit.Pattern<Magnitude>.rotated(
                 Magnitude(truncatingIfNeeded: self),
-                by: count
+                right: count
             )
         )
     }

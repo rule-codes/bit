@@ -35,7 +35,6 @@ extension `Bit.Pattern.Ones Tests` {
             #expect(ones.select(2) == 5)
             #expect(ones.select(3) == 7)
             #expect(ones.select(4) == nil)
-            #expect(ones.select(-1) == nil)
         }
 
         @Test

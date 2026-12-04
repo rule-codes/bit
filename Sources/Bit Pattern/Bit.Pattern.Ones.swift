@@ -1,4 +1,8 @@
 public import Bit
+public import Cardinal
+public import Index
+public import Ordinal
+public import Tagged
 
 extension Bit.Pattern {
 
@@ -29,23 +33,24 @@ extension Bit.Pattern.Ones {
 extension Bit.Pattern.Ones {
 
     @inlinable
-    public func rank(below position: Int) -> Int {
-        guard position > 0 else { return 0 }
-        guard position < Carrier.bitWidth else { return word.nonzeroBitCount }
-        let mask = Bit.Pattern<Carrier>.Mask.lowBits(position).underlying
-        return (word & mask).nonzeroBitCount
+    public func rank(below index: Index<Bit>) -> Index<Bit>.Count {
+        let position = Int(bitPattern: index)
+        guard position < Carrier.bitWidth else {
+            return Index<Bit>.Count(_unchecked: Cardinal(UInt(word.nonzeroBitCount)))
+        }
+        let mask = Bit.Pattern<Carrier>.Mask.low(Index<Bit>.Count(_unchecked: Cardinal(UInt(position)))).underlying
+        return Index<Bit>.Count(_unchecked: Cardinal(UInt((word & mask).nonzeroBitCount)))
     }
 }
 
 extension Bit.Pattern.Ones {
 
     @inlinable
-    public func select(_ n: Int) -> Int? {
-        guard n >= 0 else { return nil }
-        var remaining = n
+    public func select(_ rank: Index<Bit>.Count) -> Index<Bit>? {
+        var remaining = Int(bitPattern: rank)
         var w = word
         while w != 0 {
-            if remaining == 0 { return w.trailingZeroBitCount }
+            if remaining == 0 { return Index<Bit>(_unchecked: Ordinal(UInt(w.trailingZeroBitCount))) }
             w &= w &- 1
             remaining &-= 1
         }

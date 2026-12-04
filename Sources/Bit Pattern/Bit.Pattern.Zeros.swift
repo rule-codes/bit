@@ -1,4 +1,8 @@
 public import Bit
+public import Cardinal
+public import Index
+public import Ordinal
+public import Tagged
 
 extension Bit.Pattern {
 
@@ -29,18 +33,20 @@ extension Bit.Pattern.Zeros {
 extension Bit.Pattern.Zeros {
 
     @inlinable
-    public func rank(below position: Int) -> Int {
-        guard position > 0 else { return 0 }
-        let bound = Swift::min(position, Carrier.bitWidth)
-        return bound - Bit.Pattern<Carrier>.Ones(word).rank(below: bound)
+    public func rank(below index: Index<Bit>) -> Index<Bit>.Count {
+        let bound = Swift::min(Int(bitPattern: index), Carrier.bitWidth)
+        let ones = Bit.Pattern<Carrier>.Ones(word).rank(
+            below: Index<Bit>(_unchecked: Ordinal(UInt(bound)))
+        )
+        return Index<Bit>.Count(_unchecked: Cardinal(UInt(bound - Int(bitPattern: ones))))
     }
 }
 
 extension Bit.Pattern.Zeros {
 
     @inlinable
-    public func select(_ n: Int) -> Int? {
-        Bit.Pattern<Carrier>.Ones(~word).select(n)
+    public func select(_ rank: Index<Bit>.Count) -> Index<Bit>? {
+        Bit.Pattern<Carrier>.Ones(~word).select(rank)
     }
 }
 
