@@ -9,7 +9,6 @@
     import Magnitude
     import Rational
     import Ratio
-    import Ratio_Test_Support
     import Testing
 
     private func bitCount(_ rawValue: UInt) -> Tagged<Bit, Cardinal> {

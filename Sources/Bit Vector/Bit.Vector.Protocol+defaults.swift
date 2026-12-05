@@ -78,7 +78,7 @@
                 if w != 0 {
                     let location = Bit.Pack<UInt>.Location(
                         word: Self._word(offset),
-                        bit: .init(Difference(w.trailingZeroBitCount))
+                        bit: .init(Difference(exactly: w.trailingZeroBitCount))
                     )
                     self[word: Self._word(offset)] = w & (w &- 1)
                     let globalIndex = location.index(bitsPerWord: .width)

@@ -4,7 +4,7 @@
     import Index
     import Iterator
     import Ordinal
-    import Ratio_Test_Support
+    import Ratio
     import Tagged
     import Testing
 

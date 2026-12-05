@@ -123,7 +123,7 @@ let package = Package(
                 .product(name: "Iterator", package: "iterator"),
                 .product(name: "Ordinal", package: "ordinal"),
                 .product(name: "Ownership", package: "ownership"),
-                .product(name: "Ratio Test Support", package: "ratio"),
+                .product(name: "Ratio", package: "ratio"),
                 .product(name: "Tagged", package: "tagged"),
             ],
             path: "Tests/Bit Vector Tests"

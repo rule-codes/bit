@@ -9,7 +9,6 @@
     import Magnitude
     import Rational
     import Ratio
-    import Ratio_Test_Support
     import Testing
 
     private func bitCount(_ rawValue: UInt) -> Tagged<Bit, Cardinal> {
@@ -21,7 +20,7 @@
     }
 
     private func bitOffset(_ rawValue: Int) -> Tagged<Bit, Difference> {
-        Tagged(_unchecked: Difference(rawValue))
+        Tagged(_unchecked: Difference(exactly: rawValue))
     }
 
     private func wordIndex<Word>(_ rawValue: UInt) -> Index<Word> {
