@@ -50,10 +50,11 @@ extension Bit.Pattern.Zeros {
     }
 }
 
-extension Bit.Pattern.Zeros {
+extension Bit.Pattern.Zeros: Swift::Sequence {
 
+    /// The positions of the clear bits, lowest first.
     @inlinable
-    public func forEach(_ body: (Int) -> Void) {
-        Bit.Pattern<Carrier>.Ones(~word).forEach(body)
+    public func makeIterator() -> Bit.Pattern<Carrier>.Ones.Iterator {
+        Bit.Pattern<Carrier>.Ones(~word).makeIterator()
     }
 }
