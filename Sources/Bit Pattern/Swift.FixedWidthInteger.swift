@@ -12,12 +12,6 @@ extension Swift::FixedWidthInteger {
         )
     }
 
-    @available(*, deprecated, renamed: "rotated(left:)")
-    @inlinable
-    public func rotatedLeft(by count: Int) -> Self {
-        rotated(left: count)
-    }
-
     @inlinable
     public func rotated<Count: BinaryInteger>(right count: Count) -> Self {
         Self(
@@ -26,11 +20,5 @@ extension Swift::FixedWidthInteger {
                 right: count
             )
         )
-    }
-
-    @available(*, deprecated, renamed: "rotated(right:)")
-    @inlinable
-    public func rotatedRight(by count: Int) -> Self {
-        rotated(right: count)
     }
 }

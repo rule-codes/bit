@@ -79,9 +79,5 @@
         public static var width: Tagged<Bit, Cardinal> {
             Tagged<Bit, Cardinal>(_unchecked: Cardinal(UInt(Word.bitWidth)))
         }
-
-        @available(*, deprecated, renamed: "width")
-        @inlinable
-        public static var bitWidth: Tagged<Bit, Cardinal> { width }
     }
 #endif

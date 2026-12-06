@@ -69,10 +69,4 @@
             return globalIndex
         }
     }
-
-    extension Bit.Vector.Zeros.View {
-
-        @available(*, deprecated, renamed: "Bit.Vector.Zeros.View")
-        public typealias ElementIterator = Bit.Vector.Zeros.View
-    }
 #endif

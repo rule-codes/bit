@@ -30,12 +30,6 @@
                 self._count = count
             }
 
-            @available(*, deprecated, message: "rewrite: .init(repeating: Bit($0), count: $1)")
-            @inlinable
-            public init(repeating value: Bool, count: Index<Bit>.Count) throws(Self.Error) {
-                try self.init(repeating: Bit(value), count: count)
-            }
-
             @inlinable
             public init(repeating bit: Bit, count: Index<Bit>.Count) throws(Self.Error) {
                 let value = bit == .one
@@ -156,12 +150,6 @@
         @inlinable
         public mutating func append(_ bit: Bit) throws(Self.Error) {
             try _append(bit == .one)
-        }
-
-        @available(*, deprecated, message: "rewrite: append(Bit($0))")
-        @inlinable
-        public mutating func append(_ value: Bool) throws(Self.Error) {
-            try append(Bit(value))
         }
 
         @discardableResult

@@ -24,13 +24,6 @@
 
     extension _BitVectorProtocol where Self: ~Copyable {
 
-        @available(*, deprecated, renamed: "count")
-        @inlinable
-        public var bitCapacity: Index<Bit>.Count { count }
-    }
-
-    extension _BitVectorProtocol where Self: ~Copyable {
-
         /// The words that hold the `count` bits.
         @usableFromInline
         var _wordExtent: Int {
@@ -115,10 +108,6 @@
 
         @inlinable
         public var any: Bool { !_isClear }
-
-        @available(*, deprecated, message: "rewrite: any == false")
-        @inlinable
-        public var allFalse: Bool { any == false }
     }
 
     extension _BitVectorProtocol where Self: ~Copyable {
@@ -132,12 +121,6 @@
                 var accessor = Property<Bit.Vector.Pop, Self>.Inout(&self)
                 yield &accessor
             }
-        }
-
-        @available(*, deprecated, message: "rewrite: pop.first()")
-        @inlinable
-        public mutating func popFirst() -> Index<Bit>? {
-            pop.first()
         }
 
         @inlinable
