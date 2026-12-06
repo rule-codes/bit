@@ -76,4 +76,12 @@
             }
         }
     }
+
+    extension Property.Inout where Tag == Bit.Vector.Set, Base: _BitVectorProtocol & ~Copyable {
+
+        @inlinable
+        public mutating func all() {
+            Base._set(&base.value)
+        }
+    }
 #endif

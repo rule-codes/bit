@@ -26,7 +26,7 @@
                 self.capacity = capacity
 
                 if _wordCount > .zero {
-                    let wordCount = Int(bitPattern: _wordCount.underlying.rawValue)
+                    let wordCount = Int(bitPattern: _wordCount)
                     unsafe self._words = .allocate(capacity: wordCount)
                     unsafe _words.initialize(repeating: 0, count: wordCount)
                 } else {

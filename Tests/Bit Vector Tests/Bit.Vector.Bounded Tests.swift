@@ -6,12 +6,12 @@
     import Tagged
     import Testing
 
-    private enum BitVectorBoundedTests {
+    @Suite struct `Bit.Vector.Bounded Tests` {
         @Suite struct Unit {}
         @Suite struct `Edge Case` {}
     }
 
-    extension BitVectorBoundedTests.Unit {
+    extension `Bit.Vector.Bounded Tests`.Unit {
         @Test
         func `Create empty with capacity`() throws {
             let bits = Bit.Vector.Bounded(capacity: 100)
@@ -149,7 +149,7 @@
         }
     }
 
-    extension BitVectorBoundedTests.`Edge Case` {
+    extension `Bit.Vector.Bounded Tests`.`Edge Case` {
         @Test
         func `Word boundary`() throws {
             var bits = try Bit.Vector.Bounded(capacity: 128, repeating: .zero, count: 100)

@@ -2,22 +2,13 @@
     import Bit
     import Testing
 
-    enum `Bit.Finite.Enumerable Tests` {}
-
-    extension `Bit.Finite.Enumerable Tests` {
-        @Suite struct `Bit Finite.Enumerable Tests` {
-            @Suite struct Unit {
-                @Suite struct `Bit Value` {}
-                @Suite struct `Bit Order` {}
-            }
-
-            @Suite struct `Edge Case` {}
-
-            @Suite struct Integration {}
-        }
+    @Suite struct `Bit.Finite.Enumerable Tests` {
+        @Suite struct Unit {}
+        @Suite struct `Edge Case` {}
+        @Suite struct Integration {}
     }
 
-    extension `Bit.Finite.Enumerable Tests`.`Bit Finite.Enumerable Tests`.Unit.`Bit Value` {
+    extension `Bit.Finite.Enumerable Tests`.Unit {
         @Test
         func `Finite.Enumerable count is 2`() {
             #expect(Bit.count == Cardinal(2))

@@ -1,12 +1,5 @@
 #if Vector
-    public import Cardinal
-    import Carrier
-    import Difference
-    public import Index
-    public import Ordinal
-    public import Ownership
-    import Property
-    import Tagged
+
 
     extension _BitVectorProtocol where Self: ~Copyable {
 
@@ -27,7 +20,7 @@
         @inlinable
         public var popcount: Index<Bit>.Count {
             var total: UInt = 0
-            (0..<_wordExtent).forEach { offset in
+            for offset in (0..<_wordExtent) {
                 total += UInt(self[word: Self._word(offset)].nonzeroBitCount)
             }
             return Tagged<Bit, Cardinal>(_unchecked: Cardinal(total))
@@ -51,7 +44,7 @@
 
         @usableFromInline
         static func _clear(_ vector: inout Self) {
-            (0..<vector._wordExtent).forEach { offset in
+            for offset in (0..<vector._wordExtent) {
                 vector[word: _word(offset)] = 0
             }
         }
@@ -60,7 +53,7 @@
         static func _set(_ vector: inout Self) {
             let pack = Bit.Pack<UInt>(count: vector.count, bitsPerWord: .width)
             let extent = vector._wordExtent
-            (0..<extent).forEach { offset in
+            for offset in (0..<extent) {
                 vector[word: _word(offset)] = ~0
             }
             if pack.bits.unused > .zero && extent > 0 {
@@ -139,30 +132,6 @@
                 var accessor = Property<Bit.Vector.Clear, Self>.Inout(&self)
                 yield &accessor
             }
-        }
-    }
-
-    extension Property.Inout where Tag == Bit.Vector.Pop, Base: _BitVectorProtocol & ~Copyable {
-
-        @inlinable
-        public mutating func first() -> Index<Bit>? {
-            base.value._popFirst()
-        }
-    }
-
-    extension Property.Inout where Tag == Bit.Vector.Set, Base: _BitVectorProtocol & ~Copyable {
-
-        @inlinable
-        public mutating func all() {
-            Base._set(&base.value)
-        }
-    }
-
-    extension Property.Inout where Tag == Bit.Vector.Clear, Base: _BitVectorProtocol & ~Copyable {
-
-        @inlinable
-        public mutating func all() {
-            Base._clear(&base.value)
         }
     }
 #endif

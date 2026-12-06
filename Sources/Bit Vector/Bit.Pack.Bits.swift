@@ -7,9 +7,6 @@
     public import Tagged
     import Magnitude
     import Rational
-    public import struct Cardinal.Cardinal
-    public import struct Tagged.Tagged
-
     extension Bit.Pack {
 
         public struct Bits: Sendable {

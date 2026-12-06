@@ -42,3 +42,11 @@ extension Bit: Swift::Hashable {}
 extension Bit: Swift::CaseIterable {
     public static var allCases: [Bit] { [.zero, .one] }
 }
+
+extension Bit {
+
+    @inlinable
+    public init(_ bool: Bool) {
+        self = bool ? .one : .zero
+    }
+}

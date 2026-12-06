@@ -76,4 +76,12 @@
             }
         }
     }
+
+    extension Property.Inout where Tag == Bit.Vector.Clear, Base: _BitVectorProtocol & ~Copyable {
+
+        @inlinable
+        public mutating func all() {
+            Base._clear(&base.value)
+        }
+    }
 #endif

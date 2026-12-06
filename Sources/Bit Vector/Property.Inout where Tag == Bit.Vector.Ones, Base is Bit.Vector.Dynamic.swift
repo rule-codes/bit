@@ -1,21 +1,5 @@
 #if Vector
-    public import Cardinal
-    import Carrier
-    public import Index
-    public import Ordinal
-    public import Ownership
-    import Property
-    import Tagged
 
-    extension Bit.Vector.Dynamic {
-
-        @inlinable
-        public var ones: Property<Bit.Vector.Ones, Self>.Inout {
-            mutating _read {
-                yield Property<Bit.Vector.Ones, Self>.Inout(&self)
-            }
-        }
-    }
 
     extension Property.Inout where Tag == Bit.Vector.Ones, Base == Bit.Vector.Dynamic {
 

@@ -61,17 +61,10 @@ let package = Package(
         .testTarget(
             name: "Bit Tests",
             dependencies: [
-                .target(name: "Bit")
-            ],
-            path: "Tests/Bit Tests"
-        ),
-        .testTarget(
-            name: "Bit Algebra Integration Tests",
-            dependencies: [
                 .target(name: "Bit"),
                 .product(name: "Algebra", package: "algebra"),
             ],
-            path: "Tests/Bit Algebra Integration Tests"
+            path: "Tests/Bit Tests"
         ),
         .target(
             name: "Bit Pattern",

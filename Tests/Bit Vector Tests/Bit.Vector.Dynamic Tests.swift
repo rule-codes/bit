@@ -7,12 +7,12 @@
     import Index
     import Testing
 
-    private enum BitVectorDynamicTests {
+    @Suite struct `Bit.Vector.Dynamic Tests` {
         @Suite struct Unit {}
         @Suite struct `Edge Case` {}
     }
 
-    extension BitVectorDynamicTests.Unit {
+    extension `Bit.Vector.Dynamic Tests`.Unit {
         @Test
         func `Append and subscript`() {
             var bits = Bit.Vector.Dynamic()
@@ -129,7 +129,7 @@
             let bits = Bit.Vector.Dynamic(repeating: .one, count: 5)
 
             #expect(bits.count == 5)
-            (0..<5).forEach { n in
+            for n in (0..<5) {
                 let i: Index<Bit> = Index<Bit>(integerLiteral: UInt(n))
                 #expect(bits[i] == true)
             }
@@ -140,7 +140,7 @@
             let bits = Bit.Vector.Dynamic(repeating: .zero, count: 5)
 
             #expect(bits.count == 5)
-            (0..<5).forEach { n in
+            for n in (0..<5) {
                 let i: Index<Bit> = Index<Bit>(integerLiteral: UInt(n))
                 #expect(bits[i] == false)
             }
@@ -250,7 +250,7 @@
         }
     }
 
-    extension BitVectorDynamicTests.`Edge Case` {
+    extension `Bit.Vector.Dynamic Tests`.`Edge Case` {
         @Test
         func `Empty arrays equal`() {
             let a = Bit.Vector.Dynamic()

@@ -6,12 +6,12 @@
     import Tagged
     import Testing
 
-    private enum BitVectorInlineTests {
+    @Suite struct `Bit.Vector.Inline Tests` {
         @Suite struct Unit {}
         @Suite struct `Edge Case` {}
     }
 
-    extension BitVectorInlineTests.Unit {
+    extension `Bit.Vector.Inline Tests`.Unit {
         @Test
         func `Create empty`() {
             let bits = Bit.Vector.Inline<2>()
@@ -172,7 +172,7 @@
         }
     }
 
-    extension BitVectorInlineTests.`Edge Case` {
+    extension `Bit.Vector.Inline Tests`.`Edge Case` {
         @Test
         func `Word boundary`() throws {
             var bits = try Bit.Vector.Inline<2>(count: 100)

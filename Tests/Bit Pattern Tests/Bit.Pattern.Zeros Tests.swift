@@ -44,7 +44,7 @@ extension `Bit.Pattern.Zeros Tests` {
         @Test
         func `forEach visits clear bits LSB-first`() {
             var visited: [Int] = []
-            Bit.Pattern<UInt8>.Zeros(sample).forEach { visited.append($0) }
+            for element in Bit.Pattern<UInt8>.Zeros(sample) { visited.append(element) }
             #expect(visited == [0, 1, 4, 6])
         }
 
@@ -52,7 +52,7 @@ extension `Bit.Pattern.Zeros Tests` {
         func `rank0 plus rank1 equals the bound`() {
             let ones = Bit.Pattern<UInt8>.Ones(sample)
             let zeros = Bit.Pattern<UInt8>.Zeros(sample)
-            (UInt(0)...8).forEach { bound in
+            for bound in (UInt(0)...8) {
                 let index = Index<Bit>(_unchecked: Ordinal(bound))
                 let total = zeros.rank(below: index) + ones.rank(below: index)
                 #expect(total == Index<Bit>.Count(_unchecked: Cardinal(bound)))

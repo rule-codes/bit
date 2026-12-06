@@ -73,7 +73,7 @@
 
         @Test
         func `mask computation for various bit positions`() {
-            (0..<64).forEach { bitPosition in
+            for bitPosition in (0..<64) {
                 let word: Index<UInt64> = wordIndex(0)
                 let bit = bitOffset(bitPosition)
 

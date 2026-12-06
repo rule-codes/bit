@@ -5,11 +5,3 @@ extension Swift::Bool {
         self = bit == .one
     }
 }
-
-extension Bit {
-
-    @inlinable
-    public init(_ bool: Bool) {
-        self = bool ? .one : .zero
-    }
-}

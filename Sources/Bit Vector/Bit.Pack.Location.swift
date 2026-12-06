@@ -8,11 +8,6 @@
     public import Tagged
     public import Magnitude
     import Rational
-    public import struct Cardinal.Cardinal
-
-    public import struct Ordinal.Ordinal
-    public import struct Tagged.Tagged
-
     extension Bit.Pack {
 
         public struct Location: Sendable {
@@ -58,7 +53,7 @@
                 _ = Bit.Pack<Word>.bitsPerWordCount(bitsPerWord)
                 let wordIndex: Tagged<Word, Ordinal>
                 let bitOffset: Tagged<Bit, Difference>
-                do {
+                do throws(Ratio<Word, Bit>.Error) {
                     (wordIndex, bitOffset) = try bitsPerWord.quotientAndRemainder(dividing: index)
                 } catch {
                     preconditionFailure("Bit index outside the representable word range: \(error)")
@@ -90,15 +85,18 @@
             bitsPerWord: Ratio<Word, Bit>
         ) -> Index<Bit> {
             precondition(bit.underlying.polarity != .negative)
-            let bitsPerWordValue = Bit.Pack<Word>.bitsPerWordCount(bitsPerWord)
-            let (precedingBits, multiplicationOverflow) = word.underlying.rawValue
-                .multipliedReportingOverflow(by: bitsPerWordValue)
-            precondition(!multiplicationOverflow)
-            let (absolute, additionOverflow) = precedingBits.addingReportingOverflow(
-                bit.underlying.magnitude.value.rawValue
-            )
-            precondition(!additionOverflow)
-            return Index<Bit>(_unchecked: Ordinal(absolute))
+            _ = Bit.Pack<Word>.bitsPerWordCount(bitsPerWord)
+            let firstBit: Index<Bit>
+            do throws(Ratio<Word, Bit>.Error) {
+                firstBit = try bitsPerWord.applying(to: word)
+            } catch {
+                preconditionFailure("Word index outside the representable bit range: \(error)")
+            }
+            do throws(Ordinal.Error) {
+                return try firstBit + bit
+            } catch {
+                preconditionFailure("Bit index outside the representable range: \(error)")
+            }
         }
     }
 #endif

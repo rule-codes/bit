@@ -9,9 +9,6 @@
     import Magnitude
     import Rational
 
-    public import struct Cardinal.Cardinal
-    public import struct Tagged.Tagged
-
     extension Bit {
 
         public struct Pack<Word: FixedWidthInteger & UnsignedInteger & Sendable>: Sendable {
@@ -29,7 +26,7 @@
                 let bitsPerWordRaw = Self.bitsPerWordCount(bitsPerWord)
                 let wordCount: Tagged<Word, Cardinal>
                 let remainingBits: Tagged<Bit, Cardinal>
-                do {
+                do throws(Ratio<Word, Bit>.Error) {
                     (wordCount, remainingBits) = try bitsPerWord.quotientAndRemainder(dividing: count)
                 } catch {
                     preconditionFailure("Bit count outside the representable word range: \(error)")
@@ -37,12 +34,7 @@
                 let hasPartialWord = remainingBits.underlying.rawValue > 0
                 let roundedWordCount: Tagged<Word, Cardinal>
                 if hasPartialWord {
-                    let (next, overflow) = wordCount.underlying.rawValue
-                        .addingReportingOverflow(1)
-                    precondition(!overflow)
-                    roundedWordCount = Tagged<Word, Cardinal>(
-                        _unchecked: Cardinal(next)
-                    )
+                    roundedWordCount = wordCount + .one
                 } else {
                     roundedWordCount = wordCount
                 }
@@ -71,8 +63,8 @@
         @usableFromInline
         static func bitsPerWordCount(_ bitsPerWord: Ratio<Word, Bit>) -> UInt {
             let count: UInt
-            do {
-                count = try bitsPerWord.value.integer(as: UInt.self)
+            do throws(Ratio<Word, Bit>.Error) {
+                count = try bitsPerWord.integer(as: UInt.self)
             } catch {
                 preconditionFailure("Bits per word is not a whole number of bits: \(error)")
             }

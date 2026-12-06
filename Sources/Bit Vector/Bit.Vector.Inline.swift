@@ -60,7 +60,7 @@
                     }
 
                     let countWords = Int(bitPattern: pack.words.count)
-                    (countWords..<wordCount).forEach { i in
+                    for i in (countWords..<wordCount) {
                         _storage[i] = 0
                     }
                 }
@@ -185,7 +185,7 @@
 
         @inlinable
         public mutating func removeAll() {
-            (0..<wordCount).forEach { i in
+            for i in (0..<wordCount) {
                 _storage[i] = 0
             }
             _count = .zero
@@ -243,7 +243,7 @@
         @inlinable
         public func hash(into hasher: inout Hasher) {
             hasher.combine(_count)
-            (0..<wordCount).forEach { i in
+            for i in (0..<wordCount) {
                 hasher.combine(_storage[i])
             }
         }

@@ -46,11 +46,8 @@
         public mutating func next() -> Index<Bit>? {
 
             while _currentWord == 0 {
-                let (rawNext, overflow) =
-                    _wordIndex.underlying.rawValue.addingReportingOverflow(1)
-                guard !overflow else { return nil }
-                let next = Tagged<UInt, Ordinal>(_unchecked: Ordinal(rawNext))
-                guard rawNext < _wordCount.underlying.rawValue else { return nil }
+                let next = _wordIndex + .one
+                guard next < _wordCount else { return nil }
                 _wordIndex = next
                 unsafe _currentWord = ~_words[_wordIndex]
             }

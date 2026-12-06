@@ -88,7 +88,7 @@
                     }
 
                     let countWords = Int(bitPattern: countPack.words.count)
-                    (countWords..<_storage.count).forEach { i in
+                    for i in (countWords..<_storage.count) {
                         _storage[i] = 0
                     }
                 }
@@ -211,7 +211,7 @@
 
         @inlinable
         public mutating func removeAll() {
-            (0..<_storage.count).forEach { i in
+            for i in (0..<_storage.count) {
                 _storage[i] = 0
             }
             _count = .zero

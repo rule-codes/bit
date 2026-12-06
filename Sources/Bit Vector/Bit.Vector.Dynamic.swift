@@ -4,6 +4,8 @@
     import Difference
     public import Index
     public import Ordinal
+    public import Ownership
+    public import Property
     public import Tagged
 
     extension Bit.Vector {
@@ -251,13 +253,13 @@
                 let oldLoc = Bit.Pack<UInt>.Location(count: _count, bitsPerWord: .width)
                 var firstFullWord = Int(bitPattern: oldLoc.word)
                 if oldLoc.bit > .zero {
-                    let highMask: UInt = ~0 << oldLoc.bit.underlying.magnitude.value.rawValue
+                    let highMask: UInt = ~(oldLoc.mask &- 1)
                     _storage[oldLoc.word] |= highMask
                     firstFullWord += 1
                 }
                 let keptWordCount = Swift.min(oldWordCount, newWordCount)
                 if firstFullWord < keptWordCount {
-                    (firstFullWord..<keptWordCount).forEach { i in
+                    for i in (firstFullWord..<keptWordCount) {
                         _storage[i] = ~0
                     }
                 }
@@ -302,6 +304,26 @@
             _storage[loc.word] ^= loc.mask
         }
 
+    }
+
+    extension Bit.Vector.Dynamic {
+
+        @inlinable
+        public var ones: Property<Bit.Vector.Ones, Self>.Inout {
+            mutating _read {
+                yield Property<Bit.Vector.Ones, Self>.Inout(&self)
+            }
+        }
+    }
+
+    extension Bit.Vector.Dynamic {
+
+        @inlinable
+        public var zeros: Property<Bit.Vector.Zeros, Self>.Inout {
+            mutating _read {
+                yield Property<Bit.Vector.Zeros, Self>.Inout(&self)
+            }
+        }
     }
 
     extension Bit.Vector.Dynamic: Equatable {

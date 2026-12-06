@@ -40,7 +40,7 @@ extension `Bit.Pattern.Ones Tests` {
         @Test
         func `forEach visits set bits LSB-first`() {
             var visited: [Int] = []
-            Bit.Pattern<UInt8>.Ones(sample).forEach { visited.append($0) }
+            for element in Bit.Pattern<UInt8>.Ones(sample) { visited.append(element) }
             #expect(visited == [2, 3, 5, 7])
         }
 
