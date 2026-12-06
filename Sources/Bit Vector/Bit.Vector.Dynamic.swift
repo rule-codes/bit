@@ -4,7 +4,7 @@
     import Difference
     public import Index
     public import Ordinal
-    public import Ownership
+    import Ownership
     public import Property
     public import Tagged
 

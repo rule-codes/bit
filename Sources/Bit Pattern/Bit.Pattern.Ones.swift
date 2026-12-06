@@ -60,25 +60,6 @@ extension Bit.Pattern.Ones {
 
 extension Bit.Pattern.Ones: Swift::Sequence {
 
-    /// The positions of the set bits, lowest first.
-    public struct Iterator: Swift::IteratorProtocol {
-        @usableFromInline
-        var remaining: Carrier
-
-        @inlinable
-        init(remaining: Carrier) {
-            self.remaining = remaining
-        }
-
-        @inlinable
-        public mutating func next() -> Int? {
-            guard remaining != 0 else { return nil }
-            let position = remaining.trailingZeroBitCount
-            remaining &= remaining &- 1
-            return position
-        }
-    }
-
     @inlinable
     public func makeIterator() -> Iterator {
         Iterator(remaining: word)

@@ -77,7 +77,8 @@
                 bits[150] = true
 
                 var visited: [Index<Bit>] = []
-                for element in bits.ones { visited.append(element) }
+                var ones = bits.ones
+                while let element = ones.next() { visited.append(element) }
 
                 #expect(visited.count == 3)
                 let expected0: Index<Bit> = 5
@@ -97,7 +98,8 @@
                 bits[7] = true
 
                 var visited: [Index<Bit>] = []
-                for element in bits.zeros { visited.append(element) }
+                var zeros = bits.zeros
+                while let element = zeros.next() { visited.append(element) }
 
                 #expect(visited.count == 8)
                 let expected0: Index<Bit> = 0

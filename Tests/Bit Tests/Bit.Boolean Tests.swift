@@ -3,13 +3,13 @@
     import Bit
     import Testing
 
-    @Suite struct `Bit.Boolean Algebra Tests` {
+    @Suite struct `Bit.Boolean Tests` {
         @Suite struct Unit {}
         @Suite struct `Edge Case` {}
         @Suite struct Integration {}
     }
 
-    extension `Bit.Boolean Algebra Tests`.Unit {
+    extension `Bit.Boolean Tests`.Unit {
         @Test
         func `conjunction monoid has identity one and combines with AND`() {
             let m = Algebra.Monoid<Bit>.conjunction
@@ -29,7 +29,7 @@
         }
     }
 
-    extension `Bit.Boolean Algebra Tests`.Unit {
+    extension `Bit.Boolean Tests`.Unit {
         @Test
         func `boolean semiring zero is .zero and one is .one`() {
             let sr = Algebra.Semiring<Bit>.Commutative()
@@ -47,7 +47,7 @@
         }
     }
 
-    extension `Bit.Boolean Algebra Tests`.Unit {
+    extension `Bit.Boolean Tests`.Unit {
         @Test
         func `disjunction semilattice has identity zero`() {
             let or = Algebra.Semilattice<Bit>.disjunction
@@ -80,7 +80,7 @@
         }
     }
 
-    extension `Bit.Boolean Algebra Tests`.Unit {
+    extension `Bit.Boolean Tests`.Unit {
         @Test
         func `bit lattice: join is OR, meet is AND`() {
             let l = Algebra.Lattice<Bit>()

@@ -1,5 +1,11 @@
 #if Vector
-
+    public import Cardinal
+    import Carrier
+    public import Index
+    public import Ordinal
+    public import Ownership
+    public import Property
+    import Tagged
 
     extension Property.Inout where Tag == Bit.Vector.Ones, Base == Bit.Vector.Dynamic {
 
