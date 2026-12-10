@@ -10,7 +10,7 @@
     import Rational
     extension Bit.Pack {
 
-        public struct Location: Sendable {
+        @frozen public struct Location: Sendable {
 
             public let word: Index<Word>
 

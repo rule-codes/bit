@@ -6,7 +6,7 @@
 
     extension Bit.Vector.Dynamic {
 
-        public enum All: Sendable {}
+        @frozen public enum All: Sendable {}
     }
 
     extension Bit.Vector.Dynamic {

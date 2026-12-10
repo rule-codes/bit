@@ -1,7 +1,6 @@
 extension Bit.Pattern.Ones {
 
-    /// The positions of the set bits, lowest first.
-    public struct Iterator {
+    @frozen public struct Iterator {
         @usableFromInline
         var remaining: Carrier
 

@@ -3,9 +3,7 @@
     import Ordinal
     import Tagged
 
-    /// The iterator of `Bit.Vector.Bounded`, `Bit.Vector.Inline` and
-    /// `Bit.Vector.Dynamic` as a `Swift.Sequence`: their bits in order, as `Bool`.
-    public struct __BitVectorIterator<Base: Bit.Vector.`Protocol`> {
+    @frozen public struct __BitVectorIterator<Base: Bit.Vector.`Protocol`> {
         @usableFromInline
         let _base: Base
 

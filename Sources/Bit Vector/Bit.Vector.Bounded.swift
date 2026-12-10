@@ -9,7 +9,7 @@
 
     extension Bit.Vector {
 
-        public struct Bounded: Sendable {
+        @frozen public struct Bounded: Sendable {
             @usableFromInline
             let _capacity: Index<Bit>.Count
 

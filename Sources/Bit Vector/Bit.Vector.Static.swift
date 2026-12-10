@@ -7,7 +7,7 @@
     import Tagged
 
     extension Bit.Vector {
-        public struct Static<let wordCount: Int>: Sendable {
+        @frozen public struct Static<let wordCount: Int>: Sendable {
             @usableFromInline
             package var _storage: InlineArray<wordCount, UInt>
 

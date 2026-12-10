@@ -9,7 +9,7 @@
     extension Bit {
 
         @safe
-        public struct Vector: ~Copyable {
+        @frozen public struct Vector: ~Copyable {
             @usableFromInline
             package var _words: UnsafeMutablePointer<UInt>
 
@@ -83,13 +83,21 @@
     extension Bit.Vector {
 
         @inlinable
-        public func withUnsafeBufferPointer<R>(_ body: (UnsafeBufferPointer<UInt>) -> R) -> R {
-            return unsafe body(UnsafeBufferPointer(start: _words, count: _wordCount))
+        public var words: Span<UInt> {
+            @_lifetime(borrow self)
+            borrowing get {
+                let span = unsafe Span(_unsafeStart: _words, count: Int(bitPattern: _wordCount))
+                return unsafe _overrideLifetime(span, borrowing: self)
+            }
         }
 
         @inlinable
-        public func withUnsafeMutableBufferPointer<R>(_ body: (UnsafeMutableBufferPointer<UInt>) -> R) -> R {
-            return unsafe body(UnsafeMutableBufferPointer(start: _words, count: _wordCount))
+        public var mutableWords: MutableSpan<UInt> {
+            @_lifetime(&self)
+            mutating get {
+                let span = unsafe MutableSpan(_unsafeStart: _words, count: Int(bitPattern: _wordCount))
+                return unsafe _overrideLifetime(span, mutating: &self)
+            }
         }
     }
 

@@ -6,7 +6,7 @@ public import Tagged
 
 extension Bit.Pattern {
 
-    public struct Zeros {
+    @frozen public struct Zeros {
         @usableFromInline
         let word: Carrier
 
@@ -52,7 +52,6 @@ extension Bit.Pattern.Zeros {
 
 extension Bit.Pattern.Zeros: Swift::Sequence {
 
-    /// The positions of the clear bits, lowest first.
     @inlinable
     public func makeIterator() -> Bit.Pattern<Carrier>.Ones.Iterator {
         Bit.Pattern<Carrier>.Ones(~word).makeIterator()

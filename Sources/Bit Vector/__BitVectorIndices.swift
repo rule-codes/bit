@@ -6,13 +6,7 @@
     public import Ordinal
     public import Tagged
 
-    /// The indices of the bits of a vector that equal `bit`, in increasing order.
-    ///
-    /// `vector.ones` and `vector.zeros` of `Bit.Vector.Bounded`, `Bit.Vector.Static`
-    /// and `Bit.Vector.Inline` give this view, as `Bit.Vector.Ones.Bounded`,
-    /// `Bit.Vector.Zeros.Static<n>` and the rest. It holds a copy of the vector and is its
-    /// own iterator.
-    public struct __BitVectorIndices<Base: Bit.Vector.`Protocol`> {
+    @frozen public struct __BitVectorIndices<Base: Bit.Vector.`Protocol`> {
         @usableFromInline
         let _base: Base
 
@@ -45,21 +39,18 @@
 
     extension __BitVectorIndices {
 
-        /// The bits of the word at `offset` that equal `bit`, as ones.
         @usableFromInline
         func _word(_ offset: Int) -> UInt {
             let word = _base[word: Index<UInt>(_unchecked: Ordinal(UInt(offset)))]
             return _bit == .one ? word : ~word
         }
 
-        /// The bit the view finds.
         @inlinable
         public var bit: Bit { _bit }
     }
 
     extension __BitVectorIndices {
 
-        /// The first index of a bit that equals `bit`, if it is less than `max`.
         @inlinable
         public func first(max: Index<Bit>.Count) -> Index<Bit>? {
             for offset in 0..<_wordEnd {

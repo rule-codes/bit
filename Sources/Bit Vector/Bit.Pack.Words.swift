@@ -9,7 +9,7 @@
     import Rational
     extension Bit.Pack {
 
-        public struct Words: Sendable {
+        @frozen public struct Words: Sendable {
 
             public let count: Tagged<Word, Cardinal>
 

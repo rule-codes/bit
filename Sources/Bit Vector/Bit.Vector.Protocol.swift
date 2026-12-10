@@ -24,7 +24,6 @@
 
     extension _BitVectorProtocol where Self: ~Copyable {
 
-        /// The words that hold the `count` bits.
         @usableFromInline
         var _wordExtent: Int {
             Int(bitPattern: Bit.Pack<UInt>(count: count, bitsPerWord: .width).words.count)

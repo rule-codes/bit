@@ -10,7 +10,7 @@
 
     extension Bit.Vector {
 
-        public struct Dynamic: Sendable {
+        @frozen public struct Dynamic: Sendable {
             @usableFromInline
             var _storage: ContiguousArray<UInt>
 
@@ -197,8 +197,6 @@
             _storage[loc.word] &= ~loc.mask
         }
 
-        /// Removes every bit. With `.released` (the default) the words are freed; with `.kept` they stay
-        /// allocated for the bits appended next.
         @inlinable
         public mutating func removeAll(capacity: Bit.Vector.Retention = .released) {
             _storage.removeAll(keepingCapacity: capacity == .kept)

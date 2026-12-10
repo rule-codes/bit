@@ -8,7 +8,7 @@
     extension Bit.Vector.Ones {
 
         @safe
-        public struct View: Copyable, ~Escapable {
+        @frozen public struct View: Copyable, ~Escapable {
             @usableFromInline
             let _words: UnsafeMutablePointer<UInt>
 

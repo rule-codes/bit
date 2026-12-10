@@ -1,6 +1,6 @@
 #if Vector
     extension Bit.Vector {
 
-        public enum Set: Sendable {}
+        @frozen public enum Set: Sendable {}
     }
 #endif

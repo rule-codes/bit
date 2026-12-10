@@ -2,7 +2,7 @@ public import Bit
 
 extension Bit.Pattern {
 
-    public struct Mask: Equatable, Hashable {
+    @frozen public struct Mask: Equatable, Hashable {
 
         public let underlying: Carrier
 

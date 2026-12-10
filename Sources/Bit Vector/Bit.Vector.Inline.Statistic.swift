@@ -9,7 +9,7 @@
 
     extension Bit.Vector.Inline {
 
-        public enum Statistic: Sendable {}
+        @frozen public enum Statistic: Sendable {}
     }
 
     extension Bit.Vector.Inline.Statistic {

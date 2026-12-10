@@ -6,7 +6,7 @@ public import Tagged
 
 extension Bit.Pattern {
 
-    public struct Ones {
+    @frozen public struct Ones {
         @usableFromInline
         let word: Carrier
 

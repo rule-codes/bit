@@ -11,7 +11,7 @@
 
     extension Bit {
 
-        public struct Pack<Word: FixedWidthInteger & UnsignedInteger & Sendable>: Sendable {
+        @frozen public struct Pack<Word: FixedWidthInteger & UnsignedInteger & Sendable>: Sendable {
 
             public let words: Words
 
@@ -58,8 +58,6 @@
 
     extension Bit.Pack {
 
-        /// The bits a `bitsPerWord` ratio places in each word: a whole number from 1
-        /// through `Word.bitWidth`, since a word holds no more bits than its width.
         @usableFromInline
         static func bitsPerWordCount(_ bitsPerWord: Ratio<Word, Bit>) -> UInt {
             let count: UInt

@@ -9,7 +9,7 @@
     import Rational
     extension Bit.Pack {
 
-        public struct Bits: Sendable {
+        @frozen public struct Bits: Sendable {
 
             public let unused: Tagged<Bit, Cardinal>
 

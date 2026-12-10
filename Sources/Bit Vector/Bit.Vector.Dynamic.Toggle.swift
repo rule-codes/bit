@@ -8,7 +8,7 @@
 
     extension Bit.Vector.Dynamic {
 
-        public enum Toggle: Sendable {}
+        @frozen public enum Toggle: Sendable {}
     }
 
     extension Bit.Vector.Dynamic {
