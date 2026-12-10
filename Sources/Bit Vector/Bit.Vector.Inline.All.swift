@@ -20,6 +20,7 @@
 
         @inlinable
         public var all: All.View {
+            @_lifetime(&self)
             mutating _read { yield.init(&self) }
         }
     }

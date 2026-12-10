@@ -23,6 +23,7 @@
 
         @inlinable
         public var statistic: Statistic.View {
+            @_lifetime(&self)
             mutating _read { yield.init(&self) }
         }
     }
