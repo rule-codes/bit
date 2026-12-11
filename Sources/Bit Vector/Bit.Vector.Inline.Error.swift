@@ -4,7 +4,8 @@
     public import Ordinal
     import Tagged
 
-    @frozen public enum __BitVectorInlineError: Swift::Error, Sendable, Equatable {
+    // UNFROZEN: error cases may grow
+    public enum __BitVectorInlineError: Swift::Error, Sendable, Equatable {
         case bounds(index: Index<Bit>, count: Index<Bit>.Count)
         case overflow
     }

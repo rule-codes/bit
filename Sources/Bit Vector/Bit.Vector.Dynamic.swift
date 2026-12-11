@@ -10,7 +10,8 @@
 
     extension Bit.Vector {
 
-        @frozen public struct Dynamic: Sendable {
+        // UNFROZEN: storage is an implementation detail and may change
+        public struct Dynamic: Sendable {
             @usableFromInline
             var _storage: ContiguousArray<UInt>
 

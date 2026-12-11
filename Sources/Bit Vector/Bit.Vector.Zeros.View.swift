@@ -7,8 +7,9 @@
 
     extension Bit.Vector.Zeros {
 
+        // UNFROZEN: traversal state is an implementation detail and may change
         @safe
-        @frozen public struct View: Copyable, ~Escapable {
+        public struct View: Copyable, ~Escapable {
             @usableFromInline
             let _words: UnsafeMutablePointer<UInt>
 

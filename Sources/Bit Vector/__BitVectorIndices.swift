@@ -6,7 +6,8 @@
     public import Ordinal
     public import Tagged
 
-    @frozen public struct __BitVectorIndices<Base: Bit.Vector.`Protocol`> {
+    // UNFROZEN: traversal state is an implementation detail and may change
+    public struct __BitVectorIndices<Base: Bit.Vector.`Protocol`> {
         @usableFromInline
         let _base: Base
 

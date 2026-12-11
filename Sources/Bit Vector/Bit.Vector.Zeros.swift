@@ -1,7 +1,7 @@
 #if Vector
     extension Bit.Vector {
 
-        @frozen public enum Zeros: Sendable {}
+        public enum Zeros: Sendable {}
     }
 
     extension Bit.Vector.Zeros {

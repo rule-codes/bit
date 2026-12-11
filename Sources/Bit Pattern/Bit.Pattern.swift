@@ -6,7 +6,7 @@ public import Tagged
 
 extension Bit {
 
-    @frozen public enum Pattern<Carrier: FixedWidthInteger & UnsignedInteger> {}
+    public enum Pattern<Carrier: FixedWidthInteger & UnsignedInteger> {}
 }
 
 extension Bit.Pattern.Mask {

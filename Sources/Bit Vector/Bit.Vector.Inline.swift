@@ -8,7 +8,8 @@
     public import Tagged
 
     extension Bit.Vector {
-        @frozen public struct Inline<let wordCount: Int>: Sendable {
+        // UNFROZEN: storage is an implementation detail and may change
+        public struct Inline<let wordCount: Int>: Sendable {
             @usableFromInline
             package var _storage: InlineArray<wordCount, UInt>
 

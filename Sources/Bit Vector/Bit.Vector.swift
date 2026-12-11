@@ -8,8 +8,9 @@
 
     extension Bit {
 
+        // UNFROZEN: storage is an implementation detail and may change
         @safe
-        @frozen public struct Vector: ~Copyable {
+        public struct Vector: ~Copyable {
             @usableFromInline
             package var _words: UnsafeMutablePointer<UInt>
 

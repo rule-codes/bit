@@ -3,7 +3,8 @@
     import Ordinal
     import Tagged
 
-    @frozen public struct __BitVectorIterator<Base: Bit.Vector.`Protocol`> {
+    // UNFROZEN: traversal state is an implementation detail and may change
+    public struct __BitVectorIterator<Base: Bit.Vector.`Protocol`> {
         @usableFromInline
         let _base: Base
 

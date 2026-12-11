@@ -9,7 +9,7 @@
 
     extension Bit.Vector.Inline {
 
-        @frozen public enum Capacity: Sendable {}
+        public enum Capacity: Sendable {}
     }
 
     extension Bit.Vector.Inline.Capacity {

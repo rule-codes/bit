@@ -9,7 +9,7 @@
 
     extension Bit.Vector.Bounded {
 
-        @frozen public enum Capacity: Sendable {}
+        public enum Capacity: Sendable {}
     }
 
     extension Bit.Vector.Bounded {

@@ -6,7 +6,7 @@
 
     extension Bit.Vector.Bounded {
 
-        @frozen public enum All: Sendable {}
+        public enum All: Sendable {}
     }
 
     extension Bit.Vector.Bounded {
