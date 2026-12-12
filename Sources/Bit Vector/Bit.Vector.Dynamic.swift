@@ -329,9 +329,17 @@
     extension Bit.Vector.Dynamic: CustomStringConvertible {
 
         public var description: String {
-            let bits = prefix(64).map { $0 ? "1" : "0" }.joined()
-            let suffix = Int(clamping: _count) > 64 ? "..." : ""
-            return "Bit.Vector.Dynamic(\(bits)\(suffix))"
+            var text = String()
+            text.reserveCapacity(96)
+            text += "Bit.Vector.Dynamic("
+            for bit in prefix(64) {
+                text += bit ? "1" : "0"
+            }
+            if Int(clamping: _count) > 64 {
+                text += "..."
+            }
+            text += ")"
+            return text
         }
     }
 #endif
