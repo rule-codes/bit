@@ -21,7 +21,7 @@
 
             @inlinable
             public init(capacity: Index<Bit>.Count) {
-                let pack = Bit.Pack<UInt>(count: capacity, bitsPerWord: .width)
+                let pack = Bit.Pack<UInt>(count: capacity)
 
                 self._wordCount = pack.words.count
                 self.capacity = capacity
@@ -53,12 +53,12 @@
         public subscript(index: Index<Bit>) -> Bool {
             get {
                 precondition(index < capacity, "Index out of bounds")
-                let location = Bit.Pack<UInt>.Location(index: index, bitsPerWord: .width)
+                let location = Bit.Pack<UInt>.Location(index: index)
                 return unsafe (_words[location.word] & location.mask) != 0
             }
             nonmutating set {
                 precondition(index < capacity, "Index out of bounds")
-                let location = Bit.Pack<UInt>.Location(index: index, bitsPerWord: .width)
+                let location = Bit.Pack<UInt>.Location(index: index)
                 let current = unsafe _words[location.word]
                 if newValue {
                     unsafe _words[location.word] = current | location.mask
@@ -128,7 +128,7 @@
         @inlinable
         public nonmutating func toggle(_ index: Index<Bit>) {
             precondition(index < capacity, "Index out of bounds")
-            let location = Bit.Pack<UInt>.Location(index: index, bitsPerWord: .width)
+            let location = Bit.Pack<UInt>.Location(index: index)
             let current = unsafe _words[location.word]
             unsafe _words[location.word] = current ^ location.mask
         }

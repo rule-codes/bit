@@ -58,6 +58,21 @@
 
     extension Bit.Pack {
 
+        @inlinable
+        public init(count: Tagged<Bit, Cardinal>) {
+            let width = UInt(Word.bitWidth)
+            let total = count.underlying.rawValue
+            let remaining = total % width
+            let wordCount = total / width + (remaining > 0 ? 1 : 0)
+            self.words = Words(count: Tagged<Word, Cardinal>(_unchecked: Cardinal(wordCount)))
+            self.bits = Bits(
+                unused: Tagged<Bit, Cardinal>(_unchecked: Cardinal(remaining > 0 ? width - remaining : 0))
+            )
+        }
+    }
+
+    extension Bit.Pack {
+
         @usableFromInline
         static func bitsPerWordCount(_ bitsPerWord: Ratio<Word, Bit>) -> UInt {
             let count: UInt

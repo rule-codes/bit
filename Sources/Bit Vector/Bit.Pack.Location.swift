@@ -81,6 +81,29 @@
     extension Bit.Pack.Location {
 
         @inlinable
+        public init(index: Index<Bit>) {
+            let width = UInt(Word.bitWidth)
+            let position = index.underlying.rawValue
+            let offset = position % width
+            self.word = Index<Word>(_unchecked: Ordinal(position / width))
+            self.bit = Tagged<Bit, Difference>(_unchecked: .positive(Magnitude(Cardinal(offset))))
+            self.mask = Word(1) << offset
+        }
+
+        @inlinable
+        public init(count: Tagged<Bit, Cardinal>) {
+            self.init(index: Index<Bit>(_unchecked: Ordinal(count.underlying.rawValue)))
+        }
+
+        @inlinable
+        public func index() -> Index<Bit> {
+            Index<Bit>(self)
+        }
+    }
+
+    extension Bit.Pack.Location {
+
+        @inlinable
         public func index(
             bitsPerWord: Ratio<Word, Bit>
         ) -> Index<Bit> {

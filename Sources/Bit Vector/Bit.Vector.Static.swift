@@ -31,11 +31,11 @@
         @inlinable
         public subscript(index: Index<Bit>) -> Bool {
             get {
-                let location = Bit.Pack<UInt>.Location(index: index, bitsPerWord: .width)
+                let location = Bit.Pack<UInt>.Location(index: index)
                 return (_storage[location.word] & location.mask) != 0
             }
             set {
-                let location = Bit.Pack<UInt>.Location(index: index, bitsPerWord: .width)
+                let location = Bit.Pack<UInt>.Location(index: index)
                 if newValue {
                     _storage[location.word] |= location.mask
                 } else {
@@ -67,7 +67,7 @@
         @inlinable
         public mutating func toggle(_ index: Index<Bit>) {
             precondition(index < Self.capacity, "Index out of bounds")
-            let location = Bit.Pack<UInt>.Location(index: index, bitsPerWord: .width)
+            let location = Bit.Pack<UInt>.Location(index: index)
             _storage[location.word] ^= location.mask
         }
     }

@@ -22,7 +22,7 @@
 
             @inlinable
             public init(capacity: Index<Bit>.Count) {
-                let pack = Bit.Pack<UInt>(count: capacity, bitsPerWord: .width)
+                let pack = Bit.Pack<UInt>(count: capacity)
                 self._capacity = capacity
                 self._storage = ContiguousArray(repeating: 0, count: pack.words.count)
                 self._count = .zero
@@ -33,7 +33,7 @@
                 guard count <= capacity else {
                     throw .overflow
                 }
-                let pack = Bit.Pack<UInt>(count: capacity, bitsPerWord: .width)
+                let pack = Bit.Pack<UInt>(count: capacity)
                 self._capacity = capacity
                 self._storage = ContiguousArray(repeating: 0, count: pack.words.count)
                 self._count = count
@@ -58,13 +58,13 @@
                 guard count <= capacity else {
                     throw .overflow
                 }
-                let pack = Bit.Pack<UInt>(count: capacity, bitsPerWord: .width)
+                let pack = Bit.Pack<UInt>(count: capacity)
                 self._capacity = capacity
                 self._storage = ContiguousArray(repeating: value ? ~0 : 0, count: pack.words.count)
                 self._count = count
 
                 if value && count > .zero {
-                    let countPack = Bit.Pack<UInt>(count: count, bitsPerWord: .width)
+                    let countPack = Bit.Pack<UInt>(count: count)
                     if countPack.bits.unused > .zero {
 
                         let lastWord = {
@@ -114,7 +114,7 @@
         public var last: Bool? {
             guard _count > .zero else { return nil }
             let lastIndex = _count.subtract.saturating(.one)
-            let loc = Bit.Pack<UInt>.Location(count: lastIndex, bitsPerWord: .width)
+            let loc = Bit.Pack<UInt>.Location(count: lastIndex)
             return (_storage[loc.word] & loc.mask) != 0
         }
     }
@@ -125,12 +125,12 @@
         public subscript(index: Index<Bit>) -> Bool {
             get {
                 precondition(index < _count, "Index out of bounds")
-                let loc: Bit.Pack<UInt>.Location = index.location(bitsPerWord: .width)
+                let loc: Bit.Pack<UInt>.Location = index.location()
                 return (_storage[loc.word] & loc.mask) != 0
             }
             set {
                 precondition(index < _count, "Index out of bounds")
-                let loc: Bit.Pack<UInt>.Location = index.location(bitsPerWord: .width)
+                let loc: Bit.Pack<UInt>.Location = index.location()
                 if newValue {
                     _storage[loc.word] |= loc.mask
                 } else {
@@ -144,7 +144,7 @@
             guard index < _count else {
                 throw .bounds(index: index, count: _count)
             }
-            let loc: Bit.Pack<UInt>.Location = index.location(bitsPerWord: .width)
+            let loc: Bit.Pack<UInt>.Location = index.location()
             return (_storage[loc.word] & loc.mask) != 0
         }
     }
@@ -163,7 +163,7 @@
             guard _count < _capacity else {
                 throw .overflow
             }
-            let loc = Bit.Pack<UInt>.Location(count: _count, bitsPerWord: .width)
+            let loc = Bit.Pack<UInt>.Location(count: _count)
             if value {
                 _storage[loc.word] |= loc.mask
             }
@@ -180,7 +180,7 @@
         public mutating func popLast() -> Bool? {
             guard _count > .zero else { return nil }
             _count = _count.subtract.saturating(.one)
-            let loc = Bit.Pack<UInt>.Location(count: _count, bitsPerWord: .width)
+            let loc = Bit.Pack<UInt>.Location(count: _count)
             let value = (_storage[loc.word] & loc.mask) != 0
             _storage[loc.word] &= ~loc.mask
             return value
@@ -190,7 +190,7 @@
         public mutating func removeLast() {
             precondition(_count > .zero, "Cannot remove from empty vector")
             _count = _count.subtract.saturating(.one)
-            let loc = Bit.Pack<UInt>.Location(count: _count, bitsPerWord: .width)
+            let loc = Bit.Pack<UInt>.Location(count: _count)
             _storage[loc.word] &= ~loc.mask
         }
 
@@ -210,7 +210,7 @@
             guard index < _count else {
                 throw .bounds(index: index, count: _count)
             }
-            let loc: Bit.Pack<UInt>.Location = index.location(bitsPerWord: .width)
+            let loc: Bit.Pack<UInt>.Location = index.location()
             _storage[loc.word] |= loc.mask
         }
 
@@ -219,7 +219,7 @@
             guard index < _count else {
                 throw .bounds(index: index, count: _count)
             }
-            let loc: Bit.Pack<UInt>.Location = index.location(bitsPerWord: .width)
+            let loc: Bit.Pack<UInt>.Location = index.location()
             _storage[loc.word] &= ~loc.mask
         }
 
@@ -228,7 +228,7 @@
             guard index < _count else {
                 throw .bounds(index: index, count: _count)
             }
-            let loc: Bit.Pack<UInt>.Location = index.location(bitsPerWord: .width)
+            let loc: Bit.Pack<UInt>.Location = index.location()
             _storage[loc.word] ^= loc.mask
         }
     }
@@ -246,7 +246,7 @@
         @inlinable
         public static func == (lhs: Self, rhs: Self) -> Bool {
             guard lhs._count == rhs._count else { return false }
-            let pack = Bit.Pack<UInt>(count: lhs._count, bitsPerWord: .width)
+            let pack = Bit.Pack<UInt>(count: lhs._count)
             let end = pack.words.count.map(Ordinal.init)
             var w: Tagged<UInt, Ordinal> = .zero
             while w < end {
@@ -261,7 +261,7 @@
 
         @inlinable
         public func hash(into hasher: inout Hasher) {
-            let pack = Bit.Pack<UInt>(count: _count, bitsPerWord: .width)
+            let pack = Bit.Pack<UInt>(count: _count)
             let end = pack.words.count.map(Ordinal.init)
             hasher.combine(_count)
             var w: Tagged<UInt, Ordinal> = .zero

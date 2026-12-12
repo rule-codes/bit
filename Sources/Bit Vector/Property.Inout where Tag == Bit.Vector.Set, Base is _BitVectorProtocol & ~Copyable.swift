@@ -18,7 +18,7 @@
                 "Range upper bound exceeds count"
             )
 
-            let startLoc = Bit.Pack<UInt>.Location(index: range.lowerBound, bitsPerWord: .width)
+            let startLoc = Bit.Pack<UInt>.Location(index: range.lowerBound)
 
             let endIndex = {
                 do {
@@ -27,10 +27,7 @@
                     preconditionFailure("A non-empty range has a predecessor of its upper bound")
                 }
             }()
-            let endLoc = Bit.Pack<UInt>.Location(
-                index: endIndex,
-                bitsPerWord: .width
-            )
+            let endLoc = Bit.Pack<UInt>.Location(index: endIndex)
             let startBit = Index<Bit>.Count(
                 _unchecked: startLoc.bit.underlying.magnitude.value
             )

@@ -26,7 +26,7 @@
 
         @usableFromInline
         var _wordExtent: Int {
-            Int(bitPattern: Bit.Pack<UInt>(count: count, bitsPerWord: .width).words.count)
+            Int(bitPattern: Bit.Pack<UInt>(count: count).words.count)
         }
 
         @usableFromInline
@@ -71,7 +71,7 @@
 
         @usableFromInline
         static func _set(_ vector: inout Self) {
-            let pack = Bit.Pack<UInt>(count: vector.count, bitsPerWord: .width)
+            let pack = Bit.Pack<UInt>(count: vector.count)
             let extent = vector._wordExtent
             for offset in (0..<extent) {
                 vector[word: _word(offset)] = ~0
@@ -94,7 +94,7 @@
                         bit: .init(Difference(exactly: w.trailingZeroBitCount))
                     )
                     self[word: Self._word(offset)] = w & (w &- 1)
-                    let globalIndex = location.index(bitsPerWord: .width)
+                    let globalIndex = location.index()
                     guard globalIndex < count else { return nil }
                     return globalIndex
                 }

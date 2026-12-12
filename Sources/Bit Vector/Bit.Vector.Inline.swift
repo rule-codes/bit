@@ -41,7 +41,7 @@
                 self._count = count
 
                 if value && count > .zero {
-                    let pack = Bit.Pack<UInt>(count: count, bitsPerWord: .width)
+                    let pack = Bit.Pack<UInt>(count: count)
                     if pack.bits.unused > .zero {
                         let lastWordIndex = {
                             do {
@@ -94,7 +94,7 @@
         public var last: Bool? {
             guard _count > .zero else { return nil }
             let lastIndex = _count.subtract.saturating(.one)
-            let loc = Bit.Pack<UInt>.Location(count: lastIndex, bitsPerWord: .width)
+            let loc = Bit.Pack<UInt>.Location(count: lastIndex)
             return (_storage[loc.word] & loc.mask) != 0
         }
     }
@@ -104,12 +104,12 @@
         public subscript(index: Index<Bit>) -> Bool {
             get {
                 precondition(index < _count, "Index out of bounds")
-                let loc: Bit.Pack<UInt>.Location = index.location(bitsPerWord: .width)
+                let loc: Bit.Pack<UInt>.Location = index.location()
                 return (_storage[loc.word] & loc.mask) != 0
             }
             set {
                 precondition(index < _count, "Index out of bounds")
-                let loc: Bit.Pack<UInt>.Location = index.location(bitsPerWord: .width)
+                let loc: Bit.Pack<UInt>.Location = index.location()
                 if newValue {
                     _storage[loc.word] |= loc.mask
                 } else {
@@ -123,7 +123,7 @@
             guard index < _count else {
                 throw .bounds(index: index, count: _count)
             }
-            let loc: Bit.Pack<UInt>.Location = index.location(bitsPerWord: .width)
+            let loc: Bit.Pack<UInt>.Location = index.location()
             return (_storage[loc.word] & loc.mask) != 0
         }
     }
@@ -141,7 +141,7 @@
             guard _count < Self._capacity else {
                 throw .overflow
             }
-            let loc = Bit.Pack<UInt>.Location(count: _count, bitsPerWord: .width)
+            let loc = Bit.Pack<UInt>.Location(count: _count)
             if value {
                 _storage[loc.word] |= loc.mask
             }
@@ -158,7 +158,7 @@
         public mutating func popLast() -> Bool? {
             guard _count > .zero else { return nil }
             _count = _count.subtract.saturating(.one)
-            let loc = Bit.Pack<UInt>.Location(count: _count, bitsPerWord: .width)
+            let loc = Bit.Pack<UInt>.Location(count: _count)
             let value = (_storage[loc.word] & loc.mask) != 0
             _storage[loc.word] &= ~loc.mask
             return value
@@ -168,7 +168,7 @@
         public mutating func removeLast() {
             precondition(_count > .zero, "Cannot remove from empty vector")
             _count = _count.subtract.saturating(.one)
-            let loc = Bit.Pack<UInt>.Location(count: _count, bitsPerWord: .width)
+            let loc = Bit.Pack<UInt>.Location(count: _count)
             _storage[loc.word] &= ~loc.mask
         }
 
@@ -187,7 +187,7 @@
             guard index < _count else {
                 throw .bounds(index: index, count: _count)
             }
-            let loc: Bit.Pack<UInt>.Location = index.location(bitsPerWord: .width)
+            let loc: Bit.Pack<UInt>.Location = index.location()
             _storage[loc.word] |= loc.mask
         }
 
@@ -196,7 +196,7 @@
             guard index < _count else {
                 throw .bounds(index: index, count: _count)
             }
-            let loc: Bit.Pack<UInt>.Location = index.location(bitsPerWord: .width)
+            let loc: Bit.Pack<UInt>.Location = index.location()
             _storage[loc.word] &= ~loc.mask
         }
 
@@ -205,7 +205,7 @@
             guard index < _count else {
                 throw .bounds(index: index, count: _count)
             }
-            let loc: Bit.Pack<UInt>.Location = index.location(bitsPerWord: .width)
+            let loc: Bit.Pack<UInt>.Location = index.location()
             _storage[loc.word] ^= loc.mask
         }
     }

@@ -61,7 +61,7 @@
                         word: .init(Ordinal(UInt(offset))),
                         bit: .init(Difference(exactly: word.trailingZeroBitCount))
                     )
-                    let globalIndex = location.index(bitsPerWord: .width)
+                    let globalIndex = location.index()
                     guard globalIndex < max else { return nil }
                     return globalIndex
                 }
