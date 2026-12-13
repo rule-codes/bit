@@ -16,9 +16,9 @@
             #expect(bits.ones.bit == .one)
             #expect(bits.zeros.bit == .zero)
             #expect(Array(bits.zeros).count == 125)
-            #expect(bits.zeros.first(max: 128) == 0)
-            #expect(bits.ones.first(max: 128) == 1)
-            #expect(bits.ones.first(max: 1) == nil)
+            #expect(bits.zeros.first(maximum: 128) == 0)
+            #expect(bits.ones.first(maximum: 128) == 1)
+            #expect(bits.ones.first(maximum: 1) == nil)
         }
 
         @Test
@@ -33,11 +33,11 @@
         @Test
         func `Bounded zeros find the first vacant index below a limit`() throws {
             var bits = try Bit.Vector.Bounded(capacity: 130, repeating: .one, count: 130)
-            #expect(bits.zeros.first(max: 130) == nil)
+            #expect(bits.zeros.first(maximum: 130) == nil)
 
             try bits.clear(65)
-            #expect(bits.zeros.first(max: 130) == 65)
-            #expect(bits.zeros.first(max: 65) == nil)
+            #expect(bits.zeros.first(maximum: 130) == 65)
+            #expect(bits.zeros.first(maximum: 65) == nil)
         }
 
         @Test

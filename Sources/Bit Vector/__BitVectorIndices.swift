@@ -53,7 +53,7 @@
     extension __BitVectorIndices {
 
         @inlinable
-        public func first(max: Index<Bit>.Count) -> Index<Bit>? {
+        public func first(maximum: Index<Bit>.Count) -> Index<Bit>? {
             for offset in 0..<_wordEnd {
                 let word = _word(offset)
                 if word != 0 {
@@ -62,7 +62,7 @@
                         bit: .init(Difference(exactly: word.trailingZeroBitCount))
                     )
                     let globalIndex = location.index()
-                    guard globalIndex < max else { return nil }
+                    guard globalIndex < maximum else { return nil }
                     return globalIndex
                 }
             }
