@@ -140,7 +140,7 @@
             let pack = Bit.Pack<UInt>(count: inline._count)
             let end = pack.words.count.map(Ordinal.init)
             self._storage = ContiguousArray<UInt>()
-            self._storage.reserveCapacity(pack.words.count)
+            self._storage.reserve(minimum: pack.words.count)
             var w: Tagged<UInt, Ordinal> = .zero
             while w < end {
                 self._storage.append(inline._storage[w])
