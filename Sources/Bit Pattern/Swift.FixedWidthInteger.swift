@@ -1,9 +1,10 @@
 public import Bit
+public import Index
 
 extension Swift::FixedWidthInteger {
 
     @inlinable
-    public func rotated<Count: BinaryInteger>(left count: Count) -> Self {
+    public func rotated(left count: Index<Bit>.Count) -> Self {
         Self(
             truncatingIfNeeded: Bit.Pattern<Magnitude>.rotated(
                 Magnitude(truncatingIfNeeded: self),
@@ -13,7 +14,7 @@ extension Swift::FixedWidthInteger {
     }
 
     @inlinable
-    public func rotated<Count: BinaryInteger>(right count: Count) -> Self {
+    public func rotated(right count: Index<Bit>.Count) -> Self {
         Self(
             truncatingIfNeeded: Bit.Pattern<Magnitude>.rotated(
                 Magnitude(truncatingIfNeeded: self),

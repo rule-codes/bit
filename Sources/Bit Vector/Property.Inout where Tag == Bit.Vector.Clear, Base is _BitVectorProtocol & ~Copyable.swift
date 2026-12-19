@@ -1,4 +1,5 @@
 #if Vector
+    public import Bit_Pattern
     public import Cardinal
     import Carrier
     public import Difference
@@ -38,7 +39,7 @@
             let startWord = Int(bitPattern: startLoc.word)
             let endWord = Int(bitPattern: endLoc.word)
 
-            let lowMask: UInt = ~0 << startBit
+            let lowMask = (Bit.Pattern<UInt>.Mask.ones << startBit).underlying
 
             let maxBitIndex = {
                 do {
@@ -55,7 +56,7 @@
                     preconditionFailure("The end bit does not exceed the highest bit index")
                 }
             }()
-            let highMask: UInt = ~0 >> highShift
+            let highMask = (Bit.Pattern<UInt>.Mask.ones >> highShift).underlying
 
             if startWord == endWord {
                 let current = base.value[word: Base._word(startWord)]

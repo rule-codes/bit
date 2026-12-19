@@ -70,6 +70,64 @@ extension Bit.Pattern.Mask {
 extension Bit.Pattern.Mask {
 
     @inlinable
+    public static func &= (lhs: inout Self, rhs: Self) {
+        lhs = lhs & rhs
+    }
+
+    @inlinable
+    public static func |= (lhs: inout Self, rhs: Self) {
+        lhs = lhs | rhs
+    }
+
+    @inlinable
+    public static func ^= (lhs: inout Self, rhs: Self) {
+        lhs = lhs ^ rhs
+    }
+}
+
+extension Bit.Pattern.Mask {
+
+    @inlinable
+    public static func << (lhs: Self, rhs: Index<Bit>.Count) -> Self {
+        let n = UInt(rhs)
+        guard n < UInt(Carrier.bitWidth) else { return Self(0) }
+        return Self(lhs.underlying &<< Int(n))
+    }
+
+    @inlinable
+    public static func >> (lhs: Self, rhs: Index<Bit>.Count) -> Self {
+        let n = UInt(rhs)
+        guard n < UInt(Carrier.bitWidth) else { return Self(0) }
+        return Self(lhs.underlying &>> Int(n))
+    }
+
+    @inlinable
+    public static func <<= (lhs: inout Self, rhs: Index<Bit>.Count) {
+        lhs = lhs << rhs
+    }
+
+    @inlinable
+    public static func >>= (lhs: inout Self, rhs: Index<Bit>.Count) {
+        lhs = lhs >> rhs
+    }
+}
+
+extension Bit.Pattern.Mask {
+
+    @inlinable
+    public func rotated(left count: Index<Bit>.Count) -> Self {
+        Self(Bit.Pattern.rotated(underlying, left: count))
+    }
+
+    @inlinable
+    public func rotated(right count: Index<Bit>.Count) -> Self {
+        Self(Bit.Pattern.rotated(underlying, right: count))
+    }
+}
+
+extension Bit.Pattern.Mask {
+
+    @inlinable
     public func contains(_ other: Self) -> Bool {
         (underlying & other.underlying) == other.underlying
     }
@@ -93,18 +151,16 @@ extension Bit.Pattern.Mask {
 extension Bit.Pattern {
 
     @inlinable
-    public static func rotated<Count: BinaryInteger>(_ word: Carrier, left count: Count) -> Carrier {
-        let remainder = Count(exactly: Carrier.bitWidth).map { Int(count % $0) } ?? Int(count)
-        let shift = remainder < 0 ? remainder + Carrier.bitWidth : remainder
+    public static func rotated(_ word: Carrier, left count: Index<Bit>.Count) -> Carrier {
+        let shift = Int(UInt(count) % UInt(Carrier.bitWidth))
         guard shift != 0 else { return word }
-        return (word << shift) | (word >> (Carrier.bitWidth - shift))
+        return (word &<< shift) | (word &>> (Carrier.bitWidth - shift))
     }
 
     @inlinable
-    public static func rotated<Count: BinaryInteger>(_ word: Carrier, right count: Count) -> Carrier {
-        let remainder = Count(exactly: Carrier.bitWidth).map { Int(count % $0) } ?? Int(count)
-        let shift = remainder < 0 ? remainder + Carrier.bitWidth : remainder
+    public static func rotated(_ word: Carrier, right count: Index<Bit>.Count) -> Carrier {
+        let shift = Int(UInt(count) % UInt(Carrier.bitWidth))
         guard shift != 0 else { return word }
-        return (word >> shift) | (word << (Carrier.bitWidth - shift))
+        return (word &>> shift) | (word &<< (Carrier.bitWidth - shift))
     }
 }

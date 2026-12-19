@@ -89,6 +89,7 @@ let package = Package(
             name: "Bit Vector",
             dependencies: [
                 .target(name: "Bit"),
+                .target(name: "Bit Pattern"),
                 .product(name: "Addition", package: "addition"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Carrier", package: "carrier"),

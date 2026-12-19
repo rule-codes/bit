@@ -1,4 +1,5 @@
 #if Vector
+    public import Bit_Pattern
     public import Cardinal
     import Carrier
     import Difference
@@ -50,7 +51,7 @@
                                 preconditionFailure("The last word index exists because the bit count is positive")
                             }
                         }()
-                        let mask: UInt = ~0 >> pack.bits.unused
+                        let mask = (Bit.Pattern<UInt>.Mask.ones >> pack.bits.unused).underlying
                         _storage[lastWordIndex] = mask
                     }
 

@@ -1,4 +1,5 @@
 #if Vector
+    public import Bit_Pattern
     public import Cardinal
     import Carrier
     import Difference
@@ -77,7 +78,7 @@
                 vector[word: _word(offset)] = ~0
             }
             if pack.bits.unused > .zero && extent > 0 {
-                vector[word: _word(extent - 1)] = ~0 >> pack.bits.unused
+                vector[word: _word(extent - 1)] = (Bit.Pattern<UInt>.Mask.ones >> pack.bits.unused).underlying
             }
         }
     }

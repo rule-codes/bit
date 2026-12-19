@@ -36,5 +36,39 @@ extension `Bit.Pattern.Mask Tests` {
             #expect((low ^ high) == .ones)
             #expect(~low == high)
         }
+
+        @Test
+        func `shifts move bits and give zero at the width or more`() {
+            let one = Bit.Pattern<UInt8>.Mask.bit(0)
+            #expect((one << 3).underlying == 0b0000_1000)
+            #expect((Bit.Pattern<UInt8>.Mask.ones >> 4) == .low(4))
+            #expect((one << 7).underlying == 0b1000_0000)
+            #expect((one << 8) == .zero)
+            #expect((Bit.Pattern<UInt8>.Mask.ones >> 8) == .zero)
+            #expect((Bit.Pattern<UInt8>.Mask.ones << 200) == .zero)
+        }
+
+        @Test
+        func `compound assignments match the binary operators`() {
+            var mask = Bit.Pattern<UInt8>.Mask.low(4)
+            mask <<= 2
+            #expect(mask.underlying == 0b0011_1100)
+            mask >>= 1
+            #expect(mask.underlying == 0b0001_1110)
+            mask &= .low(4)
+            #expect(mask.underlying == 0b0000_1110)
+            mask |= .bit(7)
+            #expect(mask.underlying == 0b1000_1110)
+            mask ^= .bit(1)
+            #expect(mask.underlying == 0b1000_1100)
+        }
+
+        @Test
+        func `rotations wrap bits around the width`() {
+            let mask = Bit.Pattern<UInt8>.Mask(0b1100_0011)
+            #expect(mask.rotated(left: 2).underlying == 0b0000_1111)
+            #expect(mask.rotated(right: 2).underlying == 0b1111_0000)
+            #expect(mask.rotated(left: 8) == mask)
+        }
     }
 }

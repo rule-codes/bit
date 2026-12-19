@@ -1,4 +1,5 @@
 #if Vector
+    public import Bit_Pattern
     public import Cardinal
     import Carrier
     import Difference
@@ -39,7 +40,7 @@
                 self._count = count
 
                 if value && count > .zero && pack.bits.unused > .zero {
-                    let mask: UInt = ~0 >> pack.bits.unused
+                    let mask = (Bit.Pattern<UInt>.Mask.ones >> pack.bits.unused).underlying
                     _storage[_storage.endIndex - 1] = mask
                 }
             }
@@ -244,7 +245,7 @@
 
             if newWordCount > 0 && newPack.bits.unused > .zero {
                 let lastWord = newWordCount - 1
-                let mask: UInt = ~0 >> newPack.bits.unused
+                let mask = (Bit.Pattern<UInt>.Mask.ones >> newPack.bits.unused).underlying
                 _storage[lastWord] &= mask
             }
         }
