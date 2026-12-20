@@ -5,8 +5,8 @@
 
     extension Allocations {
         @Test
-        func `Bit.Vector.Dynamic.init(_:) allocates the words it keeps`() {
-            Self.record("Bit.Vector.Dynamic.init(_:)", expected: 1) {
+        func `Bit.Vector.Dynamic.init(_: S) allocates the words it keeps`() {
+            Self.record("Bit.Vector.Dynamic.init(_: S)", expected: 1) {
                 Benchmark.consume(Bit.Vector.Dynamic([true]))
             }
         }
