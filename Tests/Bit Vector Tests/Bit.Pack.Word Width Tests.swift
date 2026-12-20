@@ -37,7 +37,7 @@
                 #expect(location.index(bitsPerWord: .width).underlying.rawValue == 15)
             }
 
-            @Test
+            @Test(.timeLimit(.minutes(1)))
             func `A pack refuses more bits per word than the word holds`() async {
                 await #expect(processExitsWith: .failure) {
                     let count = Tagged<Bit, Cardinal>(_unchecked: Cardinal(UInt(1)))
@@ -45,7 +45,7 @@
                 }
             }
 
-            @Test
+            @Test(.timeLimit(.minutes(1)))
             func `A location refuses more bits per word than the word holds`() async {
                 await #expect(processExitsWith: .failure) {
                     _ = Bit.Pack<UInt8>.Location(
@@ -55,7 +55,7 @@
                 }
             }
 
-            @Test
+            @Test(.timeLimit(.minutes(1)))
             func `A location refuses a bit offset past the word's width`() async {
                 await #expect(processExitsWith: .failure) {
                     _ = Bit.Pack<UInt8>.Location(
@@ -65,7 +65,7 @@
                 }
             }
 
-            @Test
+            @Test(.timeLimit(.minutes(1)))
             func `Reconstructing an index refuses more bits per word than the word holds`() async {
                 await #expect(processExitsWith: .failure) {
                     let location = Bit.Pack<UInt8>.Location(

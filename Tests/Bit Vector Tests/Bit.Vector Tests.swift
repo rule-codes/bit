@@ -158,7 +158,7 @@
     }
 
     extension `Bit.Vector Tests`.`Bounds Safety`.`Edge Case` {
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `subscript get traps when index is out of bounds`() async {
             await #expect(processExitsWith: .failure) {
                 let bits = Bit.Vector(capacity: 8)
@@ -166,7 +166,7 @@
             }
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `subscript set traps when index is out of bounds`() async {
             await #expect(processExitsWith: .failure) {
                 let bits = Bit.Vector(capacity: 8)
@@ -184,7 +184,7 @@
             #expect(bits.popcount == expectedPopcount)
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `set.range traps when the range passes the capacity`() async {
             await #expect(processExitsWith: .failure) {
                 var bits = Bit.Vector(capacity: 8)
@@ -194,7 +194,7 @@
             }
         }
 
-        @Test
+        @Test(.timeLimit(.minutes(1)))
         func `clear.range traps when the range passes the capacity`() async {
             await #expect(processExitsWith: .failure) {
                 var bits = Bit.Vector(capacity: 8)
