@@ -276,9 +276,19 @@
     extension Bit.Vector.Bounded: CustomStringConvertible {
 
         public var description: String {
-            let bits = prefix(64).map { $0 ? "1" : "0" }.joined()
-            let suffix = Int(clamping: _count) > 64 ? "..." : ""
-            return "Bit.Vector.Bounded(\(bits)\(suffix), capacity: \(Int(clamping: _capacity)))"
+            var text = String()
+            text.reserveCapacity(128)
+            text += "Bit.Vector.Bounded("
+            for bit in prefix(64) {
+                text += bit ? "1" : "0"
+            }
+            if Int(clamping: _count) > 64 {
+                text += "..."
+            }
+            text += ", capacity: "
+            text += String(Int(clamping: _capacity))
+            text += ")"
+            return text
         }
     }
 

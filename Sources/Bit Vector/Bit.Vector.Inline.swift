@@ -241,9 +241,19 @@
 
     extension Bit.Vector.Inline: CustomStringConvertible {
         public var description: String {
-            let bits = prefix(64).map { $0 ? "1" : "0" }.joined()
-            let suffix = Int(clamping: _count) > 64 ? "..." : ""
-            return "Bit.Vector.Inline<\(wordCount)>(\(bits)\(suffix))"
+            var text = String()
+            text.reserveCapacity(112)
+            text += "Bit.Vector.Inline<"
+            text += String(wordCount)
+            text += ">("
+            for bit in prefix(64) {
+                text += bit ? "1" : "0"
+            }
+            if Int(clamping: _count) > 64 {
+                text += "..."
+            }
+            text += ")"
+            return text
         }
     }
 
