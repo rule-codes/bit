@@ -116,7 +116,6 @@ let package = Package(
                 .product(name: "Index", package: "index"),
                 .product(name: "Iterator", package: "iterator"),
                 .product(name: "Ordinal", package: "ordinal"),
-                .product(name: "Ownership", package: "ownership"),
                 .product(name: "Ratio", package: "ratio"),
                 .product(name: "Tagged", package: "tagged"),
             ],
