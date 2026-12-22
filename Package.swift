@@ -49,12 +49,12 @@ let package = Package(
         .target(
             name: "Bit",
             dependencies: [
-                .product(name: "Tagged", package: "tagged"),
-                .product(name: "Ordinal", package: "ordinal"),
-                .product(name: "Index", package: "index"),
-                .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "Finite", package: "finite"),
-                .product(name: "Algebra", package: "algebra"),
+                .product(name: "Tagged", package: "tagged", condition: .when(traits: ["Finite"])),
+                .product(name: "Ordinal", package: "ordinal", condition: .when(traits: ["Finite"])),
+                .product(name: "Index", package: "index", condition: .when(traits: ["Finite"])),
+                .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Finite"])),
+                .product(name: "Finite", package: "finite", condition: .when(traits: ["Finite"])),
+                .product(name: "Algebra", package: "algebra", condition: .when(traits: ["Algebra"])),
             ],
             path: "Sources/Bit"
         ),
@@ -62,7 +62,7 @@ let package = Package(
             name: "Bit Tests",
             dependencies: [
                 .target(name: "Bit"),
-                .product(name: "Algebra", package: "algebra"),
+                .product(name: "Algebra", package: "algebra", condition: .when(traits: ["Algebra"])),
             ],
             path: "Tests/Bit Tests"
         ),
@@ -74,7 +74,7 @@ let package = Package(
                 .product(name: "Ordinal", package: "ordinal"),
                 .product(name: "Index", package: "index"),
                 .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "Finite", package: "finite"),
+                .product(name: "Finite", package: "finite", condition: .when(traits: ["Finite"])),
             ],
             path: "Sources/Bit Pattern"
         ),
@@ -112,12 +112,12 @@ let package = Package(
             name: "Bit Vector Tests",
             dependencies: [
                 .target(name: "Bit Vector"),
-                .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "Index", package: "index"),
-                .product(name: "Iterator", package: "iterator"),
-                .product(name: "Ordinal", package: "ordinal"),
-                .product(name: "Ratio", package: "ratio"),
-                .product(name: "Tagged", package: "tagged"),
+                .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Vector"])),
+                .product(name: "Index", package: "index", condition: .when(traits: ["Vector"])),
+                .product(name: "Iterator", package: "iterator", condition: .when(traits: ["Vector"])),
+                .product(name: "Ordinal", package: "ordinal", condition: .when(traits: ["Vector"])),
+                .product(name: "Ratio", package: "ratio", condition: .when(traits: ["Vector"])),
+                .product(name: "Tagged", package: "tagged", condition: .when(traits: ["Vector"])),
             ],
             path: "Tests/Bit Vector Tests"
         ),
