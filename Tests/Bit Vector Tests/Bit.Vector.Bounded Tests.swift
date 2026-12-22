@@ -205,4 +205,40 @@
             #expect(ranged == (try Bit.Vector.Bounded(capacity: 128, repeating: .one, count: 70)))
         }
     }
+
+    extension `Bit.Vector.Bounded Tests`.Unit {
+        @Test
+        func `Bounded initializers keep the count and reject an overflow`() throws {
+            let counted = try Bit.Vector.Bounded(capacity: 8, count: 3)
+            #expect(counted.count == 3)
+            #expect(counted.first == false)
+
+            let listed = try Bit.Vector.Bounded(capacity: 8, [true, false, true])
+            #expect(listed.count == 3)
+            #expect(listed.first == true)
+            #expect(listed.last == true)
+
+            #expect(throws: Bit.Vector.Bounded.Error.self) {
+                try Bit.Vector.Bounded(capacity: 2, count: 3)
+            }
+        }
+
+        @Test
+        func `Bounded reads, removes and hashes its bits`() throws {
+            var bits = try Bit.Vector.Bounded(capacity: 8, [false, true])
+            #expect(try bits.get(1))
+            #expect(throws: Bit.Vector.Bounded.Error.self) { try bits.get(2) }
+            #expect(!bits.all.false)
+            #expect(bits.hashValue == (try Bit.Vector.Bounded(capacity: 8, [false, true])).hashValue)
+
+            bits.removeLast()
+            #expect(bits.count == 1)
+            #expect(bits.all.false)
+
+            bits.removeAll()
+            #expect(bits.isEmpty)
+            #expect(bits.first == nil)
+            #expect(bits.last == nil)
+        }
+    }
 #endif

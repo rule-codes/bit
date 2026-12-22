@@ -18,7 +18,7 @@
             let word = location.word.underlying.rawValue
             let (product, overflow) = word.multipliedReportingOverflow(by: width)
             let (position, carry) = product.addingReportingOverflow(location.bit.underlying.magnitude.value.rawValue)
-            precondition(!overflow && !carry, "Bit index outside the representable range")
+            precondition(!overflow && !carry)
             self.init(_unchecked: Ordinal(position))
         }
 

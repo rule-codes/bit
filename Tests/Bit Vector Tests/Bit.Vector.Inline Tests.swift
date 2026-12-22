@@ -226,4 +226,32 @@
             #expect(ranged == (try Bit.Vector.Inline<2>(repeating: .one, count: 70)))
         }
     }
+
+    extension `Bit.Vector.Inline Tests`.Unit {
+        @Test
+        func `Inline reads, removes and hashes its bits`() throws {
+            var bits = try Bit.Vector.Inline<1>(count: 2)
+            try bits.set(1)
+            #expect(bits.first == false)
+            #expect(bits.last == true)
+            #expect(try bits.get(1))
+            #expect(throws: Bit.Vector.Inline<1>.Error.self) { try bits.get(2) }
+            let isClear = bits.all.false
+            #expect(!isClear)
+
+            var same = try Bit.Vector.Inline<1>(count: 2)
+            try same.set(1)
+            #expect(bits.hashValue == same.hashValue)
+
+            bits.removeLast()
+            #expect(bits.count == 1)
+            let isClearAfterRemoval = bits.all.false
+            #expect(isClearAfterRemoval)
+
+            bits.removeAll()
+            #expect(bits.isEmpty)
+            #expect(bits.first == nil)
+            #expect(bits.last == nil)
+        }
+    }
 #endif

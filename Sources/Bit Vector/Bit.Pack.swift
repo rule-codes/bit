@@ -29,7 +29,7 @@
                 do throws(Ratio<Word, Bit>.Error) {
                     (wordCount, remainingBits) = try bitsPerWord.quotientAndRemainder(dividing: count)
                 } catch {
-                    preconditionFailure("Bit count outside the representable word range: \(error)")
+                    preconditionFailure()
                 }
                 let hasPartialWord = remainingBits.underlying.rawValue > 0
                 let roundedWordCount: Tagged<Word, Cardinal>
@@ -79,11 +79,10 @@
             do throws(Ratio<Word, Bit>.Error) {
                 count = try bitsPerWord.integer(as: UInt.self)
             } catch {
-                preconditionFailure("Bits per word is not a whole number of bits: \(error)")
+                preconditionFailure()
             }
             precondition(
-                count > 0 && count <= UInt(Word.bitWidth),
-                "Bits per word must be from 1 through \(Word.bitWidth), the width of \(Word.self)"
+                count > 0 && count <= UInt(Word.bitWidth)
             )
             return count
         }

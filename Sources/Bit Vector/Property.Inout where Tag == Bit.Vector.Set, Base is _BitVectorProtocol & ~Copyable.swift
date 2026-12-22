@@ -12,11 +12,10 @@
     extension Property.Inout where Tag == Bit.Vector.Set, Base: _BitVectorProtocol & ~Copyable {
 
         @inlinable
-        public mutating func range(_ range: Swift::Range<Index<Bit>>) {
+        public func range(_ range: Swift::Range<Index<Bit>>) {
             guard range.upperBound > range.lowerBound else { return }
             precondition(
-                range.upperBound <= base.value.count.map(Ordinal.init),
-                "Range upper bound exceeds count"
+                range.upperBound <= base.value.count.map(Ordinal.init)
             )
 
             let startLoc = Bit.Pack<UInt>.Location(index: range.lowerBound)
@@ -25,7 +24,7 @@
                 do {
                     return try range.upperBound.predecessor.exact()
                 } catch {
-                    preconditionFailure("A non-empty range has a predecessor of its upper bound")
+                    preconditionFailure()
                 }
             }()
             let endLoc = Bit.Pack<UInt>.Location(index: endIndex)
@@ -45,7 +44,7 @@
                 do {
                     return try Bit.Pack<UInt>.width.subtract.exact(.one)
                 } catch {
-                    preconditionFailure("A word has at least one bit")
+                    preconditionFailure()
                 }
             }()
 
@@ -53,7 +52,7 @@
                 do {
                     return try maxBitIndex.subtract.exact(endBit)
                 } catch {
-                    preconditionFailure("The end bit does not exceed the highest bit index")
+                    preconditionFailure()
                 }
             }()
             let highMask = (Bit.Pattern<UInt>.Mask.ones >> highShift).underlying
@@ -78,7 +77,7 @@
     extension Property.Inout where Tag == Bit.Vector.Set, Base: _BitVectorProtocol & ~Copyable {
 
         @inlinable
-        public mutating func all() {
+        public func all() {
             Base._set(&base.value)
         }
     }

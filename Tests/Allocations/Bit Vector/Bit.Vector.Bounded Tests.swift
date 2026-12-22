@@ -264,11 +264,5 @@
             let vector = Self.bounded()
             Self.record("Bit.Vector.Bounded.description", expected: 1) { Benchmark.consume(vector.description) }
         }
-
-        @Test
-        func `Bit.Vector.Bounded.take() allocates the empty vector it leaves`() {
-            var vector = Self.bounded()
-            Self.record("Bit.Vector.Bounded.take()", expected: 1) { Benchmark.consume(vector.take()) }
-        }
     }
 #endif

@@ -70,5 +70,10 @@ extension `Bit.Pattern.Mask Tests` {
             #expect(mask.rotated(right: 2).underlying == 0b1111_0000)
             #expect(mask.rotated(left: 8) == mask)
         }
+
+        @Test
+        func `a mask describes itself in hexadecimal`() {
+            #expect(Bit.Pattern<UInt8>.Mask(0b1100_0011).description == "0xC3")
+        }
     }
 }

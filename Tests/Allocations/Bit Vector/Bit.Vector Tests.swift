@@ -55,19 +55,6 @@
         }
 
         @Test
-        func `Bit.Vector.words by hand`() {
-            let vector = Self.vector()
-            Self.record("Bit.Vector.words", expected: 0) { Benchmark.consume(vector.words.count) }
-        }
-
-        @Test
-        func `Bit.Vector.mutableWords by hand`() {
-            var vector = Self.vector()
-            Self.record("Bit.Vector.mutableWords", expected: 0) { Benchmark.consume(vector.mutableWords.count) }
-            Benchmark.consume(vector.count)
-        }
-
-        @Test
         func `Bit.Vector.ones by hand`() {
             let vector = Self.vector()
             Self.record("Bit.Vector.ones", expected: 0) {
@@ -83,16 +70,6 @@
                 var zeros = vector.zeros
                 Benchmark.consume(zeros.next())
             }
-        }
-
-        @Test
-        func `Bit.Vector.take() allocates the empty vector it leaves`() {
-            var vector = Self.vector()
-            Self.record("Bit.Vector.take()", expected: 1) {
-                let taken = vector.take()
-                Benchmark.consume(taken.count)
-            }
-            Benchmark.consume(vector.count)
         }
 
         @Test

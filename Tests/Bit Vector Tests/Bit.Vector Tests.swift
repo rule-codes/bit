@@ -377,4 +377,62 @@
             #expect(bits.popcount == expectedPopcount)
         }
     }
+
+    extension `Bit.Vector.Static Tests` {
+        @Test
+        func `Toggle flips one bit of a vector`() {
+            let vector = Bit.Vector(capacity: 8)
+            vector.toggle(5)
+            #expect(vector[5])
+            vector.toggle(5)
+            #expect(!vector[5])
+        }
+
+        @Test
+        func `Views visit positions through every iteration form`() throws {
+            let vector = Bit.Vector(capacity: 3)
+            vector[1] = true
+
+            var visited: [Index<Bit>] = []
+            vector.ones.forEach { visited.append($0) }
+            #expect(visited == [1])
+
+            var ones: Bit.Vector.Ones.View = vector.ones.makeIterator()
+            #expect(ones.next() == 1)
+
+            visited = []
+            vector.zeros.forEach { visited.append($0) }
+            #expect(visited == [0, 2])
+
+            var zeros: Bit.Vector.Zeros.View = vector.zeros.makeIterator()
+            #expect(zeros.next() == 0)
+
+            let view = vector.zeros
+            var chunked = view.iterableMakeIterator()
+            let span = chunked.next(maximumCount: Cardinal.one)
+            #expect(span.count == 1)
+            let position = span[0]
+            #expect(position == 0)
+
+            let bounded = try Bit.Vector.Bounded(capacity: 3, [false, true])
+            let set = bounded.ones
+            var indices = set.iterableMakeIterator()
+            let first = indices.next(maximumCount: Cardinal.one)
+            #expect(first.count == 1)
+            let found = first[0]
+            #expect(found == 1)
+        }
+    }
+
+    extension `Bit.Vector.Static Tests` {
+        @Test
+        func `Static reports full after every bit is toggled on`() {
+            var bits = Bit.Vector.Static<1>()
+            #expect(!bits.isFull)
+            for position in 0..<UInt(UInt.bitWidth) {
+                bits.toggle(Index<Bit>(_unchecked: Ordinal(position)))
+            }
+            #expect(bits.isFull)
+        }
+    }
 #endif

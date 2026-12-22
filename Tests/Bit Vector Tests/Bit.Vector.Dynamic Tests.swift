@@ -341,4 +341,49 @@
             #expect(converted.hashValue == direct.hashValue)
         }
     }
+
+    extension `Bit.Vector.Dynamic Tests`.Unit {
+        @Test
+        func `Dynamic initializers, reads and single bit writes`() throws {
+            var bits = Bit.Vector.Dynamic(count: 3)
+            try bits.set(0)
+            try bits.set(2)
+            try bits.clear(2)
+            #expect(try bits.get(0))
+            #expect(try !bits.get(2))
+            #expect(throws: Bit.Vector.Dynamic.Error.self) { try bits.get(3) }
+
+            let listed = Bit.Vector.Dynamic([Bit.one, Bit.zero])
+            #expect(listed.count == 2)
+            #expect(listed.first == true)
+        }
+
+        @Test
+        func `Dynamic visits its set and clear positions`() {
+            var bits = Bit.Vector.Dynamic([true, false, true])
+
+            var ones: [Index<Bit>] = []
+            bits.ones.forEach { ones.append($0) }
+            #expect(ones == [0, 2])
+
+            var zeros: [Index<Bit>] = []
+            bits.zeros.forEach { zeros.append($0) }
+            #expect(zeros == [1])
+        }
+
+        @Test
+        func `Dynamic pops, sets and clears through the word protocol`() {
+            var bits = Bit.Vector.Dynamic(count: 3)
+            #expect(!bits.any)
+
+            bits.set.all()
+            #expect(bits.any)
+            #expect(bits.pop.first() == 0)
+            #expect(bits.pop.first() == 1)
+
+            bits.clear.all()
+            #expect(!bits.any)
+            #expect(bits.pop.first() == nil)
+        }
+    }
 #endif

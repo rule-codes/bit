@@ -72,7 +72,7 @@
                             do {
                                 return try countPack.words.count.map(Ordinal.init).predecessor.exact()
                             } catch {
-                                preconditionFailure("The last word index exists because the bit count is positive")
+                                preconditionFailure()
                             }
                         }()
                         let mask = (Bit.Pattern<UInt>.Mask.ones >> countPack.bits.unused).underlying
@@ -125,12 +125,12 @@
         @inlinable
         public subscript(index: Index<Bit>) -> Bool {
             get {
-                precondition(index < _count, "Index out of bounds")
+                precondition(index < _count)
                 let loc: Bit.Pack<UInt>.Location = index.location()
                 return (_storage[loc.word] & loc.mask) != 0
             }
             set {
-                precondition(index < _count, "Index out of bounds")
+                precondition(index < _count)
                 let loc: Bit.Pack<UInt>.Location = index.location()
                 if newValue {
                     _storage[loc.word] |= loc.mask
@@ -189,7 +189,7 @@
 
         @inlinable
         public mutating func removeLast() {
-            precondition(_count > .zero, "Cannot remove from empty vector")
+            precondition(_count > .zero)
             _count = _count.subtract.saturating(.one)
             let loc = Bit.Pack<UInt>.Location(count: _count)
             _storage[loc.word] &= ~loc.mask
@@ -289,16 +289,6 @@
             text += String(Int(clamping: _capacity))
             text += ")"
             return text
-        }
-    }
-
-    extension Bit.Vector.Bounded {
-
-        @inlinable
-        public mutating func take() -> Bit.Vector.Bounded {
-            var empty = Bit.Vector.Bounded(capacity: _capacity)
-            swap(&self, &empty)
-            return empty
         }
     }
 

@@ -2,7 +2,7 @@ public import Bit
 
 extension Bit {
 
-    @frozen public enum Order: Hashable, Swift::Sendable {
+    @frozen public enum Order: Hashable {
 
         case msb
 

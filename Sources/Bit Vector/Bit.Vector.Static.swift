@@ -66,7 +66,7 @@
     extension Bit.Vector.Static {
         @inlinable
         public mutating func toggle(_ index: Index<Bit>) {
-            precondition(index < Self.capacity, "Index out of bounds")
+            precondition(index < Self.capacity)
             let location = Bit.Pack<UInt>.Location(index: index)
             _storage[location.word] ^= location.mask
         }

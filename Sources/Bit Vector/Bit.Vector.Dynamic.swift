@@ -90,9 +90,6 @@
             let loc = Bit.Pack<UInt>.Location(count: lastIndex)
             return (_storage[loc.word] & loc.mask) != 0
         }
-
-        @usableFromInline
-        var _wordCount: Int { _storage.count }
     }
 
     extension Bit.Vector.Dynamic {
@@ -100,12 +97,12 @@
         @inlinable
         public subscript(index: Index<Bit>) -> Bool {
             get {
-                precondition(index < _count, "Index out of bounds")
+                precondition(index < _count)
                 let loc: Bit.Pack<UInt>.Location = index.location()
                 return (_storage[loc.word] & loc.mask) != 0
             }
             set {
-                precondition(index < _count, "Index out of bounds")
+                precondition(index < _count)
                 let loc: Bit.Pack<UInt>.Location = index.location()
                 if newValue {
                     _storage[loc.word] |= loc.mask
@@ -193,7 +190,7 @@
 
         @inlinable
         public mutating func removeLast() {
-            precondition(_count > .zero, "Cannot remove from empty vector")
+            precondition(_count > .zero)
             _count = _count.subtract.saturating(.one)
             let loc = Bit.Pack<UInt>.Location(count: _count)
             _storage[loc.word] &= ~loc.mask

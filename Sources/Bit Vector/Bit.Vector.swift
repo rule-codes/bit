@@ -33,7 +33,7 @@
                 } else {
 
                     guard let sentinel = unsafe UnsafeMutablePointer<UInt>(bitPattern: 0x1) else {
-                        preconditionFailure("The address 0x1 is non-null")
+                        preconditionFailure()
                     }
                     unsafe self._words = sentinel
                 }
@@ -52,12 +52,12 @@
         @inlinable
         public subscript(index: Index<Bit>) -> Bool {
             get {
-                precondition(index < capacity, "Index out of bounds")
+                precondition(index < capacity)
                 let location = Bit.Pack<UInt>.Location(index: index)
                 return unsafe (_words[location.word] & location.mask) != 0
             }
             nonmutating set {
-                precondition(index < capacity, "Index out of bounds")
+                precondition(index < capacity)
                 let location = Bit.Pack<UInt>.Location(index: index)
                 let current = unsafe _words[location.word]
                 if newValue {
@@ -84,27 +84,6 @@
     extension Bit.Vector {
 
         @inlinable
-        public var words: Span<UInt> {
-            @_lifetime(borrow self)
-            borrowing get {
-                let span = unsafe Span(_unsafeStart: _words, count: Int(bitPattern: _wordCount))
-                return unsafe _overrideLifetime(span, borrowing: self)
-            }
-        }
-
-        @inlinable
-        public var mutableWords: MutableSpan<UInt> {
-            @_lifetime(&self)
-            mutating get {
-                let span = unsafe MutableSpan(_unsafeStart: _words, count: Int(bitPattern: _wordCount))
-                return unsafe _overrideLifetime(span, mutating: &self)
-            }
-        }
-    }
-
-    extension Bit.Vector {
-
-        @inlinable
         public var ones: Ones.View {
             @_lifetime(borrow self)
             borrowing get {
@@ -116,18 +95,8 @@
     extension Bit.Vector {
 
         @inlinable
-        public mutating func take() -> Bit.Vector {
-            var empty = Bit.Vector(capacity: capacity)
-            swap(&self, &empty)
-            return empty
-        }
-    }
-
-    extension Bit.Vector {
-
-        @inlinable
         public nonmutating func toggle(_ index: Index<Bit>) {
-            precondition(index < capacity, "Index out of bounds")
+            precondition(index < capacity)
             let location = Bit.Pack<UInt>.Location(index: index)
             let current = unsafe _words[location.word]
             unsafe _words[location.word] = current ^ location.mask

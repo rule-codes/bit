@@ -117,10 +117,6 @@
             mutating _read {
                 yield Property<Bit.Vector.Pop, Self>.Inout(&self)
             }
-            mutating _modify {
-                var accessor = Property<Bit.Vector.Pop, Self>.Inout(&self)
-                yield &accessor
-            }
         }
 
         @inlinable
@@ -128,20 +124,12 @@
             mutating _read {
                 yield Property<Bit.Vector.Set, Self>.Inout(&self)
             }
-            mutating _modify {
-                var accessor = Property<Bit.Vector.Set, Self>.Inout(&self)
-                yield &accessor
-            }
         }
 
         @inlinable
         public var clear: Property<Bit.Vector.Clear, Self>.Inout {
             mutating _read {
                 yield Property<Bit.Vector.Clear, Self>.Inout(&self)
-            }
-            mutating _modify {
-                var accessor = Property<Bit.Vector.Clear, Self>.Inout(&self)
-                yield &accessor
             }
         }
     }

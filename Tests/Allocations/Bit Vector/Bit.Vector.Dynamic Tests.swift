@@ -128,38 +128,6 @@
         }
 
         @Test
-        func `Bit.Vector.Dynamic.toggle by hand`() {
-            var vector = Self.dynamic()
-            Self.record("Bit.Vector.Dynamic.toggle", expected: 0) {
-                do { Benchmark.consume(try vector.toggle.returning(Self.dynamicIndex)) } catch {}
-            }
-        }
-
-        @Test
-        func `Property.Inout.returning(_:) to toggle by hand`() {
-            var vector = Self.dynamic()
-            Self.record("Property.Inout.returning(_: Index<Bit>)", expected: 0) {
-                do { Benchmark.consume(try vector.toggle.returning(Self.dynamicIndex)) } catch {}
-            }
-        }
-
-        @Test
-        func `Property.Inout.returning(_:) to set by hand`() {
-            var vector = Self.dynamic()
-            Self.record("Property.Inout.returning(_: Index<Bit>)", expected: 0) {
-                do { Benchmark.consume(try vector.set.returning(Self.dynamicIndex)) } catch {}
-            }
-        }
-
-        @Test
-        func `Property.Inout.returning(_:) to clear by hand`() {
-            var vector = Self.dynamic()
-            Self.record("Property.Inout.returning(_: Index<Bit>)", expected: 0) {
-                do { Benchmark.consume(try vector.clear.returning(Self.dynamicIndex)) } catch {}
-            }
-        }
-
-        @Test
         func `Bit.Vector.Dynamic.ones by hand`() {
             var vector = Self.dynamic()
             Self.record("Bit.Vector.Dynamic.ones", expected: 0) { vector.ones.forEach { Benchmark.consume($0) } }

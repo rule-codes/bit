@@ -39,7 +39,7 @@ extension Bit.Pattern.Mask {
     @inlinable
     public static func bit(_ index: Index<Bit>) -> Self {
         let position = Int(bitPattern: index)
-        precondition(position < Carrier.bitWidth, "Bit position out of bounds")
+        precondition(position < Carrier.bitWidth)
         return Self(Carrier(1) &<< position)
     }
 }

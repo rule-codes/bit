@@ -1,5 +1,5 @@
 @frozen
-public enum Bit: Swift::Sendable {
+public enum Bit {
 
     case zero
 

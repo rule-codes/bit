@@ -38,8 +38,7 @@
                 self.bit = bit
                 precondition(bit.underlying.polarity != .negative)
                 precondition(
-                    bit.underlying.magnitude.value.rawValue < UInt(Word.bitWidth),
-                    "Bit offset must be less than \(Word.bitWidth), the width of \(Word.self)"
+                    bit.underlying.magnitude.value.rawValue < UInt(Word.bitWidth)
                 )
                 self.mask = Word(1) << bit.underlying.magnitude.value.rawValue
             }
@@ -56,7 +55,7 @@
                 do throws(Ratio<Word, Bit>.Error) {
                     (wordIndex, bitOffset) = try bitsPerWord.quotientAndRemainder(dividing: index)
                 } catch {
-                    preconditionFailure("Bit index outside the representable word range: \(error)")
+                    preconditionFailure()
                 }
                 self.word = wordIndex
                 self.bit = bitOffset
@@ -113,12 +112,12 @@
             do throws(Ratio<Word, Bit>.Error) {
                 firstBit = try bitsPerWord.applying(to: word)
             } catch {
-                preconditionFailure("Word index outside the representable bit range: \(error)")
+                preconditionFailure()
             }
             do throws(Ordinal.Error) {
                 return try firstBit + bit
             } catch {
-                preconditionFailure("Bit index outside the representable range: \(error)")
+                preconditionFailure()
             }
         }
     }
