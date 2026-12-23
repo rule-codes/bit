@@ -1,0 +1,85 @@
+#if Vector
+    public import Cardinal
+    import Carrier
+    public import Index
+    public import Ordinal
+    public import Tagged
+
+    extension Bit.Vector {
+
+        public typealias Resizable = _BitVectorResizable
+    }
+
+    public protocol _BitVectorResizable: _BitVectorValue {
+
+        static func _bounds(index: Index<Bit>, count: Index<Bit>.Count) -> Failure
+
+        mutating func _resize(count: Index<Bit>.Count) throws(Failure)
+    }
+
+    extension _BitVectorResizable {
+
+        @usableFromInline
+        mutating func _gap(at index: Index<Bit>, length: Index<Bit>.Count) throws(Failure) -> Int {
+            guard index <= count.map(Ordinal.init) else {
+                throw Self._bounds(index: index, count: count)
+            }
+            let start = Int(bitPattern: index)
+            let extent = _wordExtent
+            try _resize(count: count + length)
+            _open(at: start, length: Int(bitPattern: length), extent: extent)
+            return start
+        }
+
+        @inlinable
+        public mutating func insert(_ bit: Bit, at index: Index<Bit>) throws(Failure) {
+            try insert(repeating: bit, count: .one, at: index)
+        }
+
+        @inlinable
+        public mutating func insert(
+            repeating bit: Bit,
+            count length: Index<Bit>.Count,
+            at index: Index<Bit>
+        ) throws(Failure) {
+            let start = try _gap(at: index, length: length)
+            if bit == .one {
+                _fill(at: start, length: Int(bitPattern: length))
+            }
+        }
+
+        @inlinable
+        public mutating func insert(
+            contentsOf other: borrowing some _BitVectorProtocol & ~Copyable,
+            at index: Index<Bit>
+        ) throws(Failure) {
+            let start = try _gap(at: index, length: other.count)
+            _place(other, at: start)
+        }
+
+        @discardableResult
+        @inlinable
+        public mutating func remove(at index: Index<Bit>) throws(Failure) -> Bool {
+            guard index < count else {
+                throw Self._bounds(index: index, count: count)
+            }
+            let value = self[index]
+            _close(at: Int(bitPattern: index), length: 1)
+            try _resize(count: count.subtract.saturating(.one))
+            return value
+        }
+
+        @inlinable
+        public mutating func remove(_ range: Swift::Range<Index<Bit>>) throws(Failure) {
+            guard range.upperBound <= count.map(Ordinal.init) else {
+                throw Self._bounds(index: range.upperBound, count: count)
+            }
+            let start = Int(bitPattern: range.lowerBound)
+            let end = Int(bitPattern: range.upperBound)
+            let length = end - start
+            _close(at: start, length: length)
+            let removed = Tagged<Bit, Cardinal>(_unchecked: Cardinal(UInt(length)))
+            try _resize(count: count.subtract.saturating(removed))
+        }
+    }
+#endif
