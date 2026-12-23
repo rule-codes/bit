@@ -72,11 +72,11 @@
         }
 
         @Test
-        func `callAsFunction and join alias combining`() {
+        func `callAsFunction aliases combining`() {
             let or = Algebra.Semilattice<Bit>.disjunction
             #expect(or(.one, .zero) == or.combining(.one, .zero))
             let and = Algebra.Semilattice<Bit>.conjunction
-            #expect(and.join(.one, .one) == and.combining(.one, .one))
+            #expect(and(.one, .one) == and.combining(.one, .one))
         }
     }
 
