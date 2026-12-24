@@ -74,7 +74,6 @@ let package = Package(
                 .product(name: "Ordinal", package: "ordinal"),
                 .product(name: "Index", package: "index"),
                 .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "Finite", package: "finite", condition: .when(traits: ["Finite"])),
             ],
             path: "Sources/Bit Pattern"
         ),

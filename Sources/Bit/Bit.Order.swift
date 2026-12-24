@@ -1,5 +1,3 @@
-public import Bit
-
 extension Bit {
 
     @frozen public enum Order: Hashable {

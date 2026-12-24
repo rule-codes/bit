@@ -1,5 +1,4 @@
 import Bit
-import Bit_Pattern
 import Testing
 
 enum `Bit.Order Tests` {}

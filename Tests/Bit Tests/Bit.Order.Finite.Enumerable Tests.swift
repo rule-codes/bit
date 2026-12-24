@@ -1,14 +1,14 @@
 #if Finite
-    import Bit_Pattern
+    import Bit
     import Testing
 
-    @Suite struct `Bit.Finite.Enumerable Tests` {
+    @Suite struct `Bit.Order.Finite.Enumerable Tests` {
         @Suite struct Unit {}
         @Suite struct `Edge Case` {}
         @Suite struct Integration {}
     }
 
-    extension `Bit.Finite.Enumerable Tests`.Unit {
+    extension `Bit.Order.Finite.Enumerable Tests`.Unit {
         @Test
         func `Finite.Enumerable count is 2`() {
             #expect(Bit.Order.count == Cardinal(2))

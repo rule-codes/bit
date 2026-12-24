@@ -38,10 +38,10 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ### Bit
 
 - `Bit` (enum)
+- `Bit.Order` (enum)
 
 ### Bit_Pattern
 
-- `Bit.Order` (enum)
 - `Bit.Pattern` (enum)
 - `Bit.Pattern.Mask` (struct)
 - `Bit.Pattern.Ones` (struct)

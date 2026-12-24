@@ -1,5 +1,4 @@
 #if Finite
-    public import Bit
     public import Cardinal
     public import Finite
     import Index

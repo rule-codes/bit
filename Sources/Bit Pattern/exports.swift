@@ -3,7 +3,3 @@
 @_exported public import Index
 @_exported public import Ordinal
 @_exported public import Tagged
-
-#if Finite
-    @_exported public import Finite
-#endif
