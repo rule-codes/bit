@@ -57,6 +57,32 @@
             _place(other, at: start)
         }
 
+        @inlinable
+        public mutating func fill(
+            _ range: Swift::Range<Index<Bit>>,
+            with bit: Bit
+        ) throws(Failure) {
+            guard range.upperBound <= count.map(Ordinal.init) else {
+                throw Self._bounds(index: range.upperBound, count: count)
+            }
+            let start = Int(bitPattern: range.lowerBound)
+            let length = Int(bitPattern: range.upperBound) - start
+            if bit == .one {
+                _fill(at: start, length: length)
+            } else {
+                _combine(at: start, length: length) { $0 & ~$1 }
+            }
+        }
+
+        @inlinable
+        public mutating func toggle(_ range: Swift::Range<Index<Bit>>) throws(Failure) {
+            guard range.upperBound <= count.map(Ordinal.init) else {
+                throw Self._bounds(index: range.upperBound, count: count)
+            }
+            let start = Int(bitPattern: range.lowerBound)
+            _combine(at: start, length: Int(bitPattern: range.upperBound) - start) { $0 ^ $1 }
+        }
+
         @discardableResult
         @inlinable
         public mutating func remove(at index: Index<Bit>) throws(Failure) -> Bool {

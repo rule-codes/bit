@@ -112,10 +112,17 @@
 
         @usableFromInline
         mutating func _fill(at start: Int, length: Int) {
-            for offset in (start / UInt.bitWidth)..<Swift.max(_wordExtent, start / UInt.bitWidth) {
+            _combine(at: start, length: length) { $0 | $1 }
+        }
+
+        @usableFromInline
+        mutating func _combine(at start: Int, length: Int, _ combine: (UInt, UInt) -> UInt) {
+            guard length > 0 else { return }
+            let end = start + length
+            for offset in (start / UInt.bitWidth)...((end - 1) / UInt.bitWidth) {
                 let base = offset * UInt.bitWidth
-                let bits = Self._low(start + length - base) & ~Self._low(start - base)
-                self[word: Self._word(offset)] = self[word: Self._word(offset)] | bits
+                let mask = Self._low(end - base) & ~Self._low(start - base)
+                self[word: Self._word(offset)] = combine(self[word: Self._word(offset)], mask)
             }
         }
     }
