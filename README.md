@@ -11,7 +11,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `.package(url: "https://github.com/rule-codes/bit", branch: "main")`
 - `.product(name: "Bit", package: "bit")`
 - `.product(name: "Bit Pattern", package: "bit")`
-- `.product(name: "Bit Vector", package: "bit")`
+- `.product(name: "Bit Vector", package: "bit")`, which needs `traits: ["Vector"]` on the `.package` line
 
 ## Products
 
@@ -67,7 +67,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Bit.Vector.Dynamic.Error` (typealias)
 - `Bit.Vector.Dynamic.Iterator` (typealias)
 - `Bit.Vector.Dynamic.Statistic` (enum)
-- `Bit.Vector.Dynamic.Toggle` (enum)
 - `Bit.Vector.Inline` (struct)
 - `Bit.Vector.Inline.All` (enum)
 - `Bit.Vector.Inline.All.View` (typealias)
@@ -86,9 +85,11 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Bit.Vector.Ones.View.IterableIterator` (typealias)
 - `Bit.Vector.Pop` (enum)
 - `Bit.Vector.Protocol` (typealias)
+- `Bit.Vector.Resizable` (typealias)
 - `Bit.Vector.Retention` (enum)
 - `Bit.Vector.Set` (enum)
 - `Bit.Vector.Static` (struct)
+- `Bit.Vector.Value` (typealias)
 - `Bit.Vector.Zeros` (enum)
 - `Bit.Vector.Zeros.Bounded` (typealias)
 - `Bit.Vector.Zeros.Inline` (typealias)
