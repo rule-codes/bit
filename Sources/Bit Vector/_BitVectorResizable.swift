@@ -66,7 +66,8 @@
                 throw Self._bounds(index: range.upperBound, count: count)
             }
             let start = Int(bitPattern: range.lowerBound)
-            let length = Int(bitPattern: range.upperBound) - start
+            let end = Int(bitPattern: range.upperBound)
+            let length = end - start
             if bit == .one {
                 _fill(at: start, length: length)
             } else {
@@ -80,7 +81,8 @@
                 throw Self._bounds(index: range.upperBound, count: count)
             }
             let start = Int(bitPattern: range.lowerBound)
-            _combine(at: start, length: Int(bitPattern: range.upperBound) - start) { $0 ^ $1 }
+            let end = Int(bitPattern: range.upperBound)
+            _combine(at: start, length: end - start) { $0 ^ $1 }
         }
 
         @discardableResult
