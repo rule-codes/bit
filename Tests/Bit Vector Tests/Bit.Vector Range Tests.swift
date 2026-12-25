@@ -4,7 +4,7 @@
     import Bit_Vector
 
     @Suite
-    struct `Bit.Vector range Tests` {
+    struct `Bit.Vector Range Tests` {
 
         struct Generator: RandomNumberGenerator {
             var state: UInt64
