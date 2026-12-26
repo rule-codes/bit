@@ -2,7 +2,7 @@
     extension Bit.Vector {
 
         @frozen
-        public enum Retention: Sendable, Hashable {
+        public enum Retention: Hashable {
             case kept
             case released
         }
