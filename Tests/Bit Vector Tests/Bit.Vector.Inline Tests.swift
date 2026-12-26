@@ -196,6 +196,16 @@
         }
 
         @Test
+        func `An insert past the count throws the bounds error`() throws {
+            var bits = try Bit.Vector.Inline<1>(count: 5)
+
+            #expect(throws: Bit.Vector.Inline<1>.Error.bounds(index: 6, count: 5)) {
+                try bits.insert(.one, at: 6)
+            }
+            #expect(bits.count == 5)
+        }
+
+        @Test
         func `Conversion to Dynamic`() throws {
             var inline = Bit.Vector.Inline<1>()
             try inline.append(.one)
