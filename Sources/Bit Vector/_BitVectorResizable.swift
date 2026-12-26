@@ -15,9 +15,35 @@
         static func _bounds(index: Index<Bit>, count: Index<Bit>.Count) -> Failure
 
         mutating func _resize(count: Index<Bit>.Count) throws(Failure)
+
+        mutating func _grow(to count: Index<Bit>.Count, padding: UInt) throws(Failure)
     }
 
     extension _BitVectorResizable {
+
+        @inlinable
+        public mutating func _grow(to count: Index<Bit>.Count, padding: UInt) throws(Failure) {
+            let held = _wordExtent
+            try _resize(count: count)
+            for offset in held..<Swift.max(held, _wordExtent) {
+                self[word: Self._word(offset)] = padding
+            }
+        }
+
+        @inlinable
+        mutating func _extend(by length: Index<Bit>.Count, repeating bit: Bit) throws(Failure) {
+            let start = Int(bitPattern: count)
+            try _grow(to: count + length, padding: bit == .one ? .max : 0)
+            let end = Int(bitPattern: count)
+            let boundary = (start &+ UInt.bitWidth &- 1) / UInt.bitWidth * UInt.bitWidth
+            _combine(at: start, length: Swift.min(end, boundary) - start) {
+                bit == .one ? $0 | $1 : $0 & ~$1
+            }
+            if bit == .one {
+                let used = end % UInt.bitWidth
+                _combine(at: end, length: used == 0 ? 0 : UInt.bitWidth - used) { $0 & ~$1 }
+            }
+        }
 
         @inlinable
         mutating func _gap(at index: Index<Bit>, length: Index<Bit>.Count) throws(Failure) -> Int {
@@ -27,10 +53,10 @@
             let start = Int(bitPattern: index)
             let extent = _wordExtent
             let appends = start == Int(bitPattern: count)
-            try _resize(count: count + length)
             if appends {
-                _combine(at: start, length: Int(bitPattern: length)) { $0 & ~$1 }
+                try _extend(by: length, repeating: .zero)
             } else {
+                try _resize(count: count + length)
                 _open(at: start, length: Int(bitPattern: length), extent: extent)
             }
             return start
@@ -47,6 +73,7 @@
             count length: Index<Bit>.Count,
             at index: Index<Bit>
         ) throws(Failure) {
+            guard index != count.map(Ordinal.init) else { return try _extend(by: length, repeating: bit) }
             let start = try _gap(at: index, length: length)
             if bit == .one {
                 _fill(at: start, length: Int(bitPattern: length))

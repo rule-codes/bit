@@ -29,5 +29,17 @@
             }
             _count = newCount
         }
+
+        @inlinable
+        public mutating func _grow(
+            to newCount: Index<Bit>.Count,
+            padding: UInt
+        ) throws(Bit.Vector.Dynamic.Error) {
+            let needed = Int(bitPattern: Bit.Pack<UInt>(count: newCount).words.count)
+            if needed > _storage.count {
+                _storage.append(contentsOf: repeatElement(padding, count: needed - _storage.count))
+            }
+            _count = newCount
+        }
     }
 #endif

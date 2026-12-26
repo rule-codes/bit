@@ -70,6 +70,26 @@
             #expect(Bit.Vector.Dynamic(words: vector.words, count: count) == vector)
         }
 
+        @Test(arguments: lengths, lengths)
+        func `appending a run after a removal sets exactly its bits`(_ kept: Int, _ added: Int) throws {
+            let size = { (length: Int) in Index<Bit>.Count(Cardinal(UInt(length))) }
+            for bit in [Bit.zero, Bit.one] {
+                var vector = Bit.Vector.Dynamic(repeating: .one, count: size(kept + 130))
+                try vector.remove(Self.index(kept)..<Self.index(kept + 130))
+                try vector.insert(repeating: bit, count: size(added), at: Self.index(kept))
+                let model =
+                    Array(repeating: true, count: kept) + Array(repeating: bit == .one, count: added)
+                #expect(Array(vector) == model)
+                #expect(vector == Bit.Vector.Dynamic(model))
+
+                var bounded = Bit.Vector.Bounded(capacity: size(kept + added + 130))
+                try bounded.insert(repeating: .one, count: size(kept + 130), at: Self.index(0))
+                try bounded.remove(Self.index(kept)..<Self.index(kept + 130))
+                try bounded.insert(repeating: bit, count: size(added), at: Self.index(kept))
+                #expect(Array(bounded) == model)
+            }
+        }
+
         @Test
         func `reserving room keeps the bits`() {
             var vector = Bit.Vector.Dynamic([true, false, true])
