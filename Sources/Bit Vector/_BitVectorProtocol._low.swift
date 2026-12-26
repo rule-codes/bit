@@ -7,19 +7,19 @@
 
     extension _BitVectorProtocol where Self: ~Copyable {
 
-        @usableFromInline
+        @inlinable
         static func _low(_ length: Int) -> UInt {
             guard length > 0 else { return 0 }
             guard length < UInt.bitWidth else { return ~0 }
             return (1 &<< length) &- 1
         }
 
-        @usableFromInline
+        @inlinable
         var _length: Int {
             Int(bitPattern: count)
         }
 
-        @usableFromInline
+        @inlinable
         func _bits(at position: Int, extent: Int) -> UInt {
             let first = position >> UInt.bitWidth.trailingZeroBitCount
             let offset = position & (UInt.bitWidth - 1)
@@ -33,7 +33,7 @@
             return bits
         }
 
-        @usableFromInline
+        @inlinable
         mutating func _trim() {
             let used = _length & (UInt.bitWidth - 1)
             guard used != 0 else { return }
@@ -41,7 +41,7 @@
             self[word: last] = self[word: last] & Self._low(used)
         }
 
-        @usableFromInline
+        @inlinable
         mutating func _merge(
             _ other: borrowing some _BitVectorProtocol & ~Copyable,
             _ combine: (UInt, UInt) -> UInt
@@ -54,7 +54,7 @@
             }
         }
 
-        @usableFromInline
+        @inlinable
         mutating func _complement() {
             for offset in 0..<_wordExtent {
                 self[word: Self._word(offset)] = ~self[word: Self._word(offset)]
@@ -62,7 +62,7 @@
             _trim()
         }
 
-        @usableFromInline
+        @inlinable
         mutating func _shiftUp(by distance: Index<Bit>.Count) {
             let extent = _wordExtent
             let shift = Swift.min(Int(clamping: distance), _length)
@@ -72,7 +72,7 @@
             _trim()
         }
 
-        @usableFromInline
+        @inlinable
         mutating func _shiftDown(by distance: Index<Bit>.Count) {
             let extent = _wordExtent
             let shift = Swift.min(Int(clamping: distance), _length)
@@ -81,7 +81,7 @@
             }
         }
 
-        @usableFromInline
+        @inlinable
         mutating func _close(at start: Int, length: Int) {
             let extent = _wordExtent
             for offset in (start / UInt.bitWidth)..<Swift.max(extent, start / UInt.bitWidth) {
@@ -91,7 +91,7 @@
             }
         }
 
-        @usableFromInline
+        @inlinable
         mutating func _open(at start: Int, length: Int, extent: Int) {
             for offset in ((start / UInt.bitWidth)..<Swift.max(_wordExtent, start / UInt.bitWidth)).reversed() {
                 let base = offset * UInt.bitWidth
@@ -101,7 +101,7 @@
             }
         }
 
-        @usableFromInline
+        @inlinable
         mutating func _place(_ other: borrowing some _BitVectorProtocol & ~Copyable, at start: Int) {
             let extent = other._wordExtent
             for offset in (start / UInt.bitWidth)..<Swift.max(_wordExtent, start / UInt.bitWidth) {
@@ -110,12 +110,12 @@
             }
         }
 
-        @usableFromInline
+        @inlinable
         mutating func _fill(at start: Int, length: Int) {
             _combine(at: start, length: length) { $0 | $1 }
         }
 
-        @usableFromInline
+        @inlinable
         mutating func _combine(at start: Int, length: Int, _ combine: (UInt, UInt) -> UInt) {
             guard length > 0 else { return }
             let end = start + length

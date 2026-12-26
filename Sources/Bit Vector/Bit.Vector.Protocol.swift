@@ -25,12 +25,12 @@
 
     extension _BitVectorProtocol where Self: ~Copyable {
 
-        @usableFromInline
+        @inlinable
         var _wordExtent: Int {
             Int(bitPattern: Bit.Pack<UInt>(count: count).words.count)
         }
 
-        @usableFromInline
+        @inlinable
         static func _word(_ offset: Int) -> Index<UInt> {
             Index<UInt>(_unchecked: Ordinal(UInt(offset)))
         }

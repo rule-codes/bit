@@ -19,15 +19,20 @@
 
     extension _BitVectorResizable {
 
-        @usableFromInline
+        @inlinable
         mutating func _gap(at index: Index<Bit>, length: Index<Bit>.Count) throws(Failure) -> Int {
             guard index <= count.map(Ordinal.init) else {
                 throw Self._bounds(index: index, count: count)
             }
             let start = Int(bitPattern: index)
             let extent = _wordExtent
+            let appends = start == Int(bitPattern: count)
             try _resize(count: count + length)
-            _open(at: start, length: Int(bitPattern: length), extent: extent)
+            if appends {
+                _combine(at: start, length: Int(bitPattern: length)) { $0 & ~$1 }
+            } else {
+                _open(at: start, length: Int(bitPattern: length), extent: extent)
+            }
             return start
         }
 
