@@ -2,7 +2,6 @@
     import Bit_Vector
     import Cardinal
     import Ordinal
-    import Ratio
     import Tagged
     import Testing
 
@@ -231,7 +230,7 @@
             #expect(bits == (try Bit.Vector.Inline<2>(repeating: .one, count: 3)))
 
             var ranged = try Bit.Vector.Inline<2>(repeating: .zero, count: 70)
-            ranged.set.range(0..<70)
+            try ranged.set.range(0..<70)
             #expect(ranged.popcount == 70)
             #expect(ranged == (try Bit.Vector.Inline<2>(repeating: .one, count: 70)))
         }
@@ -253,7 +252,7 @@
             try same.set(1)
             #expect(bits.hashValue == same.hashValue)
 
-            bits.removeLast()
+            bits.popLast()
             #expect(bits.count == 1)
             let isClearAfterRemoval = bits.all.false
             #expect(isClearAfterRemoval)

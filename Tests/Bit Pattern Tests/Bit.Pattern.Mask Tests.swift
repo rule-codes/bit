@@ -17,6 +17,26 @@ extension `Bit.Pattern.Mask Tests` {
         }
 
         @Test
+        func `low and high take any count and equal the bits counted one by one`() {
+            for count in UInt(0)...8 {
+                let low = (0..<8).reduce(UInt8(0)) { $1 < count ? $0 | 1 << $1 : $0 }
+                #expect(Bit.Pattern<UInt8>.Mask.low(Index<Bit>.Count(count)).underlying == low)
+                #expect(Bit.Pattern<UInt8>.Mask.high(Index<Bit>.Count(count)).underlying == low.mirrored)
+            }
+            for count in [9, UInt(Int.max), UInt(Int.max) + 1, .max] {
+                #expect(Bit.Pattern<UInt8>.Mask.low(Index<Bit>.Count(count)) == .ones)
+                #expect(Bit.Pattern<UInt8>.Mask.high(Index<Bit>.Count(count)) == .ones)
+            }
+        }
+
+        @Test
+        func `a position outside the word selects no bit`() {
+            #expect(Bit.Pattern<UInt8>.Mask.bit(7).underlying == 0b1000_0000)
+            #expect(Bit.Pattern<UInt8>.Mask.bit(8) == .zero)
+            #expect(Bit.Pattern<UInt8>.Mask.bit(Index<Bit>(_unchecked: Ordinal(.max))) == .zero)
+        }
+
+        @Test
         func `Single position masks contain exactly their selected bit`() {
             let bit3 = Bit.Pattern<UInt8>.Mask.bit(3)
             #expect(bit3.underlying == 0b0000_1000)
@@ -75,5 +95,11 @@ extension `Bit.Pattern.Mask Tests` {
         func `a mask describes itself in hexadecimal`() {
             #expect(Bit.Pattern<UInt8>.Mask(0b1100_0011).description == "0xC3")
         }
+    }
+}
+
+extension UInt8 {
+    fileprivate var mirrored: UInt8 {
+        (0..<8).reduce(0) { $0 << 1 | self >> $1 & 1 }
     }
 }

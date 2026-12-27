@@ -8,8 +8,16 @@
 
         @inlinable
         public subscript(word index: Index<UInt>) -> UInt {
-            get { unsafe _words[index] }
-            nonmutating set { unsafe _words[index] = newValue }
+            get {
+                let offset = Int(bitPattern: index)
+                unsafe precondition(offset >= 0 && offset < _words.count)
+                return unsafe _words[offset]
+            }
+            nonmutating set {
+                let offset = Int(bitPattern: index)
+                unsafe precondition(offset >= 0 && offset < _words.count)
+                unsafe _words[offset] = newValue
+            }
         }
     }
 #endif

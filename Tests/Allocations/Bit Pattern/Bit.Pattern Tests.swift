@@ -4,12 +4,9 @@
     import Testing
 
     extension Allocations {
-        // WHY: set once and never mutated; the optimizer cannot fold the counted call.
-        nonisolated(unsafe) static let patternWord: UInt = 0b1011_0110
-        // WHY: set once and never mutated; the optimizer cannot fold the counted call.
-        nonisolated(unsafe) static let patternIndex: Index<Bit> = 3
-        // WHY: set once and never mutated; the optimizer cannot fold the counted call.
-        nonisolated(unsafe) static let patternCount: Index<Bit>.Count = 3
+        static let patternWord: UInt = 0b1011_0110
+        static let patternIndex: Index<Bit> = 3
+        static let patternCount: Index<Bit>.Count = 3
 
         @Test
         func `Bit.Pattern.Ones.Iterator.next() by hand`() {

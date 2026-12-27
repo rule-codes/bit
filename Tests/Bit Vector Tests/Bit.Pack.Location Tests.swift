@@ -7,8 +7,6 @@
     import Ordinal
     import Tagged
     import Magnitude
-    import Rational
-    import Ratio
     import Testing
 
     private func bitCount(_ rawValue: UInt) -> Tagged<Bit, Cardinal> {
@@ -17,14 +15,6 @@
 
     private func bitIndex(_ rawValue: UInt) -> Index<Bit> {
         Index<Bit>(_unchecked: Ordinal(rawValue))
-    }
-
-    private func bitOffset(_ rawValue: Int) -> Tagged<Bit, Difference> {
-        Tagged(_unchecked: Difference(exactly: rawValue))
-    }
-
-    private func wordIndex<Word>(_ rawValue: UInt) -> Index<Word> {
-        Index(_unchecked: Ordinal(rawValue))
     }
 
     @Suite
@@ -37,47 +27,9 @@
 
     extension `Bit.Pack.Location Tests`.Unit {
         @Test
-        func `init from word, bit, and mask components`() {
-            let word: Index<UInt64> = wordIndex(5)
-            let bit = bitOffset(3)
-            let mask: UInt64 = 1 << 3
-
-            let location = Bit.Pack<UInt64>.Location(word: word, bit: bit, mask: mask)
-
-            #expect(location.word.underlying.rawValue == 5)
-            #expect(location.bit.underlying.magnitude.value.rawValue == 3)
-            #expect(location.mask == mask)
-        }
-
-        @Test
-        func `init from word and bit computes mask`() {
-            let word: Index<UInt64> = wordIndex(0)
-            let bit = bitOffset(7)
-
-            let location = Bit.Pack<UInt64>.Location(word: word, bit: bit)
-
-            #expect(location.word.underlying.rawValue == 0)
-            #expect(location.bit.underlying.magnitude.value.rawValue == 7)
-            #expect(location.mask == UInt64(1) << 7)
-        }
-
-        @Test
-        func `mask computation for bit 0`() {
-            let word: Index<UInt64> = wordIndex(0)
-            let bit = bitOffset(0)
-
-            let location = Bit.Pack<UInt64>.Location(word: word, bit: bit)
-
-            #expect(location.mask == 1)
-        }
-
-        @Test
         func `mask computation for various bit positions`() {
             for bitPosition in (0..<64) {
-                let word: Index<UInt64> = wordIndex(0)
-                let bit = bitOffset(bitPosition)
-
-                let location = Bit.Pack<UInt64>.Location(word: word, bit: bit)
+                let location = Bit.Pack<UInt64>.Location(index: bitIndex(UInt(bitPosition)))
 
                 #expect(location.mask == UInt64(1) << bitPosition)
             }
@@ -87,7 +39,7 @@
         func `init from typed bit index`() {
 
             let bitIndex = bitIndex(70)
-            let location = Bit.Pack<UInt64>.Location(index: bitIndex, bitsPerWord: .width)
+            let location = Bit.Pack<UInt64>.Location(index: bitIndex)
 
             #expect(location.word.underlying.rawValue == 1)
             #expect(location.bit.underlying.magnitude.value.rawValue == 6)
@@ -98,7 +50,7 @@
         func `init from typed bit count`() {
 
             let count = bitCount(70)
-            let location = Bit.Pack<UInt64>.Location(count: count, bitsPerWord: .width)
+            let location = Bit.Pack<UInt64>.Location(count: count)
 
             #expect(location.word.underlying.rawValue == 1)
             #expect(location.bit.underlying.magnitude.value.rawValue == 6)
@@ -108,7 +60,7 @@
         @Test
         func `location for bit index 0`() {
             let bitIndex = bitIndex(0)
-            let location = Bit.Pack<UInt64>.Location(index: bitIndex, bitsPerWord: .width)
+            let location = Bit.Pack<UInt64>.Location(index: bitIndex)
 
             #expect(location.word.underlying.rawValue == 0)
             #expect(location.bit.underlying.magnitude.value.rawValue == 0)
@@ -118,7 +70,7 @@
         @Test
         func `location for bit index 63 (last bit of first word)`() {
             let bitIndex = bitIndex(63)
-            let location = Bit.Pack<UInt64>.Location(index: bitIndex, bitsPerWord: .width)
+            let location = Bit.Pack<UInt64>.Location(index: bitIndex)
 
             #expect(location.word.underlying.rawValue == 0)
             #expect(location.bit.underlying.magnitude.value.rawValue == 63)
@@ -128,7 +80,7 @@
         @Test
         func `location for bit index 64 (first bit of second word)`() {
             let bitIndex = bitIndex(64)
-            let location = Bit.Pack<UInt64>.Location(index: bitIndex, bitsPerWord: .width)
+            let location = Bit.Pack<UInt64>.Location(index: bitIndex)
 
             #expect(location.word.underlying.rawValue == 1)
             #expect(location.bit.underlying.magnitude.value.rawValue == 0)
@@ -139,7 +91,7 @@
         func `UInt8 word type - 8 bits per word`() {
 
             let bitIndex = bitIndex(10)
-            let location = Bit.Pack<UInt8>.Location(index: bitIndex, bitsPerWord: .width)
+            let location = Bit.Pack<UInt8>.Location(index: bitIndex)
 
             #expect(location.word.underlying.rawValue == 1)
             #expect(location.bit.underlying.magnitude.value.rawValue == 2)
@@ -150,7 +102,7 @@
         func `UInt32 word type - 32 bits per word`() {
 
             let bitIndex = bitIndex(35)
-            let location = Bit.Pack<UInt32>.Location(index: bitIndex, bitsPerWord: .width)
+            let location = Bit.Pack<UInt32>.Location(index: bitIndex)
 
             #expect(location.word.underlying.rawValue == 1)
             #expect(location.bit.underlying.magnitude.value.rawValue == 3)
@@ -160,7 +112,7 @@
         @Test
         func `location via Index<Bit> convenience method`() {
             let bitIndex = bitIndex(70)
-            let location: Bit.Pack<UInt64>.Location = bitIndex.location(bitsPerWord: .width)
+            let location: Bit.Pack<UInt64>.Location = bitIndex.location()
 
             #expect(location.word.underlying.rawValue == 1)
             #expect(location.bit.underlying.magnitude.value.rawValue == 6)
@@ -172,7 +124,7 @@
         @Test
         func `boundary: bit position 0 in word 0`() {
             let bitIndex = bitIndex(0)
-            let location = Bit.Pack<UInt64>.Location(index: bitIndex, bitsPerWord: .width)
+            let location = Bit.Pack<UInt64>.Location(index: bitIndex)
 
             #expect(location.word.underlying.rawValue == 0)
             #expect(location.bit.underlying.magnitude.value.rawValue == 0)
@@ -182,7 +134,7 @@
         @Test
         func `boundary: maximum bit position in UInt8 word`() {
             let bitIndex = bitIndex(7)
-            let location = Bit.Pack<UInt8>.Location(index: bitIndex, bitsPerWord: .width)
+            let location = Bit.Pack<UInt8>.Location(index: bitIndex)
 
             #expect(location.word.underlying.rawValue == 0)
             #expect(location.bit.underlying.magnitude.value.rawValue == 7)
@@ -195,8 +147,8 @@
             let bit7 = bitIndex(7)
             let bit8 = bitIndex(8)
 
-            let loc7 = Bit.Pack<UInt8>.Location(index: bit7, bitsPerWord: .width)
-            let loc8 = Bit.Pack<UInt8>.Location(index: bit8, bitsPerWord: .width)
+            let loc7 = Bit.Pack<UInt8>.Location(index: bit7)
+            let loc8 = Bit.Pack<UInt8>.Location(index: bit8)
 
             #expect(loc7.word.underlying.rawValue == 0)
             #expect(loc7.bit.underlying.magnitude.value.rawValue == 7)
@@ -208,7 +160,7 @@
         @Test
         func `large bit index`() {
             let bitIndex = bitIndex(1000)
-            let location = Bit.Pack<UInt64>.Location(index: bitIndex, bitsPerWord: .width)
+            let location = Bit.Pack<UInt64>.Location(index: bitIndex)
 
             #expect(location.word.underlying.rawValue == 15)
             #expect(location.bit.underlying.magnitude.value.rawValue == 40)

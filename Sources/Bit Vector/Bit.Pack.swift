@@ -1,13 +1,9 @@
 #if Vector
     public import Bit
-    public import Ratio
     public import Cardinal
-    import Difference
     import Index
     import Ordinal
     public import Tagged
-    import Magnitude
-    import Rational
 
     extension Bit {
 
@@ -16,38 +12,6 @@
             public let words: Words
 
             public let bits: Bits
-
-            @inlinable
-            public init(
-                count: Tagged<Bit, Cardinal>,
-                bitsPerWord: Ratio<Word, Bit>
-            ) {
-
-                let bitsPerWordRaw = Self.bitsPerWordCount(bitsPerWord)
-                let wordCount: Tagged<Word, Cardinal>
-                let remainingBits: Tagged<Bit, Cardinal>
-                do throws(Ratio<Word, Bit>.Error) {
-                    (wordCount, remainingBits) = try bitsPerWord.quotientAndRemainder(dividing: count)
-                } catch {
-                    preconditionFailure()
-                }
-                let hasPartialWord = remainingBits.underlying.rawValue > 0
-                let roundedWordCount = hasPartialWord ? wordCount.add.saturating(.one) : wordCount
-                self.words = Words(count: roundedWordCount)
-                let bitsPerWordCount = Tagged<Bit, Cardinal>(
-                    _unchecked: Cardinal(bitsPerWordRaw)
-                )
-                self.bits = Bits(
-                    unused: hasPartialWord
-                        ? Tagged<Bit, Cardinal>(
-                            _unchecked: Cardinal(
-                                bitsPerWordCount.underlying.rawValue
-                                    - remainingBits.underlying.rawValue
-                            )
-                        )
-                        : Tagged<Bit, Cardinal>(_unchecked: Cardinal(UInt(0)))
-                )
-            }
         }
     }
 
@@ -58,7 +22,7 @@
             let width = UInt(Word.bitWidth)
             let total = count.underlying.rawValue
             let remaining = total % width
-            let wordCount = total / width + (remaining > 0 ? 1 : 0)
+            let wordCount = total / width &+ (remaining > 0 ? 1 : 0)
             self.words = Words(count: Tagged<Word, Cardinal>(_unchecked: Cardinal(wordCount)))
             self.bits = Bits(
                 unused: Tagged<Bit, Cardinal>(_unchecked: Cardinal(remaining > 0 ? width - remaining : 0))
@@ -68,23 +32,20 @@
 
     extension Bit.Pack {
 
-        @usableFromInline
-        static func bitsPerWordCount(_ bitsPerWord: Ratio<Word, Bit>) -> UInt {
-            let count: UInt
-            do throws(Ratio<Word, Bit>.Error) {
-                count = try bitsPerWord.integer(as: UInt.self)
-            } catch {
-                preconditionFailure()
-            }
-            precondition(
-                count > 0 && count <= UInt(Word.bitWidth)
-            )
-            return count
+        @inlinable
+        static func _extent(_ count: Tagged<Bit, Cardinal>) -> Int {
+            Int(clamping: Self(count: count).words.count)
         }
 
         @inlinable
-        public static var width: Tagged<Bit, Cardinal> {
-            Tagged<Bit, Cardinal>(_unchecked: Cardinal(UInt(Word.bitWidth)))
+        static func _zeros(_ count: Tagged<Bit, Cardinal>) -> ContiguousArray<Word> {
+            ContiguousArray(repeating: 0, count: _extent(count))
+        }
+
+        @inlinable
+        static func _capacity(words: Int) -> Tagged<Bit, Cardinal> {
+            let width = UInt(Word.bitWidth)
+            return Tagged<Bit, Cardinal>(_unchecked: Cardinal(Swift.min(UInt(clamping: words), .max / width) &* width))
         }
     }
 #endif

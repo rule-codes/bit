@@ -4,12 +4,9 @@
     import Testing
 
     extension Allocations {
-        // WHY: set once and never mutated; the optimizer cannot fold the counted call.
-        nonisolated(unsafe) static let dynamicCount: Index<Bit>.Count = 130
-        // WHY: set once and never mutated; the optimizer cannot fold the counted call.
-        nonisolated(unsafe) static let dynamicGrownCount: Index<Bit>.Count = 300
-        // WHY: set once and never mutated; the optimizer cannot fold the counted call.
-        nonisolated(unsafe) static let dynamicIndex: Index<Bit> = 67
+        static let dynamicCount: Index<Bit>.Count = 130
+        static let dynamicGrownCount: Index<Bit>.Count = 300
+        static let dynamicIndex: Index<Bit> = 67
 
         static func dynamic() -> Bit.Vector.Dynamic {
             var vector = Bit.Vector.Dynamic(count: Self.dynamicCount)
@@ -61,7 +58,7 @@
         @Test
         func `Bit.Vector.Dynamic.subscript(_:) by hand`() {
             let vector = Self.dynamic()
-            Self.record("Bit.Vector.Dynamic.subscript(_:)", expected: 0) {
+            Self.record("_BitVectorProtocol.subscript(_:)", expected: 0) {
                 Benchmark.consume(vector[Self.dynamicIndex])
             }
         }
@@ -69,7 +66,7 @@
         @Test
         func `Bit.Vector.Dynamic.get(_:) by hand`() {
             let vector = Self.dynamic()
-            Self.record("Bit.Vector.Dynamic.get(_:)", expected: 0) {
+            Self.record("_BitVectorResizable.get(_:)", expected: 0) {
                 do { Benchmark.consume(try vector.get(Self.dynamicIndex)) } catch {}
             }
         }
@@ -94,16 +91,9 @@
         }
 
         @Test
-        func `Bit.Vector.Dynamic.removeLast() by hand`() {
-            var vector = Self.dynamic()
-            Self.record("Bit.Vector.Dynamic.removeLast()", expected: 0) { vector.removeLast() }
-            Benchmark.consume(vector.count)
-        }
-
-        @Test
         func `Bit.Vector.Dynamic.set(_:) by hand`() {
             var vector = Self.dynamic()
-            Self.record("Bit.Vector.Dynamic.set(_:)", expected: 0) {
+            Self.record("_BitVectorResizable.set(_:)", expected: 0) {
                 do { try vector.set(Self.dynamicIndex) } catch {}
             }
             Benchmark.consume(vector.count)
@@ -112,7 +102,7 @@
         @Test
         func `Bit.Vector.Dynamic.clear(_:) by hand`() {
             var vector = Self.dynamic()
-            Self.record("Bit.Vector.Dynamic.clear(_:)", expected: 0) {
+            Self.record("_BitVectorResizable.clear(_:)", expected: 0) {
                 do { try vector.clear(Self.dynamicIndex) } catch {}
             }
             Benchmark.consume(vector.count)
@@ -121,7 +111,7 @@
         @Test
         func `Bit.Vector.Dynamic.toggle(_:) by hand`() {
             var vector = Self.dynamic()
-            Self.record("Bit.Vector.Dynamic.toggle(_:)", expected: 0) {
+            Self.record("_BitVectorResizable.toggle(_: Index<Bit>)", expected: 0) {
                 do { try vector.toggle(Self.dynamicIndex) } catch {}
             }
             Benchmark.consume(vector.count)

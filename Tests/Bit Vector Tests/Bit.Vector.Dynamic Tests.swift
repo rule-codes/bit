@@ -2,7 +2,6 @@
     import Bit_Vector
     import Cardinal
     import Ordinal
-    import Ratio
     import Tagged
     import Index
     import Testing
@@ -62,7 +61,7 @@
         func `removeLast`() {
             var bits = Bit.Vector.Dynamic([true, false])
 
-            bits.removeLast()
+            bits.popLast()
             #expect(bits.count == 1)
             #expect(bits[0] == true)
         }
@@ -316,7 +315,7 @@
         @Test
         func `Resize fill after removeLast within a partial word`() {
             var bits = Bit.Vector.Dynamic(repeating: .zero, count: 130)
-            for _ in 0..<70 { bits.removeLast() }
+            for _ in 0..<70 { bits.popLast() }
             bits.resize(to: 130, fill: .one)
 
             #expect(bits.count == 130)

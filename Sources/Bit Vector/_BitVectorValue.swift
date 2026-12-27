@@ -17,6 +17,22 @@
     extension _BitVectorValue {
 
         @inlinable
+        func _matches(_ other: Self) -> Bool {
+            count == other.count && _offsets().allSatisfy { offset in _load(offset) == other._load(offset) }
+        }
+
+        @inlinable
+        func _feed(_ hasher: inout Hasher) {
+            hasher.combine(count)
+            for offset in _offsets() {
+                hasher.combine(_load(offset))
+            }
+        }
+    }
+
+    extension _BitVectorValue {
+
+        @inlinable
         public static func &= (lhs: inout Self, rhs: Self) throws(Failure) {
             try _require(lhs.count, matches: rhs.count)
             lhs._merge(rhs) { $0 & $1 }

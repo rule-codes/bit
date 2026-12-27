@@ -33,10 +33,8 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/finite", branch: "main"),
         .package(url: "https://github.com/rule-codes/algebra", branch: "main"),
-        .package(url: "https://github.com/rule-codes/ratio", branch: "main", traits: ["Ordinal"]),
         .package(url: "https://github.com/rule-codes/difference", branch: "main"),
         .package(url: "https://github.com/rule-codes/magnitude", branch: "main"),
-        .package(url: "https://github.com/rule-codes/rational", branch: "main"),
         .package(url: "https://github.com/rule-codes/addition", branch: "main"),
         .package(url: "https://github.com/rule-codes/carrier", branch: "main"),
         .package(url: "https://github.com/rule-codes/subtraction", branch: "main"),
@@ -80,7 +78,12 @@ let package = Package(
         .testTarget(
             name: "Bit Pattern Tests",
             dependencies: [
-                .target(name: "Bit Pattern")
+                .target(name: "Bit"),
+                .target(name: "Bit Pattern"),
+                .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "Index", package: "index"),
+                .product(name: "Ordinal", package: "ordinal"),
+                .product(name: "Tagged", package: "tagged"),
             ],
             path: "Tests/Bit Pattern Tests"
         ),
@@ -99,8 +102,6 @@ let package = Package(
                 .product(name: "Ordinal", package: "ordinal", condition: .when(traits: ["Vector"])),
                 .product(name: "Ownership", package: "ownership", condition: .when(traits: ["Vector"])),
                 .product(name: "Property", package: "property", condition: .when(traits: ["Vector"])),
-                .product(name: "Ratio", package: "ratio", condition: .when(traits: ["Vector"])),
-                .product(name: "Rational", package: "rational", condition: .when(traits: ["Vector"])),
                 .product(name: "Sequence", package: "sequence", condition: .when(traits: ["Vector"])),
                 .product(name: "Subtraction", package: "subtraction", condition: .when(traits: ["Vector"])),
                 .product(name: "Tagged", package: "tagged", condition: .when(traits: ["Vector"])),
@@ -110,12 +111,14 @@ let package = Package(
         .testTarget(
             name: "Bit Vector Tests",
             dependencies: [
+                .target(name: "Bit"),
                 .target(name: "Bit Vector"),
                 .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Vector"])),
+                .product(name: "Difference", package: "difference", condition: .when(traits: ["Vector"])),
                 .product(name: "Index", package: "index", condition: .when(traits: ["Vector"])),
                 .product(name: "Iterator", package: "iterator", condition: .when(traits: ["Vector"])),
+                .product(name: "Magnitude", package: "magnitude", condition: .when(traits: ["Vector"])),
                 .product(name: "Ordinal", package: "ordinal", condition: .when(traits: ["Vector"])),
-                .product(name: "Ratio", package: "ratio", condition: .when(traits: ["Vector"])),
                 .product(name: "Tagged", package: "tagged", condition: .when(traits: ["Vector"])),
             ],
             path: "Tests/Bit Vector Tests"

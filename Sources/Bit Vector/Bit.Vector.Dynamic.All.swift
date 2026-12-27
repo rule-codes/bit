@@ -21,8 +21,7 @@
 
         @inlinable
         public var `true`: Bool {
-            guard base._count > .zero else { return true }
-            return base.popcount == base._count
+            base.popcount == base._count
         }
 
         @inlinable

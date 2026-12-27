@@ -21,27 +21,7 @@
     extension Bit.Vector.Static {
         @inlinable
         public static var capacity: Index<Bit>.Count {
-            Tagged<Bit, Cardinal>(
-                _unchecked: Cardinal(UInt(wordCount * UInt.bitWidth))
-            )
-        }
-    }
-
-    extension Bit.Vector.Static {
-        @inlinable
-        public subscript(index: Index<Bit>) -> Bool {
-            get {
-                let location = Bit.Pack<UInt>.Location(index: index)
-                return (_storage[location.word] & location.mask) != 0
-            }
-            set {
-                let location = Bit.Pack<UInt>.Location(index: index)
-                if newValue {
-                    _storage[location.word] |= location.mask
-                } else {
-                    _storage[location.word] &= ~location.mask
-                }
-            }
+            Bit.Pack<UInt>._capacity(words: wordCount)
         }
     }
 
@@ -60,15 +40,6 @@
         @inlinable
         public var ones: Bit.Vector.Ones.Static<wordCount> {
             __BitVectorIndices(self, bit: .one, words: wordCount)
-        }
-    }
-
-    extension Bit.Vector.Static {
-        @inlinable
-        public mutating func toggle(_ index: Index<Bit>) {
-            precondition(index < Self.capacity)
-            let location = Bit.Pack<UInt>.Location(index: index)
-            _storage[location.word] ^= location.mask
         }
     }
 

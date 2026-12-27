@@ -10,8 +10,6 @@
     @_exported public import Ordinal
     @_exported public import Ownership
     @_exported public import Property
-    @_exported public import Ratio
-    @_exported public import Rational
     @_exported public import Sequence
     @_exported public import Subtraction
     @_exported public import Tagged

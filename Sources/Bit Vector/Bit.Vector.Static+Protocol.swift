@@ -8,8 +8,8 @@
 
         @inlinable
         public subscript(word index: Index<UInt>) -> UInt {
-            get { _storage[index] }
-            set { _storage[index] = newValue }
+            get { _storage[Int(bitPattern: index)] }
+            _modify { yield &_storage[Int(bitPattern: index)] }
         }
     }
 #endif

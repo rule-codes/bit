@@ -16,19 +16,20 @@
 
         @inlinable
         var _length: Int {
-            Int(bitPattern: count)
+            Int(clamping: count)
         }
 
         @inlinable
         func _bits(at position: Int, extent: Int) -> UInt {
             let first = position >> UInt.bitWidth.trailingZeroBitCount
+            let next = first &+ 1
             let offset = position & (UInt.bitWidth - 1)
             var bits: UInt = 0
             if first >= 0 && first < extent {
-                bits = self[word: Self._word(first)] >> offset
+                bits = _load(first) >> offset
             }
-            if offset != 0 && first + 1 >= 0 && first + 1 < extent {
-                bits |= self[word: Self._word(first + 1)] << (UInt.bitWidth - offset)
+            if offset != 0 && next >= 0 && next < extent {
+                bits |= _load(next) << (UInt.bitWidth - offset)
             }
             return bits
         }
@@ -37,8 +38,8 @@
         mutating func _trim() {
             let used = _length & (UInt.bitWidth - 1)
             guard used != 0 else { return }
-            let last = Self._word(_wordExtent - 1)
-            self[word: last] = self[word: last] & Self._low(used)
+            let last = _wordExtent &- 1
+            _change(last, Self._low(used)) { $0 & $1 }
         }
 
         @inlinable
@@ -46,18 +47,15 @@
             _ other: borrowing some _BitVectorProtocol & ~Copyable,
             _ combine: (UInt, UInt) -> UInt
         ) {
-            for offset in 0..<_wordExtent {
-                self[word: Self._word(offset)] = combine(
-                    self[word: Self._word(offset)],
-                    other[word: Self._word(offset)]
-                )
+            for offset in _offsets() {
+                _store(combine(_load(offset), other._load(offset)), at: offset)
             }
         }
 
         @inlinable
         mutating func _complement() {
-            for offset in 0..<_wordExtent {
-                self[word: Self._word(offset)] = ~self[word: Self._word(offset)]
+            for offset in _offsets() {
+                _change(offset, ~0) { $0 ^ $1 }
             }
             _trim()
         }
@@ -66,8 +64,8 @@
         mutating func _shiftUp(by distance: Index<Bit>.Count) {
             let extent = _wordExtent
             let shift = Swift.min(Int(clamping: distance), _length)
-            for offset in (0..<extent).reversed() {
-                self[word: Self._word(offset)] = _bits(at: offset * UInt.bitWidth - shift, extent: extent)
+            for offset in _offsets().reversed() {
+                _store(_bits(at: offset &* UInt.bitWidth &- shift, extent: extent), at: offset)
             }
             _trim()
         }
@@ -76,37 +74,38 @@
         mutating func _shiftDown(by distance: Index<Bit>.Count) {
             let extent = _wordExtent
             let shift = Swift.min(Int(clamping: distance), _length)
-            for offset in 0..<extent {
-                self[word: Self._word(offset)] = _bits(at: offset * UInt.bitWidth + shift, extent: extent)
+            for offset in _offsets() {
+                _store(_bits(at: offset &* UInt.bitWidth &+ shift, extent: extent), at: offset)
             }
         }
 
         @inlinable
         mutating func _close(at start: Int, length: Int) {
             let extent = _wordExtent
-            for offset in (start / UInt.bitWidth)..<Swift.max(extent, start / UInt.bitWidth) {
-                let kept = Self._low(start - offset * UInt.bitWidth)
-                let moved = _bits(at: offset * UInt.bitWidth + length, extent: extent)
-                self[word: Self._word(offset)] = (self[word: Self._word(offset)] & kept) | (moved & ~kept)
+            for offset in _offsets(from: start) {
+                let base = offset &* UInt.bitWidth
+                let kept = Self._low(start &- base)
+                let moved = _bits(at: base &+ length, extent: extent)
+                _store((_load(offset) & kept) | (moved & ~kept), at: offset)
             }
         }
 
         @inlinable
         mutating func _open(at start: Int, length: Int, extent: Int) {
-            for offset in ((start / UInt.bitWidth)..<Swift.max(_wordExtent, start / UInt.bitWidth)).reversed() {
-                let base = offset * UInt.bitWidth
-                let kept = self[word: Self._word(offset)] & Self._low(start - base)
-                let moved = _bits(at: base - length, extent: extent) & ~Self._low(start + length - base)
-                self[word: Self._word(offset)] = kept | moved
+            for offset in _offsets(from: start).reversed() {
+                let base = offset &* UInt.bitWidth
+                let kept = _load(offset) & Self._low(start &- base)
+                let moved = _bits(at: base &- length, extent: extent) & ~Self._low(start &+ length &- base)
+                _store(kept | moved, at: offset)
             }
         }
 
         @inlinable
         mutating func _place(_ other: borrowing some _BitVectorProtocol & ~Copyable, at start: Int) {
             let extent = other._wordExtent
-            for offset in (start / UInt.bitWidth)..<Swift.max(_wordExtent, start / UInt.bitWidth) {
-                let bits = other._bits(at: offset * UInt.bitWidth - start, extent: extent)
-                self[word: Self._word(offset)] = self[word: Self._word(offset)] | bits
+            for offset in _offsets(from: start) {
+                let bits = other._bits(at: offset &* UInt.bitWidth &- start, extent: extent)
+                _change(offset, bits) { $0 | $1 }
             }
         }
 
@@ -118,12 +117,32 @@
         @inlinable
         mutating func _combine(at start: Int, length: Int, _ combine: (UInt, UInt) -> UInt) {
             guard length > 0 else { return }
-            let end = start + length
-            for offset in (start / UInt.bitWidth)...((end - 1) / UInt.bitWidth) {
-                let base = offset * UInt.bitWidth
-                let mask = Self._low(end - base) & ~Self._low(start - base)
-                self[word: Self._word(offset)] = combine(self[word: Self._word(offset)], mask)
+            let last = start &+ length &- 1
+            let head: UInt = ~0 &<< (start & (UInt.bitWidth - 1))
+            let tail: UInt = ~0 &>> (~last & (UInt.bitWidth - 1))
+            let end = last >> UInt.bitWidth.trailingZeroBitCount
+            var offset = start >> UInt.bitWidth.trailingZeroBitCount
+            guard offset < end else { return _change(end, head & tail, combine) }
+            _change(offset, head, combine)
+            offset &+= 1
+            while offset < end {
+                _store(combine(_load(offset), ~0), at: offset)
+                offset &+= 1
             }
+            _change(end, tail, combine)
+        }
+
+        @inlinable
+        mutating func _combine(
+            _ range: Swift.Range<Index<Bit>>,
+            _ combine: (UInt, UInt) -> UInt
+        ) throws(Bit.Vector.Error) {
+            guard !range.isEmpty else { return }
+            guard range.upperBound <= count.map(Ordinal.init) else {
+                throw .bounds(index: range.upperBound, count: count)
+            }
+            let start = Int(bitPattern: range.lowerBound)
+            _combine(at: start, length: Int(bitPattern: range.upperBound) &- start, combine)
         }
     }
 #endif

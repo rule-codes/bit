@@ -1,7 +1,7 @@
 #if Vector
     import Cardinal
     import Carrier
-    public import Difference
+    import Difference
     public import Index
     public import Ordinal
     public import Tagged
@@ -42,7 +42,7 @@
 
         @usableFromInline
         func _word(_ offset: Int) -> UInt {
-            let word = _base[word: Index<UInt>(_unchecked: Ordinal(UInt(offset)))]
+            let word = _base._load(offset)
             return _bit == .one ? word : ~word
         }
 
@@ -54,17 +54,14 @@
 
         @inlinable
         public func first(maximum: Index<Bit>.Count) -> Index<Bit>? {
-            for offset in 0..<_wordEnd {
+            var offset = 0
+            while offset < _wordEnd {
                 let word = _word(offset)
                 if word != 0 {
-                    let location = Bit.Pack<UInt>.Location(
-                        word: .init(Ordinal(UInt(offset))),
-                        bit: .init(Difference(exactly: word.trailingZeroBitCount))
-                    )
-                    let globalIndex = location.index()
-                    guard globalIndex < maximum else { return nil }
-                    return globalIndex
+                    let index = Index<Bit>(_word: offset, bit: word.trailingZeroBitCount)
+                    return index < maximum ? index : nil
                 }
+                offset += 1
             }
             return nil
         }
@@ -74,22 +71,14 @@
 
         @inlinable
         public mutating func next() -> Index<Bit>? {
-
             while _currentWord == 0 {
                 _wordOffset += 1
                 guard _wordOffset < _wordEnd else { return nil }
                 _currentWord = _word(_wordOffset)
             }
-
-            let location = Bit.Pack<UInt>.Location(
-                word: .init(Ordinal(UInt(_wordOffset))),
-                bit: .init(Difference(exactly: _currentWord.trailingZeroBitCount))
-            )
+            let index = Index<Bit>(_word: _wordOffset, bit: _currentWord.trailingZeroBitCount)
             _currentWord &= _currentWord &- 1
-
-            let globalIndex = location.index()
-            guard globalIndex < _base.count else { return nil }
-            return globalIndex
+            return index < _base.count ? index : nil
         }
     }
 

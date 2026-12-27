@@ -31,7 +31,6 @@
         @inlinable
         public var `true`: Bool {
             let base = base.value
-            guard base._count > .zero else { return true }
             return base.popcount == base._count
         }
 

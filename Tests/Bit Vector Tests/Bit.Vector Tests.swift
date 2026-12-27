@@ -4,7 +4,6 @@
     import Index
     import Iterator
     import Ordinal
-    import Ratio
     import Tagged
     import Testing
 
@@ -175,33 +174,31 @@
         }
 
         @Test
-        func `set.range up to the capacity does not trap`() {
+        func `set.range up to the capacity does not trap`() throws {
             var bits = Bit.Vector(capacity: 8)
             let lower: Index<Bit> = 0
             let upper: Index<Bit> = 8
-            bits.set.range(lower..<upper)
+            try bits.set.range(lower..<upper)
             let expectedPopcount: Index<Bit>.Count = 8
             #expect(bits.popcount == expectedPopcount)
         }
 
-        @Test(.timeLimit(.minutes(1)))
-        func `set.range traps when the range passes the capacity`() async {
-            await #expect(processExitsWith: .failure) {
-                var bits = Bit.Vector(capacity: 8)
-                let lower: Index<Bit> = 0
-                let upper: Index<Bit> = 9
-                bits.set.range(lower..<upper)
-            }
+        @Test
+        func `set.range refuses a range that passes the capacity and changes nothing`() {
+            var bits = Bit.Vector(capacity: 8)
+            bits[2] = true
+            #expect(throws: Bit.Vector.Error.bounds(index: 9, count: 8)) { try bits.set.range(0..<9) }
+            #expect(bits.popcount == 1)
+            #expect(bits[2])
         }
 
-        @Test(.timeLimit(.minutes(1)))
-        func `clear.range traps when the range passes the capacity`() async {
-            await #expect(processExitsWith: .failure) {
-                var bits = Bit.Vector(capacity: 8)
-                let lower: Index<Bit> = 0
-                let upper: Index<Bit> = 9
-                bits.clear.range(lower..<upper)
-            }
+        @Test
+        func `clear.range refuses a range that passes the capacity and changes nothing`() {
+            var bits = Bit.Vector(capacity: 8)
+            bits[2] = true
+            #expect(throws: Bit.Vector.Error.bounds(index: 9, count: 8)) { try bits.clear.range(0..<9) }
+            #expect(bits.popcount == 1)
+            #expect(bits[2])
         }
     }
 
@@ -237,11 +234,11 @@
         }
 
         @Test
-        func `set.range single word`() {
+        func `set.range single word`() throws {
             var bits = Bit.Vector.Static<4>()
             let lower: Index<Bit> = 3
             let upper: Index<Bit> = 7
-            bits.set.range(lower..<upper)
+            try bits.set.range(lower..<upper)
 
             #expect(bits[2] == false)
             #expect(bits[3] == true)
@@ -255,11 +252,11 @@
         }
 
         @Test
-        func `set.range multi word`() {
+        func `set.range multi word`() throws {
             var bits = Bit.Vector.Static<4>()
             let lower: Index<Bit> = 60
             let upper: Index<Bit> = 130
-            bits.set.range(lower..<upper)
+            try bits.set.range(lower..<upper)
 
             #expect(bits[59] == false)
             #expect(bits[60] == true)
@@ -273,19 +270,19 @@
         }
 
         @Test
-        func `set.range empty range`() {
+        func `set.range empty range`() throws {
             var bits = Bit.Vector.Static<4>()
             let lower: Index<Bit> = 5
-            bits.set.range(lower..<lower)
+            try bits.set.range(lower..<lower)
             #expect(bits.isEmpty == true)
         }
 
         @Test
-        func `set.range full word boundary`() {
+        func `set.range full word boundary`() throws {
             var bits = Bit.Vector.Static<4>()
             let lower: Index<Bit> = 0
             let upper: Index<Bit> = 64
-            bits.set.range(lower..<upper)
+            try bits.set.range(lower..<upper)
 
             let expectedPopcount: Index<Bit>.Count = 64
             #expect(bits.popcount == expectedPopcount)
@@ -295,13 +292,13 @@
         }
 
         @Test
-        func `clear.range single word`() {
+        func `clear.range single word`() throws {
             var bits = Bit.Vector.Static<4>()
             bits.set.all()
 
             let lower: Index<Bit> = 10
             let upper: Index<Bit> = 20
-            bits.clear.range(lower..<upper)
+            try bits.clear.range(lower..<upper)
 
             #expect(bits[9] == true)
             #expect(bits[10] == false)
@@ -313,13 +310,13 @@
         }
 
         @Test
-        func `clear.range multi word`() {
+        func `clear.range multi word`() throws {
             var bits = Bit.Vector.Static<4>()
             bits.set.all()
 
             let lower: Index<Bit> = 60
             let upper: Index<Bit> = 130
-            bits.clear.range(lower..<upper)
+            try bits.clear.range(lower..<upper)
 
             #expect(bits[59] == true)
             #expect(bits[60] == false)
@@ -332,25 +329,25 @@
         }
 
         @Test
-        func `set.range then clear.range roundtrip`() {
+        func `set.range then clear.range roundtrip`() throws {
             var bits = Bit.Vector.Static<4>()
             let lower: Index<Bit> = 0
             let upper: Index<Bit> = 100
-            bits.set.range(lower..<upper)
+            try bits.set.range(lower..<upper)
 
             let expectedPopcount: Index<Bit>.Count = 100
             #expect(bits.popcount == expectedPopcount)
 
-            bits.clear.range(lower..<upper)
+            try bits.clear.range(lower..<upper)
             #expect(bits.isEmpty == true)
         }
 
         @Test
-        func `set.range single bit`() {
+        func `set.range single bit`() throws {
             var bits = Bit.Vector.Static<4>()
             let lower: Index<Bit> = 42
             let upper: Index<Bit> = 43
-            bits.set.range(lower..<upper)
+            try bits.set.range(lower..<upper)
 
             #expect(bits[41] == false)
             #expect(bits[42] == true)
@@ -361,14 +358,14 @@
         }
 
         @Test
-        func `set.range preserves existing bits`() {
+        func `set.range preserves existing bits`() throws {
             var bits = Bit.Vector.Static<4>()
             bits[0] = true
             bits[200] = true
 
             let lower: Index<Bit> = 10
             let upper: Index<Bit> = 20
-            bits.set.range(lower..<upper)
+            try bits.set.range(lower..<upper)
 
             #expect(bits[0] == true)
             #expect(bits[200] == true)
@@ -382,9 +379,9 @@
         @Test
         func `Toggle flips one bit of a vector`() {
             let vector = Bit.Vector(capacity: 8)
-            vector.toggle(5)
+            vector[5].toggle()
             #expect(vector[5])
-            vector.toggle(5)
+            vector[5].toggle()
             #expect(!vector[5])
         }
 
@@ -430,7 +427,7 @@
             var bits = Bit.Vector.Static<1>()
             #expect(!bits.isFull)
             for position in 0..<UInt(UInt.bitWidth) {
-                bits.toggle(Index<Bit>(_unchecked: Ordinal(position)))
+                bits[Index<Bit>(_unchecked: Ordinal(position))].toggle()
             }
             #expect(bits.isFull)
         }

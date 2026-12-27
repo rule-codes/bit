@@ -27,12 +27,68 @@
 
         @inlinable
         var _wordExtent: Int {
-            Int(bitPattern: Bit.Pack<UInt>(count: count).words.count)
+            Bit.Pack<UInt>._extent(count)
         }
 
         @inlinable
-        static func _word(_ offset: Int) -> Index<UInt> {
-            Index<UInt>(_unchecked: Ordinal(UInt(offset)))
+        func _offsets(from start: Int = 0) -> Swift.Range<Int> {
+            let first = start >> UInt.bitWidth.trailingZeroBitCount
+            return first..<Swift.max(first, _wordExtent)
+        }
+
+        @inlinable
+        func _load(_ offset: Int) -> UInt {
+            self[word: Index<UInt>(_unchecked: Ordinal(UInt(bitPattern: offset)))]
+        }
+
+        @inlinable
+        mutating func _store(_ word: UInt, at offset: Int) {
+            self[word: Index<UInt>(_unchecked: Ordinal(UInt(bitPattern: offset)))] = word
+        }
+
+        @inlinable
+        mutating func _change(_ offset: Int, _ mask: UInt, _ combine: (UInt, UInt) -> UInt) {
+            Self._apply(&self[word: Index<UInt>(_unchecked: Ordinal(UInt(bitPattern: offset)))], mask, combine)
+        }
+
+        @inlinable
+        static func _apply(_ word: inout UInt, _ mask: UInt, _ combine: (UInt, UInt) -> UInt) {
+            word = combine(word, mask)
+        }
+    }
+
+    extension _BitVectorProtocol where Self: ~Copyable {
+
+        @inlinable
+        func _holds(_ index: Index<Bit>) -> Bool {
+            let location = Bit.Pack<UInt>.Location(index: index)
+            return _load(Int(bitPattern: location.word)) & location.mask != 0
+        }
+
+        @inlinable
+        mutating func _update(_ index: Index<Bit>, _ combine: (UInt, UInt) -> UInt) {
+            let location = Bit.Pack<UInt>.Location(index: index)
+            let offset = Int(bitPattern: location.word)
+            _store(combine(_load(offset), location.mask), at: offset)
+        }
+    }
+
+    extension _BitVectorProtocol where Self: ~Copyable {
+
+        @inlinable
+        public subscript(index: Index<Bit>) -> Bool {
+            get {
+                precondition(index < count)
+                return _holds(index)
+            }
+            set {
+                precondition(index < count)
+                if newValue {
+                    _update(index) { $0 | $1 }
+                } else {
+                    _update(index) { $0 & ~$1 }
+                }
+            }
         }
     }
 
@@ -41,8 +97,8 @@
         @inlinable
         public var popcount: Index<Bit>.Count {
             var total: UInt = 0
-            for offset in (0..<_wordExtent) {
-                total += UInt(self[word: Self._word(offset)].nonzeroBitCount)
+            for offset in _offsets() {
+                total &+= UInt(_load(offset).nonzeroBitCount)
             }
             return Tagged<Bit, Cardinal>(_unchecked: Cardinal(total))
         }
@@ -52,7 +108,7 @@
 
         @usableFromInline
         var _isClear: Bool {
-            (0..<_wordExtent).allSatisfy { offset in self[word: Self._word(offset)] == 0 }
+            _offsets().allSatisfy { offset in _load(offset) == 0 }
         }
 
         @usableFromInline
@@ -65,21 +121,17 @@
 
         @usableFromInline
         static func _clear(_ vector: inout Self) {
-            for offset in (0..<vector._wordExtent) {
-                vector[word: _word(offset)] = 0
+            for offset in vector._offsets() {
+                vector._store(0, at: offset)
             }
         }
 
         @usableFromInline
         static func _set(_ vector: inout Self) {
-            let pack = Bit.Pack<UInt>(count: vector.count)
-            let extent = vector._wordExtent
-            for offset in (0..<extent) {
-                vector[word: _word(offset)] = ~0
+            for offset in vector._offsets() {
+                vector._store(~0, at: offset)
             }
-            if pack.bits.unused > .zero && extent > 0 {
-                vector[word: _word(extent - 1)] = (Bit.Pattern<UInt>.Mask.ones >> pack.bits.unused).underlying
-            }
+            vector._trim()
         }
     }
 
@@ -87,17 +139,12 @@
 
         @usableFromInline
         mutating func _popFirst() -> Index<Bit>? {
-            for offset in 0..<_wordExtent {
-                let w = self[word: Self._word(offset)]
-                if w != 0 {
-                    let location = Bit.Pack<UInt>.Location(
-                        word: Self._word(offset),
-                        bit: .init(Difference(exactly: w.trailingZeroBitCount))
-                    )
-                    self[word: Self._word(offset)] = w & (w &- 1)
-                    let globalIndex = location.index()
-                    guard globalIndex < count else { return nil }
-                    return globalIndex
+            for offset in _offsets() {
+                let word = _load(offset)
+                if word != 0 {
+                    _store(word & (word &- 1), at: offset)
+                    let index = Index<Bit>(_word: offset, bit: word.trailingZeroBitCount)
+                    return index < count ? index : nil
                 }
             }
             return nil

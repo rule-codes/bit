@@ -67,6 +67,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `Bit.Vector.Dynamic.Error` (typealias)
 - `Bit.Vector.Dynamic.Iterator` (typealias)
 - `Bit.Vector.Dynamic.Statistic` (enum)
+- `Bit.Vector.Error` (enum)
 - `Bit.Vector.Inline` (struct)
 - `Bit.Vector.Inline.All` (enum)
 - `Bit.Vector.Inline.All.View` (typealias)

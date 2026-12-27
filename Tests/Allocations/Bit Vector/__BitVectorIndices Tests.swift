@@ -4,8 +4,7 @@
     import Testing
 
     extension Allocations {
-        // WHY: set once and never mutated; the optimizer cannot fold the counted call.
-        nonisolated(unsafe) static let indicesMaximum: Index<Bit>.Count = 100
+        static let indicesMaximum: Index<Bit>.Count = 100
 
         @Test
         func `__BitVectorIndices.iterableMakeIterator() by hand`() {

@@ -28,7 +28,9 @@ extension `Bit.Pattern.Zeros Tests` {
             #expect(zeros.rank(below: 0) == 0)
             #expect(zeros.rank(below: 4) == 2)
             #expect(zeros.rank(below: 8) == 4)
+            #expect(zeros.rank(below: 7) == 4)
             #expect(zeros.rank(below: 100) == 4)
+            #expect(zeros.rank(below: Index<Bit>(_unchecked: Ordinal(.max))) == 4)
         }
 
         @Test

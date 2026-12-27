@@ -6,7 +6,6 @@
     import Ordinal
     public import Tagged
     import Magnitude
-    import Rational
     extension Bit.Pack {
 
         @frozen public struct Words: Sendable {

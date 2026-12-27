@@ -22,25 +22,17 @@ extension Bit.Pattern.Mask {
 
     @inlinable
     public static func low(_ count: Index<Bit>.Count) -> Self {
-        let n = Int(bitPattern: count)
-        if n == 0 { return Self(0) }
-        if n >= Carrier.bitWidth { return Self(~0) }
-        return Self((Carrier(1) &<< n) &- 1)
+        ~(ones << count)
     }
 
     @inlinable
     public static func high(_ count: Index<Bit>.Count) -> Self {
-        let n = Int(bitPattern: count)
-        if n == 0 { return Self(0) }
-        if n >= Carrier.bitWidth { return Self(~0) }
-        return Self(~((Carrier(1) &<< (Carrier.bitWidth - n)) &- 1))
+        ~(ones >> count)
     }
 
     @inlinable
     public static func bit(_ index: Index<Bit>) -> Self {
-        let position = Int(bitPattern: index)
-        precondition(position < Carrier.bitWidth)
-        return Self(Carrier(1) &<< position)
+        Self(Carrier(truncatingIfNeeded: 1)) << index.map(Cardinal.init)
     }
 }
 

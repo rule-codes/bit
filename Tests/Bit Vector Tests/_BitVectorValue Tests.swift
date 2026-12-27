@@ -193,7 +193,7 @@
         @Test
         func `Words left over from popLast do not return as bits`() throws {
             var vector = Bit.Vector.Dynamic(repeating: .one, count: 130)
-            while vector.count > 1 { vector.removeLast() }
+            while vector.count > 1 { vector.popLast() }
             try vector.insert(repeating: .zero, count: 129, at: index(1))
             #expect(bits(of: vector) == [true] + [Bool](repeating: false, count: 129))
         }

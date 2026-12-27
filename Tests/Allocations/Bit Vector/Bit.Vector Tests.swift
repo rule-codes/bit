@@ -4,10 +4,8 @@
     import Testing
 
     extension Allocations {
-        // WHY: set once and never mutated; the optimizer cannot fold the counted call.
-        nonisolated(unsafe) static let vectorCapacity: Index<Bit>.Count = 130
-        // WHY: set once and never mutated; the optimizer cannot fold the counted call.
-        nonisolated(unsafe) static let vectorIndex: Index<Bit> = 67
+        static let vectorCapacity: Index<Bit>.Count = 130
+        static let vectorIndex: Index<Bit> = 67
 
         static func vector() -> Bit.Vector {
             let vector = Bit.Vector(capacity: Self.vectorCapacity)
@@ -70,13 +68,6 @@
                 var zeros = vector.zeros
                 Benchmark.consume(zeros.next())
             }
-        }
-
-        @Test
-        func `Bit.Vector.toggle(_:) by hand`() {
-            let vector = Self.vector()
-            Self.record("Bit.Vector.toggle(_:)", expected: 0) { vector.toggle(Self.vectorIndex) }
-            Benchmark.consume(vector.count)
         }
 
         @Test
@@ -162,7 +153,9 @@
         @Test
         func `Property.Inout.range(_:) to set by hand`() {
             var vector = Self.vector()
-            Self.record("Property.Inout.range(_: Swift::Range<Index<Bit>>)", expected: 0) { vector.set.range(5..<100) }
+            Self.record("Property.Inout.range(_: Swift::Range<Index<Bit>>)", expected: 0) {
+                do { try vector.set.range(5..<100) } catch {}
+            }
             Benchmark.consume(vector.count)
         }
 
@@ -170,7 +163,7 @@
         func `Property.Inout.range(_:) to clear by hand`() {
             var vector = Self.vector()
             Self.record("Property.Inout.range(_: Swift::Range<Index<Bit>>)", expected: 0) {
-                vector.clear.range(5..<100)
+                do { try vector.clear.range(5..<100) } catch {}
             }
             Benchmark.consume(vector.count)
         }

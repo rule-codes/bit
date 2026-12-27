@@ -4,14 +4,10 @@
     import Testing
 
     extension Allocations {
-        // WHY: set once and never mutated; the optimizer cannot fold the counted call.
-        nonisolated(unsafe) static let boundedCapacity: Index<Bit>.Count = 200
-        // WHY: set once and never mutated; the optimizer cannot fold the counted call.
-        nonisolated(unsafe) static let boundedCount: Index<Bit>.Count = 130
-        // WHY: set once and never mutated; the optimizer cannot fold the counted call.
-        nonisolated(unsafe) static let boundedIndex: Index<Bit> = 67
-        // WHY: set once and never mutated; the optimizer cannot fold the counted call.
-        nonisolated(unsafe) static let boundedElements: [Bool] = [true, false, true]
+        static let boundedCapacity: Index<Bit>.Count = 200
+        static let boundedCount: Index<Bit>.Count = 130
+        static let boundedIndex: Index<Bit> = 67
+        static let boundedElements: [Bool] = [true, false, true]
 
         static func bounded() -> Bit.Vector.Bounded {
             do {
@@ -129,7 +125,7 @@
         @Test
         func `Bit.Vector.Bounded.isEmpty by hand`() {
             let vector = Self.bounded()
-            Self.record("Bit.Vector.Bounded.isEmpty", expected: 0) { Benchmark.consume(vector.isEmpty) }
+            Self.record("_BitVectorResizable.isEmpty", expected: 0) { Benchmark.consume(vector.isEmpty) }
         }
 
         @Test
@@ -141,19 +137,19 @@
         @Test
         func `Bit.Vector.Bounded.first by hand`() {
             let vector = Self.bounded()
-            Self.record("Bit.Vector.Bounded.first", expected: 0) { Benchmark.consume(vector.first) }
+            Self.record("_BitVectorResizable.first", expected: 0) { Benchmark.consume(vector.first) }
         }
 
         @Test
         func `Bit.Vector.Bounded.last by hand`() {
             let vector = Self.bounded()
-            Self.record("Bit.Vector.Bounded.last", expected: 0) { Benchmark.consume(vector.last) }
+            Self.record("_BitVectorResizable.last", expected: 0) { Benchmark.consume(vector.last) }
         }
 
         @Test
         func `Bit.Vector.Bounded.subscript(_:) by hand`() {
             let vector = Self.bounded()
-            Self.record("Bit.Vector.Bounded.subscript(_:)", expected: 0) {
+            Self.record("_BitVectorProtocol.subscript(_:)", expected: 0) {
                 Benchmark.consume(vector[Self.boundedIndex])
             }
         }
@@ -161,7 +157,7 @@
         @Test
         func `Bit.Vector.Bounded.get(_:) by hand`() {
             let vector = Self.bounded()
-            Self.record("Bit.Vector.Bounded.get(_:)", expected: 0) {
+            Self.record("_BitVectorResizable.get(_:)", expected: 0) {
                 do { Benchmark.consume(try vector.get(Self.boundedIndex)) } catch {}
             }
         }
@@ -191,13 +187,6 @@
         }
 
         @Test
-        func `Bit.Vector.Bounded.removeLast() by hand`() {
-            var vector = Self.bounded()
-            Self.record("Bit.Vector.Bounded.removeLast()", expected: 0) { vector.removeLast() }
-            Benchmark.consume(vector.count)
-        }
-
-        @Test
         func `Bit.Vector.Bounded.removeAll() by hand`() {
             var vector = Self.bounded()
             Self.record("Bit.Vector.Bounded.removeAll()", expected: 0) { vector.removeAll() }
@@ -207,7 +196,7 @@
         @Test
         func `Bit.Vector.Bounded.set(_:) by hand`() {
             var vector = Self.bounded()
-            Self.record("Bit.Vector.Bounded.set(_:)", expected: 0) {
+            Self.record("_BitVectorResizable.set(_:)", expected: 0) {
                 do { try vector.set(Self.boundedIndex) } catch {}
             }
             Benchmark.consume(vector.count)
@@ -216,7 +205,7 @@
         @Test
         func `Bit.Vector.Bounded.clear(_:) by hand`() {
             var vector = Self.bounded()
-            Self.record("Bit.Vector.Bounded.clear(_:)", expected: 0) {
+            Self.record("_BitVectorResizable.clear(_:)", expected: 0) {
                 do { try vector.clear(Self.boundedIndex) } catch {}
             }
             Benchmark.consume(vector.count)
@@ -225,7 +214,7 @@
         @Test
         func `Bit.Vector.Bounded.toggle(_:) by hand`() {
             var vector = Self.bounded()
-            Self.record("Bit.Vector.Bounded.toggle(_:)", expected: 0) {
+            Self.record("_BitVectorResizable.toggle(_: Index<Bit>)", expected: 0) {
                 do { try vector.toggle(Self.boundedIndex) } catch {}
             }
             Benchmark.consume(vector.count)

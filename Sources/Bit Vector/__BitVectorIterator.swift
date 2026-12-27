@@ -30,7 +30,7 @@
         public mutating func next() -> Bool? {
             guard _offset < _count else { return nil }
             defer { _offset += 1 }
-            return _base[Index<Bit>(_unchecked: Ordinal(_offset))]
+            return _base._holds(Index<Bit>(_unchecked: Ordinal(_offset)))
         }
     }
 #endif

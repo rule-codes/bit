@@ -4,8 +4,7 @@
     import Testing
 
     extension Allocations {
-        // WHY: set once and never mutated; the optimizer cannot fold the counted call.
-        nonisolated(unsafe) static let staticIndex: Index<Bit> = 67
+        static let staticIndex: Index<Bit> = 67
 
         static func staticVector() -> Bit.Vector.Static<2> {
             var vector = Bit.Vector.Static<2>()
@@ -33,7 +32,7 @@
         @Test
         func `Bit.Vector.Static.subscript(_:) by hand`() {
             let vector = Self.staticVector()
-            Self.record("Bit.Vector.Static.subscript(_:)", expected: 0) { Benchmark.consume(vector[Self.staticIndex]) }
+            Self.record("_BitVectorProtocol.subscript(_:)", expected: 0) { Benchmark.consume(vector[Self.staticIndex]) }
         }
 
         @Test
@@ -52,13 +51,6 @@
         func `Bit.Vector.Static.isFull by hand`() {
             let vector = Self.staticVector()
             Self.record("Bit.Vector.Static.isFull", expected: 0) { Benchmark.consume(vector.isFull) }
-        }
-
-        @Test
-        func `Bit.Vector.Static.toggle(_:) by hand`() {
-            var vector = Self.staticVector()
-            Self.record("Bit.Vector.Static.toggle(_:)", expected: 0) { vector.toggle(Self.staticIndex) }
-            Benchmark.consume(vector.count)
         }
 
         @Test

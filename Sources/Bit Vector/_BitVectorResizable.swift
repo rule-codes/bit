@@ -27,8 +27,8 @@
         public mutating func _grow(to count: Index<Bit>.Count, padding: UInt) throws(Failure) {
             let held = _wordExtent
             try _resize(count: count)
-            for offset in held..<Swift.max(held, _wordExtent) {
-                self[word: Self._word(offset)] = padding
+            for offset in _offsets(from: held &* UInt.bitWidth) {
+                _store(padding, at: offset)
             }
         }
 
@@ -42,8 +42,8 @@
             let start = Int(bitPattern: count)
             try _grow(to: _count(adding: length), padding: bit == .one ? .max : 0)
             let end = Int(bitPattern: count)
-            let boundary = (start &+ UInt.bitWidth &- 1) / UInt.bitWidth * UInt.bitWidth
-            _combine(at: start, length: Swift.min(end, boundary) - start) {
+            let boundary = (start &+ UInt.bitWidth &- 1) & ~(UInt.bitWidth - 1)
+            _combine(at: start, length: Swift.min(end, boundary) &- start) {
                 bit == .one ? $0 | $1 : $0 & ~$1
             }
             if bit == .one {
@@ -67,6 +67,50 @@
                 _open(at: start, length: Int(bitPattern: length), extent: extent)
             }
             return start
+        }
+
+        @inlinable
+        func _check(_ index: Index<Bit>) throws(Failure) {
+            guard index < count else {
+                throw Self._bounds(index: index, count: count)
+            }
+        }
+
+        @inlinable
+        public func get(_ index: Index<Bit>) throws(Failure) -> Bool {
+            try _check(index)
+            return _holds(index)
+        }
+
+        @inlinable
+        public mutating func set(_ index: Index<Bit>) throws(Failure) {
+            try _check(index)
+            _update(index) { $0 | $1 }
+        }
+
+        @inlinable
+        public mutating func clear(_ index: Index<Bit>) throws(Failure) {
+            try _check(index)
+            _update(index) { $0 & ~$1 }
+        }
+
+        @inlinable
+        public mutating func toggle(_ index: Index<Bit>) throws(Failure) {
+            try _check(index)
+            _update(index) { $0 ^ $1 }
+        }
+
+        @inlinable
+        public var isEmpty: Bool { count == .zero }
+
+        @inlinable
+        public var first: Bool? {
+            isEmpty ? nil : _holds(.zero)
+        }
+
+        @inlinable
+        public var last: Bool? {
+            isEmpty ? nil : _holds(count.subtract.saturating(.one).map(Ordinal.init))
         }
 
         @inlinable
@@ -106,7 +150,7 @@
             }
             let start = Int(bitPattern: range.lowerBound)
             let end = Int(bitPattern: range.upperBound)
-            let length = end - start
+            let length = end &- start
             if bit == .one {
                 _fill(at: start, length: length)
             } else {
@@ -121,16 +165,14 @@
             }
             let start = Int(bitPattern: range.lowerBound)
             let end = Int(bitPattern: range.upperBound)
-            _combine(at: start, length: end - start) { $0 ^ $1 }
+            _combine(at: start, length: end &- start) { $0 ^ $1 }
         }
 
         @discardableResult
         @inlinable
         public mutating func remove(at index: Index<Bit>) throws(Failure) -> Bool {
-            guard index < count else {
-                throw Self._bounds(index: index, count: count)
-            }
-            let value = self[index]
+            try _check(index)
+            let value = _holds(index)
             _close(at: Int(bitPattern: index), length: 1)
             try _resize(count: count.subtract.saturating(.one))
             return value
@@ -143,9 +185,9 @@
             }
             let start = Int(bitPattern: range.lowerBound)
             let end = Int(bitPattern: range.upperBound)
-            let length = end - start
+            let length = end &- start
             _close(at: start, length: length)
-            let removed = Tagged<Bit, Cardinal>(_unchecked: Cardinal(UInt(length)))
+            let removed = Tagged<Bit, Cardinal>(_unchecked: Cardinal(UInt(bitPattern: length)))
             try _resize(count: count.subtract.saturating(removed))
         }
     }

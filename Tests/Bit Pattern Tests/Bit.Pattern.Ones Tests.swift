@@ -24,7 +24,9 @@ extension `Bit.Pattern.Ones Tests` {
             #expect(ones.rank(below: 0) == 0)
             #expect(ones.rank(below: 4) == 2)
             #expect(ones.rank(below: 8) == 4)
+            #expect(ones.rank(below: 7) == 3)
             #expect(ones.rank(below: 100) == 4)
+            #expect(ones.rank(below: Index<Bit>(_unchecked: Ordinal(.max))) == 4)
         }
 
         @Test

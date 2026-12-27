@@ -1,6 +1,6 @@
 #if Vector
     public import Bit
-    public import Cardinal
+    import Cardinal
     import Carrier
     public import Index
     public import Ordinal
@@ -12,37 +12,24 @@
         @safe
         public struct Vector: ~Copyable {
             @usableFromInline
-            package var _words: UnsafeMutablePointer<UInt>
-
-            @usableFromInline
-            package let _wordCount: Tagged<UInt, Cardinal>
+            package let _words: UnsafeMutableBufferPointer<UInt>
 
             public let capacity: Index<Bit>.Count
 
             @inlinable
             public init(capacity: Index<Bit>.Count) {
-                let pack = Bit.Pack<UInt>(count: capacity)
-
-                self._wordCount = pack.words.count
                 self.capacity = capacity
-
-                if _wordCount > .zero {
-                    let wordCount = Int(bitPattern: _wordCount)
-                    unsafe self._words = .allocate(capacity: wordCount)
-                    unsafe _words.initialize(repeating: 0, count: wordCount)
+                let extent = Bit.Pack<UInt>._extent(capacity)
+                if extent > 0 {
+                    unsafe self._words = .allocate(capacity: extent)
+                    unsafe _words.initialize(repeating: 0)
                 } else {
-
-                    guard let sentinel = unsafe UnsafeMutablePointer<UInt>(bitPattern: 0x1) else {
-                        preconditionFailure()
-                    }
-                    unsafe self._words = sentinel
+                    unsafe self._words = UnsafeMutableBufferPointer(start: nil, count: 0)
                 }
             }
 
             deinit {
-                if _wordCount > .zero {
-                    unsafe _words.deallocate()
-                }
+                unsafe _words.deallocate()
             }
         }
     }
@@ -54,17 +41,14 @@
             get {
                 precondition(index < capacity)
                 let location = Bit.Pack<UInt>.Location(index: index)
-                return unsafe (_words[location.word] & location.mask) != 0
+                return unsafe _words[Int(bitPattern: location.word)] & location.mask != 0
             }
             nonmutating set {
                 precondition(index < capacity)
                 let location = Bit.Pack<UInt>.Location(index: index)
-                let current = unsafe _words[location.word]
-                if newValue {
-                    unsafe _words[location.word] = current | location.mask
-                } else {
-                    unsafe _words[location.word] = current & ~location.mask
-                }
+                let offset = Int(bitPattern: location.word)
+                let rest = unsafe _words[offset] & ~location.mask
+                unsafe _words[offset] = rest | (newValue ? location.mask : 0)
             }
         }
     }
@@ -89,17 +73,6 @@
             borrowing get {
                 Ones.View(vector: self)
             }
-        }
-    }
-
-    extension Bit.Vector {
-
-        @inlinable
-        public nonmutating func toggle(_ index: Index<Bit>) {
-            precondition(index < capacity)
-            let location = Bit.Pack<UInt>.Location(index: index)
-            let current = unsafe _words[location.word]
-            unsafe _words[location.word] = current ^ location.mask
         }
     }
 

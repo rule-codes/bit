@@ -7,8 +7,6 @@
     import Ordinal
     import Tagged
     import Magnitude
-    import Rational
-    import Ratio
     import Testing
 
     private func bitCount(_ rawValue: UInt) -> Tagged<Bit, Cardinal> {
@@ -26,7 +24,7 @@
     extension `Bit.Pack Tests`.Unit {
         @Test
         func `pack for 0 bits`() {
-            let pack = Bit.Pack<UInt64>(count: bitCount(0), bitsPerWord: .width)
+            let pack = Bit.Pack<UInt64>(count: bitCount(0))
 
             #expect(pack.words.count.underlying.rawValue == 0)
             #expect(pack.bits.unused.underlying.rawValue == 0)
@@ -34,7 +32,7 @@
 
         @Test
         func `pack for exactly 64 bits`() {
-            let pack = Bit.Pack<UInt64>(count: bitCount(64), bitsPerWord: .width)
+            let pack = Bit.Pack<UInt64>(count: bitCount(64))
 
             #expect(pack.words.count.underlying.rawValue == 1)
             #expect(pack.bits.unused.underlying.rawValue == 0)
@@ -42,7 +40,7 @@
 
         @Test
         func `pack for 65 bits`() {
-            let pack = Bit.Pack<UInt64>(count: bitCount(65), bitsPerWord: .width)
+            let pack = Bit.Pack<UInt64>(count: bitCount(65))
 
             #expect(pack.words.count.underlying.rawValue == 2)
             #expect(pack.bits.unused.underlying.rawValue == 63)
@@ -50,7 +48,7 @@
 
         @Test
         func `pack for 100 bits`() {
-            let pack = Bit.Pack<UInt64>(count: bitCount(100), bitsPerWord: .width)
+            let pack = Bit.Pack<UInt64>(count: bitCount(100))
 
             #expect(pack.words.count.underlying.rawValue == 2)
             #expect(pack.bits.unused.underlying.rawValue == 28)
@@ -58,7 +56,7 @@
 
         @Test
         func `pack for UInt8 words`() {
-            let pack = Bit.Pack<UInt8>(count: bitCount(10), bitsPerWord: .width)
+            let pack = Bit.Pack<UInt8>(count: bitCount(10))
 
             #expect(pack.words.count.underlying.rawValue == 2)
             #expect(pack.bits.unused.underlying.rawValue == 6)
@@ -66,7 +64,7 @@
 
         @Test
         func `capacity-based init`() {
-            let pack = Bit.Pack<UInt64>(count: bitCount(100), bitsPerWord: .width)
+            let pack = Bit.Pack<UInt64>(count: bitCount(100))
 
             #expect(pack.words.count.underlying.rawValue == 2)
             #expect(pack.bits.unused.underlying.rawValue == 28)
@@ -76,7 +74,7 @@
     extension `Bit.Pack Tests`.`Edge Case` {
         @Test
         func `pack for 1 bit`() {
-            let pack = Bit.Pack<UInt64>(count: bitCount(1), bitsPerWord: .width)
+            let pack = Bit.Pack<UInt64>(count: bitCount(1))
 
             #expect(pack.words.count.underlying.rawValue == 1)
             #expect(pack.bits.unused.underlying.rawValue == 63)
@@ -84,7 +82,7 @@
 
         @Test
         func `pack at exact word boundary`() {
-            let pack = Bit.Pack<UInt64>(count: bitCount(128), bitsPerWord: .width)
+            let pack = Bit.Pack<UInt64>(count: bitCount(128))
 
             #expect(pack.words.count.underlying.rawValue == 2)
             #expect(pack.bits.unused.underlying.rawValue == 0)

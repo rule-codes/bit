@@ -34,12 +34,8 @@ extension Bit.Pattern.Ones {
 
     @inlinable
     public func rank(below index: Index<Bit>) -> Index<Bit>.Count {
-        let position = Int(bitPattern: index)
-        guard position < Carrier.bitWidth else {
-            return Index<Bit>.Count(_unchecked: Cardinal(UInt(word.nonzeroBitCount)))
-        }
-        let mask = Bit.Pattern<Carrier>.Mask.low(Index<Bit>.Count(_unchecked: Cardinal(UInt(position)))).underlying
-        return Index<Bit>.Count(_unchecked: Cardinal(UInt((word & mask).nonzeroBitCount)))
+        let below = word & Bit.Pattern<Carrier>.Mask.low(index.map(Cardinal.init)).underlying
+        return Index<Bit>.Count(_unchecked: Cardinal(UInt(below.nonzeroBitCount)))
     }
 }
 

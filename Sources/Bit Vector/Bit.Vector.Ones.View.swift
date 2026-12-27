@@ -1,7 +1,6 @@
 #if Vector
-    public import Cardinal
+    import Cardinal
     import Carrier
-    public import Difference
     public import Index
     public import Ordinal
     public import Tagged
@@ -12,16 +11,13 @@
         @safe
         public struct View: Copyable, ~Escapable {
             @usableFromInline
-            let _words: UnsafeMutablePointer<UInt>
-
-            @usableFromInline
-            let _wordCount: Tagged<UInt, Cardinal>
+            var _words: UnsafeMutableBufferPointer<UInt>.Iterator
 
             @usableFromInline
             let _capacity: Index<Bit>.Count
 
             @usableFromInline
-            var _wordIndex: Tagged<UInt, Ordinal>
+            var _offset: Int
 
             @usableFromInline
             var _currentWord: UInt
@@ -29,15 +25,10 @@
             @inlinable
             @_lifetime(borrow vector)
             package init(vector: borrowing Bit.Vector) {
-                unsafe self._words = vector._words
-                self._wordCount = vector._wordCount
+                unsafe self._words = vector._words.makeIterator()
                 self._capacity = vector.capacity
-                self._wordIndex = Tagged(_unchecked: Ordinal(UInt.zero))
-                if vector._wordCount.underlying.rawValue > 0 {
-                    unsafe self._currentWord = vector._words[self._wordIndex]
-                } else {
-                    self._currentWord = 0
-                }
+                self._offset = -1
+                self._currentWord = 0
             }
         }
     }
@@ -46,23 +37,14 @@
 
         @inlinable
         public mutating func next() -> Index<Bit>? {
-
             while _currentWord == 0 {
-                let next = _wordIndex + .one
-                guard next < _wordCount else { return nil }
-                _wordIndex = next
-                unsafe _currentWord = _words[_wordIndex]
+                guard let word = unsafe _words.next() else { return nil }
+                _offset += 1
+                _currentWord = word
             }
-
-            let location = Bit.Pack<UInt>.Location(
-                word: _wordIndex,
-                bit: .init(Difference(exactly: _currentWord.trailingZeroBitCount))
-            )
+            let index = Index<Bit>(_word: _offset, bit: _currentWord.trailingZeroBitCount)
             _currentWord &= _currentWord &- 1
-
-            let globalIndex = location.index()
-            guard globalIndex < _capacity else { return nil }
-            return globalIndex
+            return index < _capacity ? index : nil
         }
     }
 #endif

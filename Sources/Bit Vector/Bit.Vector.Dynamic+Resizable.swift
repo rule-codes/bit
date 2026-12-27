@@ -24,13 +24,8 @@
 
         @inlinable
         public mutating func _resize(count newCount: Index<Bit>.Count) throws(Bit.Vector.Dynamic.Error) {
-            let needed = Int(bitPattern: Bit.Pack<UInt>(count: newCount).words.count)
-            if needed > _storage.count {
-                _storage.append(contentsOf: repeatElement(0, count: needed - _storage.count))
-            } else {
-                _storage.removeLast(_storage.count - needed)
-            }
             _count = newCount
+            _fit()
         }
 
         @inlinable
@@ -38,11 +33,19 @@
             to newCount: Index<Bit>.Count,
             padding: UInt
         ) throws(Bit.Vector.Dynamic.Error) {
-            let needed = Int(bitPattern: Bit.Pack<UInt>(count: newCount).words.count)
-            if needed > _storage.count {
-                _storage.append(contentsOf: repeatElement(padding, count: needed - _storage.count))
-            }
+            _fit()
             _count = newCount
+            _fit(padding: padding)
+        }
+
+        @inlinable
+        mutating func _fit(padding: UInt = 0) {
+            let missing = _wordExtent &- _storage.count
+            if missing > 0 {
+                _storage.append(contentsOf: repeatElement(padding, count: missing))
+            } else {
+                _storage.removeLast(0 &- missing)
+            }
         }
     }
 #endif

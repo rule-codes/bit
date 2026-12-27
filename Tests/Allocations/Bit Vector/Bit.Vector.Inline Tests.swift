@@ -4,10 +4,8 @@
     import Testing
 
     extension Allocations {
-        // WHY: set once and never mutated; the optimizer cannot fold the counted call.
-        nonisolated(unsafe) static let inlineCount: Index<Bit>.Count = 100
-        // WHY: set once and never mutated; the optimizer cannot fold the counted call.
-        nonisolated(unsafe) static let inlineIndex: Index<Bit> = 67
+        static let inlineCount: Index<Bit>.Count = 100
+        static let inlineIndex: Index<Bit> = 67
 
         static func inline() -> Bit.Vector.Inline<2> {
             do {
@@ -116,7 +114,7 @@
         @Test
         func `Bit.Vector.Inline.isEmpty by hand`() {
             let vector = Self.inline()
-            Self.record("Bit.Vector.Inline.isEmpty", expected: 0) { Benchmark.consume(vector.isEmpty) }
+            Self.record("_BitVectorResizable.isEmpty", expected: 0) { Benchmark.consume(vector.isEmpty) }
         }
 
         @Test
@@ -128,25 +126,25 @@
         @Test
         func `Bit.Vector.Inline.first by hand`() {
             let vector = Self.inline()
-            Self.record("Bit.Vector.Inline.first", expected: 0) { Benchmark.consume(vector.first) }
+            Self.record("_BitVectorResizable.first", expected: 0) { Benchmark.consume(vector.first) }
         }
 
         @Test
         func `Bit.Vector.Inline.last by hand`() {
             let vector = Self.inline()
-            Self.record("Bit.Vector.Inline.last", expected: 0) { Benchmark.consume(vector.last) }
+            Self.record("_BitVectorResizable.last", expected: 0) { Benchmark.consume(vector.last) }
         }
 
         @Test
         func `Bit.Vector.Inline.subscript(_:) by hand`() {
             let vector = Self.inline()
-            Self.record("Bit.Vector.Inline.subscript(_:)", expected: 0) { Benchmark.consume(vector[Self.inlineIndex]) }
+            Self.record("_BitVectorProtocol.subscript(_:)", expected: 0) { Benchmark.consume(vector[Self.inlineIndex]) }
         }
 
         @Test
         func `Bit.Vector.Inline.get(_:) by hand`() {
             let vector = Self.inline()
-            Self.record("Bit.Vector.Inline.get(_:)", expected: 0) {
+            Self.record("_BitVectorResizable.get(_:)", expected: 0) {
                 do { Benchmark.consume(try vector.get(Self.inlineIndex)) } catch {}
             }
         }
@@ -176,13 +174,6 @@
         }
 
         @Test
-        func `Bit.Vector.Inline.removeLast() by hand`() {
-            var vector = Self.inline()
-            Self.record("Bit.Vector.Inline.removeLast()", expected: 0) { vector.removeLast() }
-            Benchmark.consume(vector.count)
-        }
-
-        @Test
         func `Bit.Vector.Inline.removeAll() by hand`() {
             var vector = Self.inline()
             Self.record("Bit.Vector.Inline.removeAll()", expected: 0) { vector.removeAll() }
@@ -192,7 +183,7 @@
         @Test
         func `Bit.Vector.Inline.set(_:) by hand`() {
             var vector = Self.inline()
-            Self.record("Bit.Vector.Inline.set(_:)", expected: 0) {
+            Self.record("_BitVectorResizable.set(_:)", expected: 0) {
                 do { try vector.set(Self.inlineIndex) } catch {}
             }
             Benchmark.consume(vector.count)
@@ -201,7 +192,7 @@
         @Test
         func `Bit.Vector.Inline.clear(_:) by hand`() {
             var vector = Self.inline()
-            Self.record("Bit.Vector.Inline.clear(_:)", expected: 0) {
+            Self.record("_BitVectorResizable.clear(_:)", expected: 0) {
                 do { try vector.clear(Self.inlineIndex) } catch {}
             }
             Benchmark.consume(vector.count)
@@ -210,7 +201,7 @@
         @Test
         func `Bit.Vector.Inline.toggle(_:) by hand`() {
             var vector = Self.inline()
-            Self.record("Bit.Vector.Inline.toggle(_:)", expected: 0) {
+            Self.record("_BitVectorResizable.toggle(_: Index<Bit>)", expected: 0) {
                 do { try vector.toggle(Self.inlineIndex) } catch {}
             }
             Benchmark.consume(vector.count)
