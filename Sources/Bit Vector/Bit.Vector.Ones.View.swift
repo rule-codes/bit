@@ -1,6 +1,7 @@
 #if Vector
     public import Cardinal
     import Carrier
+    public import Difference
     public import Index
     public import Ordinal
     public import Tagged
@@ -53,19 +54,13 @@
                 unsafe _currentWord = _words[_wordIndex]
             }
 
-            let bitPosition = _currentWord.trailingZeroBitCount
+            let location = Bit.Pack<UInt>.Location(
+                word: _wordIndex,
+                bit: .init(Difference(exactly: _currentWord.trailingZeroBitCount))
+            )
             _currentWord &= _currentWord &- 1
 
-            let wordAsCount = Tagged<UInt, Cardinal>(
-                _unchecked: Cardinal(_wordIndex.underlying)
-            )
-            let baseBitCount = wordAsCount * .width
-            let globalIndex =
-                baseBitCount.map(Ordinal.init)
-                + Tagged<Bit, Cardinal>(
-                    _unchecked: Cardinal(UInt(bitPosition))
-                )
-
+            let globalIndex = location.index()
             guard globalIndex < _capacity else { return nil }
             return globalIndex
         }

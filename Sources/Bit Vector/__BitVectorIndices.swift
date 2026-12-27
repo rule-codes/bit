@@ -1,5 +1,5 @@
 #if Vector
-    public import Cardinal
+    import Cardinal
     import Carrier
     public import Difference
     public import Index
@@ -81,19 +81,13 @@
                 _currentWord = _word(_wordOffset)
             }
 
-            let bitPosition = _currentWord.trailingZeroBitCount
+            let location = Bit.Pack<UInt>.Location(
+                word: .init(Ordinal(UInt(_wordOffset))),
+                bit: .init(Difference(exactly: _currentWord.trailingZeroBitCount))
+            )
             _currentWord &= _currentWord &- 1
 
-            let wordCount = Tagged<UInt, Cardinal>(
-                _unchecked: Cardinal(UInt(_wordOffset))
-            )
-            let baseBitCount = wordCount * .width
-            let globalIndex =
-                baseBitCount.map(Ordinal.init)
-                + Tagged<Bit, Cardinal>(
-                    _unchecked: Cardinal(UInt(bitPosition))
-                )
-
+            let globalIndex = location.index()
             guard globalIndex < _base.count else { return nil }
             return globalIndex
         }
