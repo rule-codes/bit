@@ -39,6 +39,13 @@
         }
 
         @Test
+        func `Bit.Vector.Bounded.init(count:) allocates its words`() {
+            Self.record("Bit.Vector.Bounded.init(count:)", expected: 1) {
+                Benchmark.consume(Bit.Vector.Bounded(count: Self.boundedCount))
+            }
+        }
+
+        @Test
         func `Bit.Vector.Bounded.init(capacity:_:) allocates its words`() {
             let elements = Self.boundedElements
             Self.record("Bit.Vector.Bounded.init(capacity:_:)", expected: 1) {

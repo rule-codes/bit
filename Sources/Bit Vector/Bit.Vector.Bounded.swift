@@ -30,6 +30,12 @@
             }
 
             @inlinable
+            public init(count: Index<Bit>.Count) {
+                self.init(capacity: count)
+                self._count = count
+            }
+
+            @inlinable
             public init(capacity: Index<Bit>.Count, count: Index<Bit>.Count) throws(Self.Error) {
                 guard count <= capacity else {
                     throw .overflow

@@ -223,6 +223,16 @@
             }
         }
 
+        @Test(arguments: [0, 1, 64, 65])
+        func `a vector made by its count alone is full and holds only zeros`(count: UInt) throws {
+            let count = Index<Bit>.Count(count)
+            let bits = Bit.Vector.Bounded(count: count)
+            #expect(bits.count == count)
+            #expect(bits.capacity.maximum == count)
+            #expect(bits.popcount == .zero)
+            #expect(bits == (try Bit.Vector.Bounded(capacity: count, count: count)))
+        }
+
         @Test
         func `Bounded reads, removes and hashes its bits`() throws {
             var bits = try Bit.Vector.Bounded(capacity: 8, [false, true])
