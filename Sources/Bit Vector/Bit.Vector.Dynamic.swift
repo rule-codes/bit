@@ -28,7 +28,7 @@
             @inlinable
             public init(count: Index<Bit>.Count) {
                 let pack = Bit.Pack<UInt>(count: count)
-                self._storage = ContiguousArray(repeating: 0, count: pack.words.count)
+                self._storage = ContiguousArray(repeating: 0, count: Int(clamping: pack.words.count))
                 self._count = count
             }
 
@@ -36,7 +36,7 @@
             public init(repeating bit: Bit, count: Index<Bit>.Count) {
                 let value = bit == .one
                 let pack = Bit.Pack<UInt>(count: count)
-                self._storage = ContiguousArray(repeating: value ? ~0 : 0, count: pack.words.count)
+                self._storage = ContiguousArray(repeating: value ? ~0 : 0, count: Int(clamping: pack.words.count))
                 self._count = count
 
                 if value && count > .zero && pack.bits.unused > .zero {

@@ -25,7 +25,7 @@
             public init(capacity: Index<Bit>.Count) {
                 let pack = Bit.Pack<UInt>(count: capacity)
                 self._capacity = capacity
-                self._storage = ContiguousArray(repeating: 0, count: pack.words.count)
+                self._storage = ContiguousArray(repeating: 0, count: Int(clamping: pack.words.count))
                 self._count = .zero
             }
 
@@ -42,7 +42,7 @@
                 }
                 let pack = Bit.Pack<UInt>(count: capacity)
                 self._capacity = capacity
-                self._storage = ContiguousArray(repeating: 0, count: pack.words.count)
+                self._storage = ContiguousArray(repeating: 0, count: Int(clamping: pack.words.count))
                 self._count = count
             }
 
@@ -67,7 +67,7 @@
                 }
                 let pack = Bit.Pack<UInt>(count: capacity)
                 self._capacity = capacity
-                self._storage = ContiguousArray(repeating: value ? ~0 : 0, count: pack.words.count)
+                self._storage = ContiguousArray(repeating: value ? ~0 : 0, count: Int(clamping: pack.words.count))
                 self._count = count
 
                 if value && count > .zero {
