@@ -9,5 +9,6 @@
         case bounds(index: Index<Bit>, count: Index<Bit>.Count)
         case mismatch(left: Index<Bit>.Count, right: Index<Bit>.Count)
         case invalidCount
+        case overflow
     }
 #endif

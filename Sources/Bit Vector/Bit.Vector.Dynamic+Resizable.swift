@@ -20,6 +20,9 @@
         }
 
         @inlinable
+        public static var _overflow: Bit.Vector.Dynamic.Error { .overflow }
+
+        @inlinable
         public mutating func _resize(count newCount: Index<Bit>.Count) throws(Bit.Vector.Dynamic.Error) {
             let needed = Int(bitPattern: Bit.Pack<UInt>(count: newCount).words.count)
             if needed > _storage.count {

@@ -143,10 +143,10 @@
                 throw .overflow
             }
             let loc = Bit.Pack<UInt>.Location(count: _count)
+            do throws(Cardinal.Error) { _count = try _count.add.exact(.one) } catch { throw .overflow }
             if value {
                 _storage[loc.word] |= loc.mask
             }
-            _count += .one
         }
 
         @inlinable

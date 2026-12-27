@@ -233,5 +233,25 @@
             }
             #expect(bits(of: vector) == [true, false])
         }
+
+        private func expectOverflow<Vector: Bit.Vector.Resizable>(
+            _ start: Vector,
+            _ error: Vector.Failure
+        ) where Vector.Failure: Equatable {
+            var vector = start
+            for at in [0, 2] {
+                #expect(throws: error) {
+                    try vector.insert(repeating: .one, count: Index<Bit>.Count(.max), at: index(at))
+                }
+            }
+            #expect(bits(of: vector) == bits(of: start))
+        }
+
+        @Test
+        func `A length that takes the count past the largest is refused and nothing changes`() throws {
+            expectOverflow(dynamic([true, false]), .overflow)
+            expectOverflow(try bounded([true, false]), .overflow)
+            expectOverflow(try inline([true, false]), .overflow)
+        }
     }
 #endif

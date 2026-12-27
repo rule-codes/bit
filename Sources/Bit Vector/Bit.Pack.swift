@@ -32,12 +32,7 @@
                     preconditionFailure()
                 }
                 let hasPartialWord = remainingBits.underlying.rawValue > 0
-                let roundedWordCount: Tagged<Word, Cardinal>
-                if hasPartialWord {
-                    roundedWordCount = wordCount + .one
-                } else {
-                    roundedWordCount = wordCount
-                }
+                let roundedWordCount = hasPartialWord ? wordCount.add.saturating(.one) : wordCount
                 self.words = Words(count: roundedWordCount)
                 let bitsPerWordCount = Tagged<Bit, Cardinal>(
                     _unchecked: Cardinal(bitsPerWordRaw)

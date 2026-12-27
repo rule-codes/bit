@@ -54,7 +54,7 @@ extension `Bit.Pattern.Zeros Tests` {
             let zeros = Bit.Pattern<UInt8>.Zeros(sample)
             for bound in (UInt(0)...8) {
                 let index = Index<Bit>(_unchecked: Ordinal(bound))
-                let total = zeros.rank(below: index) + ones.rank(below: index)
+                let total = zeros.rank(below: index).add.saturating(ones.rank(below: index))
                 #expect(total == Index<Bit>.Count(_unchecked: Cardinal(bound)))
             }
         }

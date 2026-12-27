@@ -197,7 +197,7 @@
                 _storage[loc.word] |= loc.mask
             }
 
-            _count += .one
+            _count = _count.add.saturating(.one)
         }
 
         @inlinable

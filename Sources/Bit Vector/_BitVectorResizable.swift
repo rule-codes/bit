@@ -14,6 +14,8 @@
 
         static func _bounds(index: Index<Bit>, count: Index<Bit>.Count) -> Failure
 
+        static var _overflow: Failure { get }
+
         mutating func _resize(count: Index<Bit>.Count) throws(Failure)
 
         mutating func _grow(to count: Index<Bit>.Count, padding: UInt) throws(Failure)
@@ -31,9 +33,14 @@
         }
 
         @inlinable
+        func _count(adding length: Index<Bit>.Count) throws(Failure) -> Index<Bit>.Count {
+            do throws(Cardinal.Error) { return try count.add.exact(length) } catch { throw Self._overflow }
+        }
+
+        @inlinable
         mutating func _extend(by length: Index<Bit>.Count, repeating bit: Bit) throws(Failure) {
             let start = Int(bitPattern: count)
-            try _grow(to: count + length, padding: bit == .one ? .max : 0)
+            try _grow(to: _count(adding: length), padding: bit == .one ? .max : 0)
             let end = Int(bitPattern: count)
             let boundary = (start &+ UInt.bitWidth &- 1) / UInt.bitWidth * UInt.bitWidth
             _combine(at: start, length: Swift.min(end, boundary) - start) {
@@ -56,7 +63,7 @@
             if appends {
                 try _extend(by: length, repeating: .zero)
             } else {
-                try _resize(count: count + length)
+                try _resize(count: _count(adding: length))
                 _open(at: start, length: Int(bitPattern: length), extent: extent)
             }
             return start

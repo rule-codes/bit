@@ -20,6 +20,9 @@
         }
 
         @inlinable
+        public static var _overflow: Bit.Vector.Inline.Error { .overflow }
+
+        @inlinable
         public mutating func _resize(count newCount: Index<Bit>.Count) throws(Bit.Vector.Inline.Error) {
             guard newCount <= Self._capacity else { throw .overflow }
             _count = newCount
