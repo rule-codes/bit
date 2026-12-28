@@ -2,21 +2,10 @@
     import Testing
 
     import Bit_Vector
+    import Random
 
     @Suite
     struct `Bit.Vector Range Tests` {
-
-        struct Generator: RandomNumberGenerator {
-            var state: UInt64
-
-            mutating func next() -> UInt64 {
-                state &+= 0x9E37_79B9_7F4A_7C15
-                var value = state
-                value = (value ^ (value >> 30)) &* 0xBF58_476D_1CE4_E5B9
-                value = (value ^ (value >> 27)) &* 0x94D0_49BB_1331_11EB
-                return value ^ (value >> 31)
-            }
-        }
 
         static let lengths = [0, 1, 63, 64, 65, 127, 128, 129, 300]
 
@@ -26,7 +15,7 @@
 
         @Test(arguments: lengths)
         func `fill and toggle of a range change the bits of the range only`(_ length: Int) throws {
-            var generator = Generator(state: UInt64(length))
+            var generator = Random.Splitmix64(seed: UInt64(length))
             var model = (0..<length).map { _ in Bool.random(using: &generator) }
             var vector = Bit.Vector.Dynamic(model)
             for _ in 0..<200 {
@@ -61,7 +50,7 @@
 
         @Test(arguments: lengths)
         func `words give back the bits and drop those beyond the count`(_ length: Int) {
-            var generator = Generator(state: UInt64(length &+ 3))
+            var generator = Random.Splitmix64(seed: UInt64(length &+ 3))
             let words = (0..<6).map { _ in generator.next() as UInt64 }.map { UInt(truncatingIfNeeded: $0) }
             let count = Index<Bit>.Count(Cardinal(UInt(length)))
             let vector = Bit.Vector.Dynamic(words: words, count: count)

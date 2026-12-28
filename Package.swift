@@ -27,6 +27,7 @@ let package = Package(
         ),
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/random", branch: "main"),
         .package(url: "https://github.com/rule-codes/tagged", branch: "main"),
         .package(url: "https://github.com/rule-codes/ordinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/index", branch: "main"),
@@ -120,6 +121,7 @@ let package = Package(
                 .product(name: "Magnitude", package: "magnitude", condition: .when(traits: ["Vector"])),
                 .product(name: "Ordinal", package: "ordinal", condition: .when(traits: ["Vector"])),
                 .product(name: "Tagged", package: "tagged", condition: .when(traits: ["Vector"])),
+                .product(name: "Random", package: "random", condition: .when(traits: ["Vector"])),
             ],
             path: "Tests/Bit Vector Tests"
         ),

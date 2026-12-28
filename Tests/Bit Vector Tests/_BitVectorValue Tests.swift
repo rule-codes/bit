@@ -3,20 +3,17 @@
     import Cardinal
     import Index
     import Ordinal
+    import Random
     import Tagged
     import Testing
 
     private let lengths = [0, 1, 2, 63, 64, 65, 127, 128, 129, 191, 192]
 
     private struct Seeded {
-        var state: UInt64
+        var generator: Random.Splitmix64
 
         mutating func next(below bound: Int) -> Int {
-            state &+= 0x9E37_79B9_7F4A_7C15
-            var mixed = state
-            mixed = (mixed ^ (mixed >> 30)) &* 0xBF58_476D_1CE4_E5B9
-            mixed = (mixed ^ (mixed >> 27)) &* 0x94D0_49BB_1331_11EB
-            return Int((mixed ^ (mixed >> 31)) % UInt64(bound))
+            Int(generator.next() % UInt64(bound))
         }
 
         mutating func bools(_ count: Int) -> [Bool] {
@@ -152,7 +149,7 @@
     @Suite struct `_BitVectorValue Tests` {
         @Test(arguments: lengths)
         func `Every operation agrees with an array of Bool, on each form`(length: Int) throws {
-            var random = Seeded(state: UInt64(length) &+ 1)
+            var random = Seeded(generator: Random.Splitmix64(seed: UInt64(length) &+ 1))
             for _ in 0..<8 {
                 let x = random.bools(length)
                 let y = random.bools(length)
@@ -166,7 +163,7 @@
 
         @Test
         func `A fixed vector agrees with an array of Bool`() throws {
-            var random = Seeded(state: 7)
+            var random = Seeded(generator: Random.Splitmix64(seed: 7))
             for shift in [0, 1, 63, 64, 65, 128, 191, 192, 300] {
                 try expectLaws(`static`(random.bools(192)), `static`(random.bools(192)), shift: shift)
             }
@@ -181,7 +178,7 @@
 
         @Test(arguments: lengths)
         func `Insert and remove agree with an array of Bool`(length: Int) throws {
-            var random = Seeded(state: UInt64(length) &+ 100)
+            var random = Seeded(generator: Random.Splitmix64(seed: UInt64(length) &+ 100))
             for _ in 0..<4 {
                 let x = random.bools(length)
                 try expectEdits(dynamic(x), limit: 600, random: &random)
