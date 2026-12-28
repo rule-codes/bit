@@ -8,7 +8,7 @@
     import Magnitude
     extension Bit.Pack {
 
-        @frozen public struct Bits: Sendable {
+        @frozen public struct Bits {
 
             public let unused: Tagged<Bit, Cardinal>
 
@@ -18,4 +18,7 @@
             }
         }
     }
+
+    extension Bit.Pack.Bits: Swift.Equatable where Word: Swift.Equatable {}
+    extension Bit.Pack.Bits: Swift.Hashable where Word: Swift.Hashable {}
 #endif

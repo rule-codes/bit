@@ -8,7 +8,7 @@
     public import Magnitude
     extension Bit.Pack {
 
-        @frozen public struct Location: Sendable {
+        @frozen public struct Location {
 
             public let word: Index<Word>
 
@@ -40,4 +40,7 @@
             Index<Bit>(self)
         }
     }
+
+    extension Bit.Pack.Location: Swift.Equatable where Word: Swift.Equatable {}
+    extension Bit.Pack.Location: Swift.Hashable where Word: Swift.Hashable {}
 #endif

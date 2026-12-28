@@ -53,3 +53,7 @@ extension Bit.Pattern.Zeros: Swift::Sequence {
         Bit.Pattern<Carrier>.Ones(~word).makeIterator()
     }
 }
+
+extension Bit.Pattern.Zeros: Swift.Sendable where Carrier: Swift.Sendable {}
+extension Bit.Pattern.Zeros: Swift.Equatable where Carrier: Swift.Equatable {}
+extension Bit.Pattern.Zeros: Swift.Hashable where Carrier: Swift.Hashable {}

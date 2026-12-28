@@ -21,3 +21,7 @@ extension Bit.Pattern.Ones.Iterator: Swift::IteratorProtocol {
         return position
     }
 }
+
+extension Bit.Pattern.Ones.Iterator: Swift.Sendable where Carrier: Swift.Sendable {}
+extension Bit.Pattern.Ones.Iterator: Swift.Equatable where Carrier: Swift.Equatable {}
+extension Bit.Pattern.Ones.Iterator: Swift.Hashable where Carrier: Swift.Hashable {}

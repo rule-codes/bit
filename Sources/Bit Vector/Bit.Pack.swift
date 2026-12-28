@@ -7,7 +7,7 @@
 
     extension Bit {
 
-        @frozen public struct Pack<Word: FixedWidthInteger & UnsignedInteger & Sendable>: Sendable {
+        @frozen public struct Pack<Word: FixedWidthInteger & UnsignedInteger & Sendable> {
 
             public let words: Words
 
@@ -48,4 +48,7 @@
             return Tagged<Bit, Cardinal>(_unchecked: Cardinal(Swift.min(UInt(clamping: words), .max / width) &* width))
         }
     }
+
+    extension Bit.Pack: Swift.Equatable where Word: Swift.Equatable {}
+    extension Bit.Pack: Swift.Hashable where Word: Swift.Hashable {}
 #endif

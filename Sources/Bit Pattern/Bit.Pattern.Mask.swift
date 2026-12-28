@@ -19,3 +19,5 @@ extension Bit.Pattern.Mask: Swift::CustomStringConvertible {
         "0x" + String(underlying, radix: 16, uppercase: true)
     }
 }
+
+extension Bit.Pattern.Mask: Swift.Sendable where Carrier: Swift.Sendable {}

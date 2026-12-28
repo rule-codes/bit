@@ -61,3 +61,7 @@ extension Bit.Pattern.Ones: Swift::Sequence {
         Iterator(remaining: word)
     }
 }
+
+extension Bit.Pattern.Ones: Swift.Sendable where Carrier: Swift.Sendable {}
+extension Bit.Pattern.Ones: Swift.Equatable where Carrier: Swift.Equatable {}
+extension Bit.Pattern.Ones: Swift.Hashable where Carrier: Swift.Hashable {}
