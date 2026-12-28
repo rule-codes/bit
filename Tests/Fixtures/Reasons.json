@@ -15,70 +15,70 @@
   },
   {
     "place": "Sources/Bit Vector/Bit.Vector.Bounded+Protocol.swift subscript index",
-    "digest": "8d3af56400178cac-a92d9ca423e55867",
+    "digest": "8d3af56400178cac-8fdae123b99dd532",
     "claim": "precondition",
     "reason": "The signature is fixed by _BitVectorProtocol, whose word subscript has a setter: Swift lets no such accessor throw, and a UInt has no value for a word that is not there. The position must be below the number of words, as for the storage itself.",
     "writer": 9692
   },
   {
     "place": "Sources/Bit Vector/Bit.Vector.Bounded+Protocol.swift subscript index",
-    "digest": "6da8dc6b5483d5fc-a92d9ca423e55867",
+    "digest": "6da8dc6b5483d5fc-8fdae123b99dd532",
     "claim": "precondition",
     "reason": "The signature is fixed by _BitVectorProtocol, whose word subscript has a setter: Swift lets no such accessor throw, and a UInt has no value for a word that is not there. The position must be below the number of words, as for the storage itself.",
     "writer": 9692
   },
   {
     "place": "Sources/Bit Vector/Bit.Vector.Bounded+Protocol.swift subscript index",
-    "digest": "c22fb28255a489f3-a92d9ca423e55867",
+    "digest": "c22fb28255a489f3-8fdae123b99dd532",
     "claim": "precondition",
     "reason": "The signature is fixed by _BitVectorProtocol, whose word subscript has a setter: Swift lets no such accessor throw, and a UInt has no value for a word that is not there. The position must be below the number of words, as for the storage itself.",
     "writer": 9692
   },
   {
     "place": "Sources/Bit Vector/Bit.Vector.Dynamic+Protocol.swift subscript index",
-    "digest": "e75576d7f23a2c09-d2d9ec849616c1d7",
+    "digest": "e75576d7f23a2c09-5b20e4c18002bdb0",
     "claim": "precondition",
     "reason": "The signature is fixed by _BitVectorProtocol, whose word subscript has a setter: Swift lets no such accessor throw, and a UInt has no value for a word that is not there. The position must be below the number of words, as for the storage itself.",
     "writer": 9692
   },
   {
     "place": "Sources/Bit Vector/Bit.Vector.Dynamic+Protocol.swift subscript index",
-    "digest": "1c77b0fb50e3761f-d2d9ec849616c1d7",
+    "digest": "1c77b0fb50e3761f-5b20e4c18002bdb0",
     "claim": "precondition",
     "reason": "The signature is fixed by _BitVectorProtocol, whose word subscript has a setter: Swift lets no such accessor throw, and a UInt has no value for a word that is not there. The position must be below the number of words, as for the storage itself.",
     "writer": 9692
   },
   {
     "place": "Sources/Bit Vector/Bit.Vector.Dynamic+Protocol.swift subscript index",
-    "digest": "373fbc84543eabea-d2d9ec849616c1d7",
+    "digest": "373fbc84543eabea-5b20e4c18002bdb0",
     "claim": "precondition",
     "reason": "The signature is fixed by _BitVectorProtocol, whose word subscript has a setter: Swift lets no such accessor throw, and a UInt has no value for a word that is not there. The position must be below the number of words, as for the storage itself.",
     "writer": 9692
   },
   {
     "place": "Sources/Bit Vector/Bit.Vector.Inline+Protocol.swift subscript index",
-    "digest": "aefb755784314f00-fa063280517607b2",
+    "digest": "aefb755784314f00-5d1a70230b9e0a73",
     "claim": "precondition",
     "reason": "The signature is fixed by _BitVectorProtocol, whose word subscript has a setter: Swift lets no such accessor throw, and a UInt has no value for a word that is not there. The position must be below the number of words, as for the storage itself.",
     "writer": 9692
   },
   {
     "place": "Sources/Bit Vector/Bit.Vector.Inline+Protocol.swift subscript index",
-    "digest": "df72e1918cd387f6-fa063280517607b2",
+    "digest": "df72e1918cd387f6-5d1a70230b9e0a73",
     "claim": "precondition",
     "reason": "The signature is fixed by _BitVectorProtocol, whose word subscript has a setter: Swift lets no such accessor throw, and a UInt has no value for a word that is not there. The position must be below the number of words, as for the storage itself.",
     "writer": 9692
   },
   {
     "place": "Sources/Bit Vector/Bit.Vector.Protocol.swift subscript precondition",
-    "digest": "a34a422cba0ec58b-94bee5706701744e",
+    "digest": "a34a422cba0ec58b-30d9ba9ea883bc9f",
     "claim": "precondition",
     "reason": "The signature is fixed by _BitVectorProtocol, whose bit subscript has a setter: Swift lets no such accessor throw. The index must be below the count. get(_:), set(_:) and clear(_:) are the forms that throw.",
     "writer": 9692
   },
   {
     "place": "Sources/Bit Vector/Bit.Vector.Protocol.swift subscript precondition",
-    "digest": "9394b9ec62e6c824-1953d95cea4c860f",
+    "digest": "9394b9ec62e6c824-9ef33f39c2064116",
     "claim": "precondition",
     "reason": "The signature is fixed by _BitVectorProtocol, whose bit subscript has a setter: Swift lets no such accessor throw. The index must be below the count. get(_:), set(_:) and clear(_:) are the forms that throw.",
     "writer": 9692
@@ -112,57 +112,36 @@
     "writer": 9692
   },
   {
-    "place": "Sources/Bit Vector/Bit.Pack.swift _zeros precondition",
-    "digest": "6c924502309cdc67-8f15a0c69441b1f0",
-    "claim": "safe",
-    "reason": "_extent(_:) is Int(clamping:) of the unsigned word count that Bit.Pack.init(count:) makes, so it is never negative.",
-    "writer": 9692
-  },
-  {
     "place": "Sources/Bit Vector/Bit.Vector.Dynamic+Resizable.swift _fit unseen",
-    "digest": "4949de52bc9ce2de-3b38cb926e3ae1b9",
+    "digest": "4949de52bc9ce2de-9bf6c12122ece878",
     "claim": "safe",
     "reason": "repeatElement(_:count:) needs a count that is not negative. The call stands in the branch `missing > 0`.",
     "writer": 9692
   },
   {
     "place": "Sources/Bit Vector/Bit.Vector.Dynamic+Resizable.swift _fit precondition",
-    "digest": "6bde49a5a1355c42-3b38cb926e3ae1b9",
+    "digest": "6bde49a5a1355c42-9bf6c12122ece878",
     "claim": "safe",
     "reason": "In this branch missing <= 0, so 0 &- missing is not negative. missing is _wordExtent &- _storage.count and _extent(_:) is never negative, so 0 &- missing is at most _storage.count.",
     "writer": 9692
   },
   {
-    "place": "Sources/Bit Vector/Bit.Vector.Dynamic.swift init precondition",
-    "digest": "03d0380e5ff1b58e-d17d8a8101cf0c8e",
-    "claim": "safe",
-    "reason": "_extent(_:) is Int(clamping:) of the unsigned word count that Bit.Pack.init(count:) makes, so the length given to prefix(_:) is never negative.",
-    "writer": 9692
-  },
-  {
-    "place": "Sources/Bit Vector/Bit.Vector.Protocol.swift _offsets range",
-    "digest": "c3a576d14b0dfcb6-20ce13fa7ed6ff99",
-    "claim": "safe",
-    "reason": "The upper bound is max(first, _wordExtent), which is never below first, the lower bound.",
-    "writer": 9692
-  },
-  {
     "place": "Sources/Bit Vector/Bit.Vector.Protocol.swift _load call",
-    "digest": "dc19c31cc6a9a302-df3209bccd0b9dbc",
+    "digest": "bf9c30ed772df234-df3209bccd0b9dbc",
     "claim": "safe",
     "reason": "Not public. Each caller hands on an offset of _offsets(from:), which ends at _wordExtent; index / 64 of an index that its caller held below the count; an offset that _bits holds below the extent or __BitVectorIndices below _wordEnd; or a word of a range that _combine's callers held inside the count. So the offset is below the number of words in use.",
     "writer": 9692
   },
   {
     "place": "Sources/Bit Vector/Bit.Vector.Protocol.swift _store call",
-    "digest": "ddd9f7ef0579bd96-f146f378283028ea",
+    "digest": "9c840d6f8550e031-b7a9641df304bfc4",
     "claim": "safe",
     "reason": "Not public. Each caller hands on an offset of _offsets(from:), which ends at _wordExtent; index / 64 of an index that its caller held below the count; an offset that _bits holds below the extent or __BitVectorIndices below _wordEnd; or a word of a range that _combine's callers held inside the count. So the offset is below the number of words in use.",
     "writer": 9692
   },
   {
     "place": "Sources/Bit Vector/Bit.Vector.Protocol.swift _change call",
-    "digest": "7dc25222a59594d0-961d66cc92943525",
+    "digest": "ec0c8662c8a2bab0-aff280fc94fd9e3c",
     "claim": "safe",
     "reason": "Not public. Each caller hands on an offset of _offsets(from:), which ends at _wordExtent; index / 64 of an index that its caller held below the count; an offset that _bits holds below the extent or __BitVectorIndices below _wordEnd; or a word of a range that _combine's callers held inside the count. So the offset is below the number of words in use.",
     "writer": 9692
@@ -193,13 +172,6 @@
     "digest": "75908b1b4b0c0fb2-a70cf53bf6210d33",
     "claim": "safe",
     "reason": "The precondition above holds index < capacity. Location(index:) gives word = index / 64, and init(capacity:) allocates _extent(capacity) words, which is capacity / 64 rounded up, so word is below _words.count.",
-    "writer": 9692
-  },
-  {
-    "place": "Sources/Bit Vector/_BitVectorResizable.swift _extend call",
-    "digest": "8bb74c4f55d12849-204b7b78e16fea90",
-    "claim": "safe",
-    "reason": "The default _grow writes the offsets of _offsets(from:), and the _grow of Bit.Vector.Dynamic calls _fit, which adds or drops only the words that its own test counts.",
     "writer": 9692
   }
 ]
