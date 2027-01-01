@@ -17,7 +17,7 @@ extension `Bit Tests`.`Bits preserve binary values and compact storage` {
 
     @Suite struct `No additional bit integration cases are defined` {}
 
-    @Suite(.serialized) struct `No bit performance cases are defined` {}
+    @Suite struct `No bit performance cases are defined` {}
 }
 
 extension `Bit Tests`.`Bits preserve binary values and compact storage`

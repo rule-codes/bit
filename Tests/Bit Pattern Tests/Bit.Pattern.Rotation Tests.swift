@@ -16,7 +16,7 @@ extension `Bit.Pattern.Rotation Tests`.`Bit rotation preserves every bit` {
 
     @Suite struct `No bit rotation integration cases are defined` {}
 
-    @Suite(.serialized) struct `No bit rotation performance cases are defined` {}
+    @Suite struct `No bit rotation performance cases are defined` {}
 }
 
 extension `Bit.Pattern.Rotation Tests`.`Bit rotation preserves every bit`.`Bit rotations wrap positions and invert each other` {

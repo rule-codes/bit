@@ -136,7 +136,7 @@
     }
 
     extension `Bit.Vector Tests` {
-        @Suite(.serialized) struct `Bounds Safety` {
+        @Suite struct `Bounds Safety` {
             @Suite struct Unit {}
             @Suite struct `Edge Case` {}
         }
