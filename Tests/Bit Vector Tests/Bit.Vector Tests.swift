@@ -5,6 +5,7 @@
     import Iterator
     import Ordinal
     import Tagged
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     enum `Bit.Vector Tests` {}
@@ -157,7 +158,7 @@
     }
 
     extension `Bit.Vector Tests`.`Bounds Safety`.`Edge Case` {
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `subscript get traps when index is out of bounds`() async {
             await #expect(processExitsWith: .failure) {
                 let bits = Bit.Vector(capacity: 8)
@@ -165,7 +166,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `subscript set traps when index is out of bounds`() async {
             await #expect(processExitsWith: .failure) {
                 let bits = Bit.Vector(capacity: 8)

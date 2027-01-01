@@ -43,6 +43,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ownership", branch: "main"),
         .package(url: "https://github.com/rule-codes/sequence", branch: "main"),
         .package(url: "https://github.com/rule-codes/iterator", branch: "main"),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
         .target(
@@ -122,6 +123,7 @@ let package = Package(
                 .product(name: "Ordinal", package: "ordinal", condition: .when(traits: ["Vector"])),
                 .product(name: "Tagged", package: "tagged", condition: .when(traits: ["Vector"])),
                 .product(name: "Random", package: "random", condition: .when(traits: ["Vector"])),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions", condition: .when(traits: ["Vector"])),
             ],
             path: "Tests/Bit Vector Tests"
         ),
