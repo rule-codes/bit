@@ -15,6 +15,7 @@ let package = Package(
         .library(name: "Bit", targets: ["Bit"]),
         .library(name: "Bit Pattern", targets: ["Bit Pattern"]),
         .library(name: "Bit Vector", targets: ["Bit Vector"]),
+        .library(name: "Bit Vector Test Support", targets: ["Bit Vector Test Support"]),
     ],
     traits: [
         .trait(name: "Finite", description: "Finite integration"),
@@ -110,11 +111,19 @@ let package = Package(
             ],
             path: "Sources/Bit Vector"
         ),
+        .target(
+            name: "Bit Vector Test Support",
+            dependencies: [
+                .target(name: "Bit Vector")
+            ],
+            path: "Tests/Support"
+        ),
         .testTarget(
             name: "Bit Vector Tests",
             dependencies: [
                 .target(name: "Bit"),
                 .target(name: "Bit Vector"),
+                .target(name: "Bit Vector Test Support"),
                 .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Vector"])),
                 .product(name: "Difference", package: "difference", condition: .when(traits: ["Vector"])),
                 .product(name: "Index", package: "index", condition: .when(traits: ["Vector"])),

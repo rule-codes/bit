@@ -7,7 +7,7 @@
     import Testing
 
     private func size(_ value: Int) -> Index<Bit>.Count {
-        Index<Bit>.Count(Cardinal(UInt(value)))
+        Index<Bit>.Count(UInt(value))
     }
 
     private func index(_ value: Int) -> Index<Bit> {
@@ -99,7 +99,7 @@
         @Test
         func `a word position past the largest Int traps`() async {
             await #expect(processExitsWith: .failure) {
-                _ = Bit.Vector(capacity: 64)[word: Index<UInt>(_unchecked: Ordinal(.max))]
+                _ = Bit.Vector(capacity: 64)[word: Index<UInt>(_unchecked: Ordinal.max)]
             }
         }
 

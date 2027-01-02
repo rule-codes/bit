@@ -33,7 +33,7 @@ extension `Bit.Pattern.Mask Tests` {
         func `a position outside the word selects no bit`() {
             #expect(Bit.Pattern<UInt8>.Mask.bit(7).underlying == 0b1000_0000)
             #expect(Bit.Pattern<UInt8>.Mask.bit(8) == .zero)
-            #expect(Bit.Pattern<UInt8>.Mask.bit(Index<Bit>(_unchecked: Ordinal(.max))) == .zero)
+            #expect(Bit.Pattern<UInt8>.Mask.bit(Index<Bit>(_unchecked: Ordinal.max)) == .zero)
         }
 
         @Test
